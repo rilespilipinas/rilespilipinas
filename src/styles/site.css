@@ -25,7 +25,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 /* With scripts off nothing can show the rest of a list, so all of it shows. */
-@media (scripting:none){main li[hidden]{display:revert!important}main .sl li[hidden]{display:flex!important}main :is([data-more],.st-all,.sl-all){display:none}}
+@media (scripting:none){main li[hidden]{display:revert!important}main :is(.sl,.vd-list) li[hidden]{display:flex!important}main :is([data-more],.vd-all,.sl-all){display:none}}
 html,body{margin:0}
 body{background:var(--surface);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
 h1,h2,h3{margin:0;text-wrap:balance;line-height:1.2}
@@ -113,9 +113,11 @@ body .leaflet-container{font-family:var(--font);background:var(--surface-2)}
 .fq.demo{cursor:default}
 .fq.demo::after{content:none}
 
-/* The grey behind a row under the mouse, in every list of links. It starts 8px before the text and ends 8px after. */
-.lrow,.sl li,.st-list li{isolation:isolate}
-@media (hover:hover) and (pointer:fine){:is(.lrow,.sl li,.st-list li):hover::before{content:"";position:absolute;inset:0 -8px;z-index:-1;border-radius:var(--r);background:var(--surface-2)}}
+/* The grey behind a row under the mouse, in every list of links. It starts 8px before the text and ends 8px after.
+   A video row also turns grey while a finger is on its link, in place of the browser's tap flash. */
+.lrow,.sl li,.vd-list li{isolation:isolate}
+.vd-list li:has(a:active)::before{content:"";position:absolute;inset:0 -8px;z-index:-1;border-radius:var(--r);background:var(--surface-2)}
+@media (hover:hover) and (pointer:fine){:is(.lrow,.sl li,.vd-list li):hover::before{content:"";position:absolute;inset:0 -8px;z-index:-1;border-radius:var(--r);background:var(--surface-2)}}
 
 /* The sources at the bottom of a page: one row per source with its date beside it, then the facts that carry a ?.
    The link covers its whole row, and the ? sits above it. */

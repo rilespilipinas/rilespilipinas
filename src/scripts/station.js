@@ -35,7 +35,7 @@ if (map) new IntersectionObserver((seen, watch) => {
   });
 }, { rootMargin: '200px 0px' }).observe(map);
 
-document.querySelectorAll('.st-all').forEach(b => {
+document.querySelectorAll('.vd-all').forEach(b => {
   const extra = [...document.getElementById(b.getAttribute('aria-controls')).children].filter(x => x.hidden);
   b.addEventListener('click', () => {
     holdClicks();

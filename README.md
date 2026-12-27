@@ -34,14 +34,14 @@ Each station has its own page under its line, for example `/nscr/balagtas/`.
 ## Features
 
 - **Home page**: for each line a photo, its target dates, how much is built and a strip of its stations
-- **Line pages**: a map with the station list beside it, details for each station, and photos below
+- **Line pages**: a map with the station list beside it, details for each station, and photos and videos below
 - **Station pages**: one page per station with its photo, map, figures, videos and sources, so a station can be linked and shared
 - **Sources page** (`/sources/`): every source the tracker cites, by kind, with a search and filters. The home page, each line page and each station page list their own sources at the bottom, so the figures above them carry no links or marks
 - **How we check page** (`/how-we-check/`): what the ? marks mean, and the publishers and video channels that can confirm a fact. A ? shows only beside our own reading and beside a source the check could not open, in the sources at the bottom of a page
 - **Credits page** (`/credits/`): who took each photo and its licence, built from `photos.json`, plus maps, software and how to ask for a correction
 - **FAQ page** (`/faq/`): two groups of questions, how a subway gets built and about this site. Each question has its own address, such as `/faq/#how-a-tunnel-boring-machine-works`. Every sentence about the subway has its own source and verdict
 - **Station photos**: one dated, credited photo per station where a freely licensed one exists. Photos of an older station on the same site are labelled. A station without one shows no photo. The home page shows one photo per line, and the line page shows photos of the new works
-- **Videos** (`/videos/` and each station page): links to YouTube videos from cleared channels, newest first, each with a short summary. `/videos/` has a search and filters for line and topic. Nothing is embedded
+- **Videos** (`/videos/`, each station page and each line page): links to YouTube videos from cleared channels, newest first, each with a short summary. `/videos/` has a search and filters for line and topic. A line page lists the three newest that name no station. On station and line pages each video has a picture loaded from YouTube: a still from inside it, picked by eye, or its cover when no still fits. No player is embedded
 - **News page** (`/news/`): links to railway articles, newest first, with a search and filters for line and topic (progress, schedule, funding, planning and news)
 - **Checked links**: a news link is added only after the page opens and matches the headline, date and quote. Links that could not be checked are marked "Unconfirmed"
 
@@ -106,7 +106,7 @@ It is a static site built with [Astro](https://astro.build). Every page is made 
 | `src/data/news.js` | News categories and the list of approved news sites |
 | `src/data/faq.json` | The FAQ answers about the subway, one claim per sentence, with their sources. The answers about this site are in `src/pages/faq.astro` |
 | `src/data/faq.js` | Checks the FAQ, and lists the extra sites that can confirm only its general "how it works" claims |
-| `src/data/videos.json` | The video links, with a summary, the lines and the stations each one names |
+| `src/data/videos.json` | The video links, with a summary, the lines and the stations each one names, and the still picked for each page |
 | `src/data/videos.js` | Checks the videos, and lists the YouTube channels they may come from |
 | `src/data/index.js` | Puts the data together and checks it. The build fails if a figure cites a source that does not exist |
 | `photos/` | Station photos. The build makes the sizes each page needs |

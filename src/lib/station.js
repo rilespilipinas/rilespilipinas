@@ -1,8 +1,6 @@
-// What the station page works out at build time: the facts, the small map's route and the videos.
-// Its sources are in src/lib/page-sources.js.
-import { D, videoUrl } from './data.js';
-import { claimId, factLabel } from './factcheck.js';
-import { fmtDate, hasSrc, pct, ptxt, videoLength } from './format.js';
+// What the station page works out at build time: the facts and the small map's route.
+// Its sources are in src/lib/page-sources.js, its videos in src/lib/videos.js.
+import { hasSrc, pct, ptxt } from './format.js';
 import { located, point, routes } from './route.js';
 
 export const WORKS = { civil: 'Civil and structural works', roofing: 'Roof or canopy', elevators: 'Elevators and escalators', platformDoors: 'Platform railings or screen doors', trackwork: 'Trackwork and signalling' };
@@ -50,9 +48,3 @@ export function mapPaths(L, s) {
     .map(r => { const i = r.indexOf(s); return r.slice(Math.max(0, i - 1), i + 2).map(point); })
     .filter(pts => pts.length > 1);
 }
-
-// Rows for the list of videos: { href, text, tip, mark, info (short texts under the link) }.
-export const videoRows = s => (s.videos || []).map(v => ({
-  href: videoUrl(v.id), text: v.caption.replace(/\.$/, ''), tip: v.title, mark: factLabel(claimId.video(v.id)),
-  info: [D.videos.channels[v.channel].name, fmtDate(v.date), videoLength(v.seconds)],
-}));

@@ -1,10 +1,18 @@
 // The videos the site links to, and the YouTube channels they may come from. The videos are in
-// videos.json. The site only links to YouTube: it shows no player and no YouTube picture.
+// videos.json. The site links to YouTube and shows no player. On the station and line pages a row
+// has a picture, which the reader's browser loads from YouTube: a still from inside the video if one
+// is picked, or else the video's cover. We keep no copy.
 //
 // videos.json   newest first: { id (the YouTube id), title (as published), channel (its @handle),
 //               date (published, Philippine time), seconds, topic, lines[], stations[] (a station
 //               is listed only when the video page names it), caption (ours, in English, and only
-//               what the video page says) }
+//               what the video page says), frames (optional: { station or line id: 1, 2 or 3 },
+//               the still YouTube took near the start, middle or end) }
+//
+// A picked frame is better than the cover, because many covers make claims we have not checked. Pick it
+// by eye, for one page at a time. It must show that station, its area or works, or the event the
+// caption describes. Leave it out when you cannot tell which station it is, or it shows only traffic,
+// a title card or the person filming. It is not part of the video's fact-check verdict.
 //
 // Before adding a video: its title or description must name the stations and back the caption.
 // The owner decided (22 December 2026) that nobody has to watch it first. Then give it a
@@ -86,6 +94,7 @@ const channels = {
 };
 
 const videoUrl = id => 'https://www.youtube.com/watch?v=' + id;
+const pictureUrl = (id, frame) => 'https://i.ytimg.com/vi/' + id + '/mq' + (frame || 'default') + '.jpg';
 
 // Returns a list of problems. An empty list means the videos are sound.
 function check(lines) {
@@ -104,9 +113,12 @@ function check(lines) {
     v.stations.filter(s => !v.lines.some(l => (byLine[l] || []).includes(s))).forEach(s => bad('station is not on the lines it names: ' + s));
     if (v.topic === 'station' && !v.stations.length) bad('a station video needs a station');
     if (c && c.kind === 'maker' ? v.lines.length : !v.lines.length) bad('a maker video names no line, and every other video names at least one');
+    // The pages that list this video: its stations, or its lines when it names no station.
+    const pages = v.stations.length ? v.stations : v.lines;
+    Object.entries(v.frames || {}).forEach(([p, n]) => { if (!pages.includes(p) || ![1, 2, 3].includes(n)) bad('frame must be 1, 2 or 3 for a page that lists the video: ' + p); });
     if (i && items[i - 1].date < v.date) bad('videos must be newest first');
   });
   return errs;
 }
 
-module.exports = { items, topics, channels, videoUrl, check };
+module.exports = { items, topics, channels, videoUrl, pictureUrl, check };

@@ -148,9 +148,10 @@ function claims() {
   });
 
   // Each video link: what the site says about it, which only its own YouTube page may back.
+  // The frame is a picture picked by eye, not a statement, so a new pick does not need a new verdict.
   const vid = require('./src/data/videos.js');
   vid.items.forEach(v => {
-    const { id, ...text } = v;
+    const { id, frames, ...text } = v;
     out.push({ id: claimId.video(id), type: 'video', about: 'Video > ' + v.title, text, sources: [{ url: vid.videoUrl(id), source: (vid.channels[v.channel] || {}).name, date: v.date }] });
   });
 

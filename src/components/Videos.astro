@@ -1,0 +1,16 @@
+---
+// A list of videos, on the station pages and the line pages. It shows the first three, and a button shows the
+// rest (src/scripts/station.js). A list only one longer shows whole.
+// rows: from src/lib/videos.js. The slot goes under the list.
+import '../styles/videos.css';
+import FactMark from './FactMark.astro';
+const { rows } = Astro.props;
+const CAP = 3, left = rows.length > CAP + 1 ? rows.length - CAP : 0;
+const more = 'Show ' + left + ' more videos';
+---
+<section class="vd"><h2>Videos</h2><ul class="vd-list" id="videos">{rows.map((r, i) => <li hidden={left > 0 && i >= CAP}>
+  <div><a href={r.href} target="_blank" rel="noopener" title={r.tip}>{r.text}</a><FactMark label={r.mark} />
+  <p>{r.info.map(x => <span>{x}</span>)}</p></div>
+  <img src={r.picture} alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+</li>)}</ul>
+{left > 0 && <button class="btn vd-all" type="button" aria-expanded="false" aria-controls="videos" data-more={more} data-less="Show fewer videos">{more}</button>}<slot /></section>

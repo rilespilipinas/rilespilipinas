@@ -26,8 +26,8 @@ Tick items off as they ship. Added 2026-12-21.
 - [ ] Add a general videos section for topics not tied to one station (e.g. https://www.youtube.com/@asccomph)
 - [ ] Verify every video before it goes up, using the same verdict tags as the fact check
 - [ ] Decide the approved channel list (official DOTr, contractors, trusted news)
-- [ ] Show videos on the station page and the line page too, with thumbnails (added 2026-12-27)
-  - Today the station page lists its videos as links with no thumbnails, and the line page has none
+- [x] Show videos on the station page and the line page too, with thumbnails (added 2026-12-27)
+  - Built 2026-12-27. The pictures are stills from inside the videos. A video with no good still shows its YouTube cover. How to pick a still is in `src/data/videos.js`
 
 ## 3. FAQ: about this site
 

@@ -1,0 +1,14 @@
+/* The list of videos on the station pages and the line pages. The picture is on the right. */
+.vd-list{list-style:none;margin:8px 0 0;padding:0;max-width:760px}
+.vd-list li{position:relative;display:flex;align-items:flex-start;gap:24px;padding:10px 0}
+.vd-list div{flex:1;min-width:0}
+.vd-list a{font-weight:500;text-underline-offset:3px;text-decoration-thickness:1px;-webkit-tap-highlight-color:transparent}
+.vd-list a::after{content:"";position:absolute;inset:0}
+.vd-list .fq{z-index:1}
+.vd-list p{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px;color:var(--ink-3)}
+.vd-list img{flex:none;width:160px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);background:var(--surface-2)}
+.vd-all{margin-top:8px}
+@media (max-width:860px){
+  .vd-list li{gap:14px}
+  .vd-list img{width:120px}
+}
