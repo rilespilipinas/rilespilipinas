@@ -1,6 +1,6 @@
 ---
-// Questions about how a subway gets built. The answers, claims and sources come from
-// src/data/faq.json; every sentence is a claim with its own fact-check verdict.
+// Two groups of questions. The subway answers, claims and sources come from src/data/faq.json; every sentence is a
+// claim with its own fact-check verdict. The answers about this site are written here.
 import Base from '../layouts/Base.astro';
 import '../styles/reading.css';
 import Rows from '../components/reading/Rows.astro';
@@ -15,16 +15,31 @@ const { questions, claims } = D.faq;
 // The sources of one question, in the order its sentences cite them.
 const sourcesOf = q => [...new Set([...q.short, ...q.sections.flatMap(s => s.items.flatMap(it => it.claims))].flatMap(id => claims[id].sourceIds))];
 ---
-<Base nav="faq" title="How a subway gets built" description="Plain answers about the Metro Manila Subway: how a project starts, what a tunnel boring machine is, how it works, and what the percentages mean. Every fact links to its source.">
-  <main class="rd"><div class="wrap"><h1>How a subway gets built</h1>
+<Base nav="faq" title="FAQ: how a subway gets built" description="Plain answers about the Metro Manila Subway: how a project starts, what a tunnel boring machine is, how it works, and what the percentages mean. Also what this site tracks and how often it is updated.">
+  <main class="rd"><div class="wrap"><h1>FAQ</h1>
+    <nav class="faq-jump" aria-label="On this page"><a href="#subway">How a subway gets built</a><a href="#site">About this site</a></nav>
+    <section class="faq-group" id="subway"><h2>How a subway gets built</h2>
     <Rows>{questions.map(q => { const order = sourcesOf(q), [a, b] = q.sections; return (
-      <Row id={q.slug} title={q.question}>
+      <Row id={q.slug} title={q.question} as="h3">
         <p slot="short">{q.short.map(id => <Claim id={id} order={order} />)}</p>
         {q.drawing === 'machine'
-          ? <><div class="rd-two"><Machine /><List section={a} order={order} /></div>{b.heading && <h3>{b.heading}</h3>}<List section={b} order={order} grid="three" /></>
-          : b ? <div class="rd-two"><List section={a} order={order} /><div>{b.heading && <h3>{b.heading}</h3>}<List section={b} order={order} /></div></div>
+          ? <><div class="rd-two"><Machine /><List section={a} order={order} /></div>{b.heading && <h4>{b.heading}</h4>}<List section={b} order={order} grid="three" /></>
+          : b ? <div class="rd-two"><List section={a} order={order} /><div>{b.heading && <h4>{b.heading}</h4>}<List section={b} order={order} /></div></div>
           : <List section={a} order={order} grid="two" />}
         <Sources order={order} />
-      </Row>); })}</Rows>
+      </Row>); })}</Rows></section>
+    {/* No row here opens, so this group goes without Rows and its script. */}
+    <section class="faq-group" id="site"><h2>About this site</h2>
+    <div class="rd-rows">
+      <Row id="what-we-track" title="What do we track?" as="h3">
+        <p slot="short">Four railway projects: the North-South Commuter Railway, the Metro Manila Subway, MRT-7 and the LRT-1 Cavite Extension. For each one we show the target dates, how much is built and the state of each station.</p>
+      </Row>
+      <Row id="how-often-we-update" title="How often do we update?" as="h3">
+        <p slot="short">There is no fixed schedule. The date of the last update is at the bottom of every page.</p>
+      </Row>
+      <Row id="how-we-check-sources" title="How do we check our sources?" as="h3">
+        <p slot="short">We open the source of each fact and look for the sentence that says it. <a href="/how-we-check/">How we check</a> explains the marks and lists the publishers we use.</p>
+      </Row>
+    </div></section>
   </div></main>
 </Base>

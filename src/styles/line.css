@@ -5,8 +5,9 @@ dt{font-size:14px;color:var(--ink-3)}
 
 /* The top: name, status and the facts about the whole line */
 .ln-top{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
-.ln-top span{color:var(--ink-2)}
-.ln-top a{margin-left:auto;text-underline-offset:4px;padding:6px 0}
+.ln-top span{color:var(--ink-2);margin-right:auto}
+.ln-top a{text-underline-offset:4px;padding:6px 0}
+.ln-top a+a{margin-left:8px}
 .ln-facts{display:flex;flex-wrap:wrap;gap:16px 56px;margin:16px 0 36px}
 .ln-facts b{font-size:18px;line-height:1.35}
 .ln-sub{display:block;font-size:14px;color:var(--ink-2);text-wrap:balance}
@@ -81,7 +82,7 @@ body .leaflet-tooltip{font-family:var(--font);font-weight:700;font-size:13px;col
 .ln-photos .ln-more{margin-top:24px}
 
 @media (max-width:860px){
-  .ln-top a{margin-left:0;width:100%}
+  .ln-top a,.ln-top a+a{margin-left:0;width:100%}
   .ln-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:12px 0 28px}
   .ln-facts b{font-size:16px}
   .ln-cols{grid-template-columns:minmax(0,1fr);gap:28px}

@@ -26,12 +26,15 @@ Tick items off as they ship. Added 2026-12-21.
 - [ ] Add a general videos section for topics not tied to one station (e.g. https://www.youtube.com/@asccomph)
 - [ ] Verify every video before it goes up, using the same verdict tags as the fact check
 - [ ] Decide the approved channel list (official DOTr, contractors, trusted news)
+- [ ] Show videos on the station page and the line page too, with thumbnails (added 2026-12-27)
+  - Today the station page lists its videos as links with no thumbnails, and the line page has none
 
 ## 3. FAQ: about this site
 
-- [ ] How we verify sources
-- [ ] How often we update
-- [ ] What we track, when, and how
+- [x] How we verify sources
+- [x] How often we update
+- [x] What we track, when, and how
+  - Done 2026-12-27. They are on `/faq/` under "About this site", and the header link is now "FAQ"
 
 ## 4. FAQ: how a subway gets built
 
@@ -53,6 +56,7 @@ Tick items off as they ship. Added 2026-12-21.
 - [ ] Change what clicking a station does: show the station's photo and a map zoomed in on where it is
   - Four options (A to D) mocked up 2026-12-22 in `mockups/station-click.html`, with real NSCR data. Not decided yet
 - [ ] Redesign the line page and the station page (what to change is still to be decided)
+- [ ] On phones, add a three-line menu icon that opens the links to News, Videos and the other pages (added 2026-12-27)
 
 ## Where the content lives
 

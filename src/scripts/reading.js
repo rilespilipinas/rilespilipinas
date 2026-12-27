@@ -1,7 +1,7 @@
 // Opens and closes the rows of a reading page, one at a time. Put in the page by src/components/reading/Rows.astro.
 // The open row is kept in the address (#slug). Without scripts every row is open.
 (() => {
-  const btns = [...document.querySelectorAll('.rd-head h2 button')];
+  const btns = [...document.querySelectorAll('.rd-head :is(h2,h3) button')];
   const part = b => document.getElementById(b.getAttribute('aria-controls'));
   const row = b => b.closest('.rd-row');
   const fromUrl = () => btns.find(b => '#' + row(b).id === location.hash);

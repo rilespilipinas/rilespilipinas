@@ -9,7 +9,7 @@ import PhotoView from '../components/PhotoView.astro';
 const SITE = 'Philippine Railway Progress Tracker';
 // nav: the page to mark in the header ('home', 'news', 'videos', 'faq' or 'sources'). line: the id of the line to mark.
 const { title, description, image, nav, line } = Astro.props;
-const NAV = [['news', '/news/', 'News'], ['videos', '/videos/', 'Videos'], ['faq', '/faq/', 'How a subway gets built'], ['sources', '/sources/', 'Sources']];
+const NAV = [['news', '/news/', 'News'], ['videos', '/videos/', 'Videos'], ['faq', '/faq/', 'FAQ'], ['sources', '/sources/', 'Sources']];
 const full = title ? title + ' | ' + SITE : SITE;
 const desc = description || 'A public tracker of Philippine railway construction: the North-South Commuter Railway, Metro Manila Subway, MRT-7 and the LRT-1 Cavite Extension. Every date and percentage has a link to its source.';
 // Link previews need full addresses, so these appear once SITE_URL is set.
