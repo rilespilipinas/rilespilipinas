@@ -7,7 +7,12 @@ Tick items off as they ship. Added 2026-12-21.
 - [x] **First thing, morning of 2026-12-22:** add observability (see errors, traffic and page speed on the live site)
   - Done 2026-12-22 with Cloudflare Web Analytics, which covers traffic and page speed. It does not report errors
 - [ ] Then: improve the icons and the naming so the site looks more professional
+  - Name picked 2026-12-27: Riles Pilipinas. Not on the site yet. Options for the header and the icon are in `mockups/branding-name-and-icon.html`
+  - Still to do: check that no one else uses the name, pick the header and the icon, then add a browser tab icon, a phone icon and a default share image
 - [ ] Finalize what the difference is between "News" and "View all sources"
+- [ ] Brainstorm the domain name (added 2026-12-27). Ideas so far: `rilespilipinas.org`, `rilesph.org`, `rilespinas.org`
+- [ ] Transcribe the notes from the physical notebook (added 2026-12-27)
+- [ ] Explore a different theme or design system for the whole UI (added 2026-12-27)
 
 ## 1. Speed
 
