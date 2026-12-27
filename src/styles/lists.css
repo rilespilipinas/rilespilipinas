@@ -12,7 +12,7 @@
 
 /* Filters */
 .lf{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.lf input[type=search]{flex:1 1 260px;min-width:0;height:44px;font:inherit;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);-webkit-appearance:none;appearance:none}
+.lf input[type=search]{flex:1 1 260px;min-width:0;height:44px;font:inherit;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--field);color:var(--ink);-webkit-appearance:none;appearance:none}
 .lf input::placeholder{color:var(--ink-3);opacity:1}
 .lf select{height:44px;width:286px}
 .lf-chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;font-size:15px;cursor:pointer;white-space:nowrap}
