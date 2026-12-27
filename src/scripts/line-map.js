@@ -13,8 +13,7 @@ export async function routeMap(box, { paths, stations }, pick) {
   // On phones a one-finger drag scrolls the page, not the map. Pinch still zooms and moves it.
   const map = LF.map(box, { scrollWheelZoom: false, dragging: !LF.Browser.mobile, zoomSnap: .25 });
   map.attributionControl.setPrefix(false).addAttribution('Approximate route');
-  // The street map is light in both themes, so the route is drawn on white in both.
-  const INK = css('--navy'), SURF = '#fff', G = css('--g'), NA = css('--g-na');
+  const INK = css('--route'), SURF = css('--field'), G = css('--g'), NA = css('--g-na');
   paths.filter(p => p.length > 1).forEach(p => {
     LF.polyline(p, { color: SURF, weight: 8, opacity: 1, interactive: false }).addTo(map);
     LF.polyline(p, { color: INK, weight: 3, opacity: 1, interactive: false }).addTo(map);

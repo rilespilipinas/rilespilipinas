@@ -1,0 +1,36 @@
+---
+// Light or dark. It runs in the head, before the page is drawn, so a dark page never flashes light first.
+// The site follows the device until the reader presses the button. The choice is kept in this browser only.
+---
+<meta name="theme-color" content="#08286e">
+<script is:inline>
+  (function () {
+    var root = document.documentElement, device = matchMedia('(prefers-color-scheme:dark)');
+    var deviceTheme = function () { return device.matches ? 'dark' : 'light'; };
+    // A browser that blocks storage throws here. The button still works, for that page only.
+    var saved = function () { try { return localStorage.getItem('theme'); } catch (e) { return null; } };
+    function apply(theme) {
+      if (theme !== 'light' && theme !== 'dark') theme = deviceTheme();
+      var changed = root.dataset.theme !== theme;
+      root.dataset.theme = theme;
+      // The same two colours as --navy in site.css.
+      document.querySelector('meta[name=theme-color]').content = theme === 'dark' ? '#061a47' : '#08286e';
+      var button = document.querySelector('[data-theme-button]');
+      if (button) button.title = 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode', button.setAttribute('aria-label', button.title);
+      if (changed) document.dispatchEvent(new Event('themechange'));
+    }
+    apply(saved());
+    document.addEventListener('DOMContentLoaded', function () { apply(root.dataset.theme); });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-theme-button]')) return;
+      var theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      // Choosing what the device already uses goes back to following the device.
+      try { if (theme === deviceTheme()) localStorage.removeItem('theme'); else localStorage.setItem('theme', theme); } catch (e) { /* not kept */ }
+      apply(theme);
+    });
+    // The device changed, another tab changed it, or Back brought up a page from before the change.
+    device.addEventListener('change', function () { apply(saved()); });
+    addEventListener('storage', function (e) { if (e.key === 'theme' || e.key === null) apply(saved()); });
+    addEventListener('pageshow', function (e) { if (e.persisted) apply(saved()); });
+  })();
+</script>

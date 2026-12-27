@@ -10,7 +10,7 @@ main h1{margin-bottom:10px}
    The four are close for readers who mix up red and green, so a line's name always sits beside its colour. */
 .hm-map{margin:36px 0 0;--land:#e4e9f1;--water:#bdd1ef;--ln-nscr:#d73f39;--ln-mmsp:#145ec1;--ln-mrt7:#8a2b45;--ln-lrt1-cavite:#138231}
 /* On a dark page a maroon sits too close to the red, so MRT-7 turns rose. */
-@media (prefers-color-scheme:dark){.hm-map{--land:#1a2233;--water:#0c1730;--ln-nscr:#cc3430;--ln-mmsp:#2a71d6;--ln-mrt7:#e37a84;--ln-lrt1-cavite:#41a452}}
+:root[data-theme=dark] .hm-map{--land:#1a2233;--water:#0c1730;--ln-nscr:#cc3430;--ln-mmsp:#2a71d6;--ln-mrt7:#e37a84;--ln-lrt1-cavite:#41a452}
 .hm-map svg{display:block;width:100%;aspect-ratio:2/1;border-radius:12px;background:var(--land)}
 .hm-map .water{fill:var(--water)}
 .hm-map .land{fill:var(--land)}

@@ -6,6 +6,8 @@ import { D } from '../lib/data.js';
 import { fmtDate, lineHref } from '../lib/format.js';
 import { INDEPENDENT } from '../lib/site.js';
 import PhotoView from '../components/PhotoView.astro';
+import ThemeButton from '../components/ThemeButton.astro';
+import ThemeScript from '../components/ThemeScript.astro';
 
 const SITE = 'Riles Pilipinas';
 // nav: the page to mark in the header ('home', 'news', 'videos', 'faq' or 'sources'). line: the id of the line to mark.
@@ -27,8 +29,7 @@ const googleCode = process.env.GOOGLE_SITE_VERIFICATION, bingCode = process.env.
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#08286e">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#061a47">
+<ThemeScript />
 <title>{full}</title>
 <meta name="description" content={desc}>
 <meta property="og:site_name" content={SITE}>
@@ -47,6 +48,7 @@ const googleCode = process.env.GOOGLE_SITE_VERIFICATION, bingCode = process.env.
 <header class="top"><div class="wrap">
   <a class="brand" href="/" aria-current={nav === 'home' ? 'page' : undefined}><svg width="28" height="28" viewBox="0 0 38 38" aria-hidden="true"><path class="b" d="M12 5h14a4 4 0 0 1 4 4v15a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V9a4 4 0 0 1 4-4z"/><rect class="a" x="12" y="9" width="14" height="8" rx="1.5"/><circle class="a" cx="14.5" cy="23" r="1.8"/><circle class="a" cx="23.5" cy="23" r="1.8"/><path class="s" d="M12 29l-4 5M26 29l4 5" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg><span>{SITE}</span></a>
   <nav aria-label="Main">{NAV.map(([id, href, text]) => <a href={href} aria-current={nav === id ? 'page' : undefined}>{text}</a>)}</nav>
+  <ThemeButton />
 </div>
 <div class="top-lines"><div class="wrap"><nav aria-label="Railway lines">{D.lines.map(L => <a href={lineHref(L)} aria-current={line === L.id ? 'page' : undefined}>{L.shortName}</a>)}</nav></div></div>
 </header>
