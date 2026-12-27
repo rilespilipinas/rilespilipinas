@@ -9,7 +9,8 @@ import { photoFile } from './photos.js';
 const target = (L, key, label) => {
   const o = L[key];
   if (!text(o)) return null;
-  return { label: o.label || label, date: o.date || o.text, note: /opened/i.test(o.label || '') ? '' : o.note, id: claimId.lineField(L, key) };
+  const opened = /opened/i.test(o.label || '');
+  return { label: o.label || label, date: o.date || o.text, note: opened ? '' : o.note, opened, id: claimId.lineField(L, key) };
 };
 
 export const lines = D.lines.map(L => {
@@ -20,6 +21,8 @@ export const lines = D.lines.map(L => {
   const shown = [L.targetPartial, L.targetFull, ...figures.map(H => H.o), ...L.stations.map(figureOf)];
   return {
     L, targets, built,
+    // The date the map shows: the next target still ahead.
+    next: targets.find(t => !t.opened) || targets[0],
     sources: group(L.name, [...targets.map(t => fact(t.label, t.date, t.id)), ...built.map(b => fact(b.part ? 'Built, ' + b.part : 'Built', b.txt, b.id))],
       [], shown.filter(hasSrc).flatMap(o => o.sourceIds)),
     photo: photo && { ...photo, file: photoFile(photo.p) },

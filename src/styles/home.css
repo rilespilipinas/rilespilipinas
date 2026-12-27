@@ -1,5 +1,41 @@
-/* The home page. .hm- is a line's block, .strip and .stop are the row of stations under it. */
+/* The home page. .hm- is everything but the row of stations under a line's block, which is .strip and .stop. */
 main h1{margin-bottom:32px}
+.hm-lede{font-size:18px;line-height:1.5;color:var(--ink-2);max-width:60ch;text-wrap:pretty}
+.hm-sec{margin-top:64px}
+.hm-big{font-size:clamp(24px,2.6vw,30px);margin-bottom:28px}
+
+/* The map. Each tracked line has its own colour, the one it already has on maps of the network. They are used here only.
+   The four are close for readers who mix up red and green, so a line's name always sits beside its colour. */
+.hm-map{margin:28px 0 0;--land:#f1f2f4;--water:#cfdff5;--ln-nscr:#d73f39;--ln-mmsp:#145ec1;--ln-mrt7:#8a2b45;--ln-lrt1-cavite:#138231}
+/* On a dark page a maroon sits too close to the red, so MRT-7 turns rose. */
+@media (prefers-color-scheme:dark){.hm-map{--land:#1a2233;--water:#0c1730;--ln-nscr:#cc3430;--ln-mmsp:#2a71d6;--ln-mrt7:#e37a84;--ln-lrt1-cavite:#41a452}}
+.hm-map svg{display:block;width:100%;aspect-ratio:2/1;border-radius:12px;background:var(--land)}
+.hm-map .water{fill:var(--water)}
+.hm-map .land{fill:var(--land)}
+.hm-map text{paint-order:stroke;stroke:var(--land);stroke-width:6px;stroke-linejoin:round}
+.hm-run path{fill:none;stroke:var(--ink-3);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.45}
+.hm-run circle{fill:var(--land);stroke:var(--ink-3);stroke-width:1.5;opacity:.6}
+.hm-run text{font:600 17px var(--font);fill:var(--ink-3)}
+.hm-new path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hm-new .case{stroke:var(--land);stroke-width:12}
+.hm-new .ln{stroke:var(--c);stroke-width:6}
+.hm-new circle{fill:var(--surface);stroke:var(--c);stroke-width:2.5}
+.hm-new .nm{display:none;font:700 23px var(--font);fill:var(--ink)}
+.hm-new .end{font:500 18px var(--font);fill:var(--ink-2)}
+.hm-box line{stroke:var(--c);stroke-width:2}
+.hm-box rect{fill:var(--surface)}
+.hm-box .cb{fill:var(--c)}
+.hm-box text{stroke:none;font:500 21px var(--font);fill:var(--ink-2)}
+.hm-box .big{font-weight:700;font-size:26px;fill:var(--ink)}
+/* Pointing at a line or its box fades the other three. */
+.hm-new>g{transition:opacity 150ms}
+.hm-new:focus-within>g:not(:focus-within){opacity:.25}
+@media (hover:hover) and (pointer:fine){.hm-new:hover>g:not(:hover){opacity:.25}}
+@media (prefers-reduced-motion:reduce){.hm-new>g{transition:none}}
+.hm-dates{display:none}
+.hm-map figcaption{margin-top:10px;text-align:right}
+.hm-map figcaption a{text-decoration:none}
+
 .hm-lines{display:flex;flex-direction:column;gap:56px}
 .hm-head{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;align-items:start}
 /* The name's link covers the whole block of dates. The photo sits above it. */
@@ -11,7 +47,8 @@ main h1{margin-bottom:32px}
 .hm-photo{position:relative;z-index:2}
 .hm-photo{margin:0;border-radius:var(--r);overflow:hidden;background:var(--surface-2);aspect-ratio:3/2}
 .hm-photo .ph-hint{width:24px;height:24px;right:6px;bottom:6px}
-.hm-go{width:14px;height:14px;margin-left:8px;fill:none;stroke:currentColor;stroke-width:2}
+.hm-go{flex:none;width:14px;height:14px;margin-left:8px;fill:none;stroke:currentColor;stroke-width:2}
+.hm-info h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .hm-facts{display:grid;grid-template-columns:minmax(0,290fr) minmax(0,300fr) minmax(0,190fr);gap:24px;margin-top:12px}
 .hm-fact,.hm-fig{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .hm-label{font-size:14px;color:var(--ink-2)}
@@ -21,7 +58,10 @@ main h1{margin-bottom:32px}
 .hm-fig b{font-size:18px;line-height:30px}
 .hm-fig+.hm-fig{margin-top:8px}
 .hm-fig+.hm-fig b{line-height:24px}
-@media (hover:hover) and (pointer:fine){.hm-info:hover .hm-link{text-decoration:underline;text-underline-offset:4px}}
+@media (hover:hover) and (pointer:fine){
+  .hm-info:hover .hm-link{text-decoration:underline;text-underline-offset:4px}
+  :is(.hm-news,.hm-q) a:hover,.hm-counts a:hover span,.hm-map figcaption a:hover{text-decoration:underline;text-underline-offset:3px}
+}
 @media (max-width:1100px){
   .hm-head{grid-template-columns:220px minmax(0,1fr);gap:24px}
   .hm-date{font-size:19px}
@@ -30,15 +70,63 @@ main h1{margin-bottom:32px}
 /* On a phone the photo sits beside the name, and the dates take the full width under both. */
 @media (max-width:860px){
   main h1{margin-bottom:20px}
+  .hm-lede{font-size:16px}
+  .hm-sec{margin-top:44px}
+  .hm-big{margin-bottom:20px}
+  .hm-map{margin-top:20px}
+  .hm-map svg{aspect-ratio:var(--tall)}
+  .hm-box{display:none}
+  .hm-new .nm{display:inline}
+  .hm-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:16px}
+  .hm-dates a{display:flex;flex-direction:column;font-size:15px;line-height:1.3;text-decoration:none}
+  .hm-dates span{font-size:12.5px;color:var(--ink-2)}
+  .hm-dates i{display:inline-block;width:18px;height:5px;margin-right:7px;border-radius:3px;background:var(--c);vertical-align:middle}
+  .hm-map figcaption{margin-top:18px;text-align:left}
   .hm-date{font-size:20px;text-wrap:balance}
   .hm-head{position:relative;grid-template-columns:96px minmax(0,1fr);gap:12px 14px;align-items:center}
   .hm-info{display:contents}
-  .hm-head h2{font-size:20px}
+  .hm-info h3{font-size:20px}
   .hm-facts{grid-column:1/-1;margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
   .hm-built{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
   .hm-built .hm-label{grid-column:1/-1}
   .hm-fig+.hm-fig{margin-top:0}
   .hm-fig+.hm-fig b{line-height:30px}
+}
+
+/* Under the lines: the newest news links beside the questions, then a card about the site. */
+.hm-two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 56px;align-items:start}
+.hm-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
+.hm-h a{font-size:15px;font-weight:600;white-space:nowrap;text-underline-offset:3px}
+.hm-news,.hm-q{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+/* A news row: the date, the headline with its publisher under it, and the lines it is about at the right. */
+.hm-news li{display:grid;grid-template-columns:108px minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hm-news time,.hm-on,.hm-by{font-size:14px;color:var(--ink-2)}
+.hm-news time,.hm-on{line-height:24px}
+.hm-on{white-space:nowrap}
+.hm-by{grid-column:2;line-height:1.5}
+.hm-title{line-height:1.4;text-wrap:pretty}
+.hm-title a,.hm-q a{font-weight:600;text-decoration:none}
+.hm-q a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:52px;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.hm-about{margin-top:64px;padding:36px;border-radius:12px;background:var(--surface-2);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.hm-about h2{margin-bottom:12px}
+.hm-about p{max-width:56ch}
+.hm-about p+p{margin-top:8px}
+.hm-about .hm-more{margin-top:16px}
+.hm-more a{font-weight:600;text-underline-offset:3px}
+/* Each count opens the page it counts. */
+.hm-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hm-counts a{display:flex;flex-direction:column;text-decoration:none}
+.hm-counts b{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.hm-counts span{display:inline-flex;align-items:center;font-size:14px;color:var(--ink-2)}
+.hm-counts .hm-go{margin-left:6px}
+@media (max-width:860px){
+  .hm-two,.hm-about{grid-template-columns:minmax(0,1fr)}
+  .hm-about{margin-top:44px;padding:24px 20px}
+  /* On a phone the lines sit on the date's row. */
+  .hm-news li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+  .hm-news time,.hm-on{line-height:1.4}
+  .hm-on{grid-column:2;grid-row:1}
+  .hm-title,.hm-by{grid-column:1/-1}
 }
 
 /* The strip: one stop per station, the name and figure under each dot.

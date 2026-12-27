@@ -1,9 +1,10 @@
 ---
-import '@fontsource-variable/figtree/wght.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
 import '../styles/site.css';
-import fontFile from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import fontFile from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import { D } from '../lib/data.js';
 import { fmtDate, lineHref } from '../lib/format.js';
+import { INDEPENDENT } from '../lib/site.js';
 import PhotoView from '../components/PhotoView.astro';
 
 const SITE = 'Riles Pilipinas';
@@ -55,7 +56,8 @@ const googleCode = process.env.GOOGLE_SITE_VERIFICATION, bingCode = process.env.
 <PhotoView />
 
 <footer class="foot"><div class="wrap">
-  <p>Independent and volunteer-built, with no tie to the government, rail operators or contractors. Updated {fmtDate(D.meta.lastUpdated)}.</p>
+  {/* The home page says who runs the site in its About card, so its footer leaves that out. */}
+  <p>{nav !== 'home' && INDEPENDENT + ' '}Updated {fmtDate(D.meta.lastUpdated)}.</p>
   <nav aria-label="About"><a href="/how-we-check/">How we check</a><a href="/credits/">Credits</a><a href="/credits/#corrections">Report a mistake</a></nav>
 </div></footer>
 <script>

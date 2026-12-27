@@ -1,13 +1,24 @@
 ---
-// Home: for each line a photo, its target dates, how much is built and a strip of its stations. The sources are at the bottom.
+// Home: a map of the four lines with each one's next date, then for each line a photo, its target dates, how much is
+// built and a strip of its stations. Under those, the newest news links, the questions, a card about the site, and the sources.
 import Base from '../layouts/Base.astro';
 import '../styles/home.css';
+import FactMark from '../components/FactMark.astro';
 import Sources from '../components/Sources.astro';
+import LinesMap from '../components/home/Map.astro';
 import Photo from '../components/home/Photo.astro';
 import Strip from '../components/home/Strip.astro';
-import { D } from '../lib/data.js';
-import { lineHref } from '../lib/format.js';
+import { D, lineById } from '../lib/data.js';
+import { fmtDate, lineHref } from '../lib/format.js';
 import { lines } from '../lib/home.js';
+import { news, sources, videos } from '../lib/lists.js';
+import { INDEPENDENT } from '../lib/site.js';
+
+// The lists come newest first.
+const latest = news.groups.flatMap(g => g.items).slice(0, 5);
+// How many rows each page lists, so a count matches the page it opens.
+const rows = list => list.groups.reduce((n, g) => n + g.items.length, 0);
+const counts = [['/sources/', rows(sources), 'Sources'], ['/news/', rows(news), 'News links'], ['/videos/', rows(videos), 'Videos']];
 ---
 <Base nav="home">
   <!-- Old addresses such as /#nscr and /#news/nscr move to the new pages. -->
@@ -19,12 +30,15 @@ import { lines } from '../lib/home.js';
       else if (h.indexOf('news/') === 0) location.replace(ids.indexOf(h.slice(5)) >= 0 ? '/news/?line=' + h.slice(5) : '/news/');
     })();
   </script>
-  <main><div class="wrap"><h1>Opening dates and targets</h1>
-    <div class="hm-lines">{lines.map(({ L, targets, built, photo }, n) => <article>
+  <main><div class="wrap"><h1>Construction progress of four Philippine railway lines</h1>
+    <p class="hm-lede">Opening dates and how much is built, each with a link to its source.</p>
+    <LinesMap />
+    <section class="hm-sec"><h2 class="hm-big">Opening dates and targets</h2>
+    <div class="hm-lines">{lines.map(({ L, targets, built, photo }) => <article>
       <div class="hm-head">
-        {photo && <Photo L={L} photo={photo} first={n === 0} />}
+        {photo && <Photo L={L} photo={photo} />}
         <div class="hm-info">
-          <h2><a class="hm-link" href={lineHref(L)}>{L.name}<svg class="hm-go" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></a></h2>
+          <h3><a class="hm-link" href={lineHref(L)}>{L.name}<svg class="hm-go" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></a></h3>
           <div class="hm-facts">
             {targets.map(t => <div class="hm-fact"><span class="hm-label">{t.label}</span>
               <b class="hm-date num">{t.date}</b>
@@ -36,7 +50,25 @@ import { lines } from '../lib/home.js';
         </div>
       </div>
       <Strip L={L} />
-    </article>)}</div>
+    </article>)}</div></section>
+    <div class="hm-two">
+      <section class="hm-sec"><div class="hm-h"><h2>Latest news</h2><a href="/news/">All news</a></div>
+        <ul class="hm-news">{latest.map(it => <li>
+          <time class="num" datetime={it.date}>{fmtDate(it.date)}</time>
+          <div class="hm-title"><a href={it.href} target="_blank" rel="noopener">{it.title}</a><FactMark label={it.label} /></div>
+          <span class="hm-on">{it.lines.map(id => lineById(id).shortName).join(', ')}</span>
+          <span class="hm-by">{it.by}</span>
+        </li>)}</ul></section>
+      <section class="hm-sec"><div class="hm-h"><h2>Common questions</h2><a href="/faq/">All questions</a></div>
+        <ul class="hm-q">{D.faq.questions.map(q => <li><a href={'/faq/#' + q.slug}>{q.question}<svg class="hm-go" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></a></li>)}</ul></section>
+    </div>
+    <section class="hm-about">
+      <div><h2>About this tracker</h2>
+        <p>{INDEPENDENT}</p>
+        <p>A figure that no source gives is left out.</p>
+        <p class="hm-more"><a href="/how-we-check/">How we check</a></p></div>
+      <div class="hm-counts">{counts.map(([href, n, label]) => <a href={href}><b class="num">{n}</b><span>{label}<svg class="hm-go" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span></a>)}</div>
+    </section>
     <Sources groups={lines.map(x => x.sources)} />
   </div></main>
 </Base>

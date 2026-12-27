@@ -1,0 +1,30 @@
+---
+// The map under the home page's title: the four tracked lines in their colours, each with a box for its next date,
+// over the lines already running, drawn faint. src/lib/home-map.js works out every position.
+// On a phone the boxes do not fit on the map, so they sit under it and the lines' names are written on the map.
+import { map } from '../../lib/home-map.js';
+---
+<figure class="hm-map">
+  <svg viewBox={map.view} style={'--tall:' + map.tall} preserveAspectRatio="xMidYMid slice" role="group" aria-label="Map of Metro Manila with the four lines being built. The lines already running are drawn faint.">
+    <g aria-hidden="true">
+      {map.ground.map(g => <path class={g.kind} d={g.d} />)}
+      {map.running.map(r => <g class="hm-run"><path d={r.d} />{r.stops.map(([cx, cy]) => <circle cx={cx} cy={cy} r="3.5" />)}<text x={r.label.x} y={r.label.y} text-anchor={r.label.anchor}>{r.name}</text></g>)}
+    </g>
+    <g class="hm-new">{map.lines.map(l => <g style={'--c:var(--ln-' + l.id + ')'}>
+      <path class="case" d={l.d} /><path class="ln" d={l.d} />
+      {l.stations.map(s => <circle cx={s.x} cy={s.y} r="5"><title>{s.name}</title></circle>)}
+      <text class="nm" x={l.label.x} y={l.label.y} text-anchor={l.label.anchor}>{l.short}</text>
+      <a class="hm-box" href={l.href}>
+        <line x1={l.box.from[0]} y1={l.box.from[1]} x2={l.box.to[0]} y2={l.box.to[1]} />
+        <rect x={l.box.x} y={l.box.y} width={l.box.w} height={l.box.h} rx="10" />
+        <rect class="cb" x={l.box.x + 20} y={l.box.y + 22} width="30" height="8" rx="4" />
+        <text class="big" x={l.box.x + 60} y={l.box.y + 36}>{l.short}</text>
+        <text x={l.box.x + 20} y={l.box.y + 65}>{l.next.label}</text>
+        <text class="big" x={l.box.x + 20} y={l.box.y + 97}>{l.next.date}</text>
+      </a>
+      {l.ends.map(e => <text class="end" x={e.x} y={e.y}>{e.text}</text>)}
+    </g>)}</g>
+  </svg>
+  <div class="hm-dates">{map.lines.map(l => <a href={l.href} style={'--c:var(--ln-' + l.id + ')'}><b><i></i>{l.short}</b><span>{l.next.label}</span><b class="num">{l.next.date}</b></a>)}</div>
+  <figcaption class="src"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data: OpenStreetMap</a></figcaption>
+</figure>
