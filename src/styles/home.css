@@ -1,12 +1,14 @@
 /* The home page. .hm- is everything but the row of stations under a line's block, which is .strip and .stop. */
-main h1{margin-bottom:32px}
+/* The title and the line under it sit together. The larger gap comes before the map. */
+main h1{margin-bottom:10px}
 .hm-lede{font-size:18px;line-height:1.5;color:var(--ink-2);max-width:60ch;text-wrap:pretty}
 .hm-sec{margin-top:64px}
 .hm-big{font-size:clamp(24px,2.6vw,30px);margin-bottom:28px}
 
-/* The map. Each tracked line has its own colour, the one it already has on maps of the network. They are used here only.
+/* The map. Its land is a step darker than the page, so the map has an edge where land meets the page.
+   Each tracked line has its own colour, the one it already has on maps of the network. They are used here only.
    The four are close for readers who mix up red and green, so a line's name always sits beside its colour. */
-.hm-map{margin:28px 0 0;--land:#f1f2f4;--water:#cfdff5;--ln-nscr:#d73f39;--ln-mmsp:#145ec1;--ln-mrt7:#8a2b45;--ln-lrt1-cavite:#138231}
+.hm-map{margin:36px 0 0;--land:#e4e9f1;--water:#bdd1ef;--ln-nscr:#d73f39;--ln-mmsp:#145ec1;--ln-mrt7:#8a2b45;--ln-lrt1-cavite:#138231}
 /* On a dark page a maroon sits too close to the red, so MRT-7 turns rose. */
 @media (prefers-color-scheme:dark){.hm-map{--land:#1a2233;--water:#0c1730;--ln-nscr:#cc3430;--ln-mmsp:#2a71d6;--ln-mrt7:#e37a84;--ln-lrt1-cavite:#41a452}}
 .hm-map svg{display:block;width:100%;aspect-ratio:2/1;border-radius:12px;background:var(--land)}
@@ -69,11 +71,11 @@ main h1{margin-bottom:32px}
 }
 /* On a phone the photo sits beside the name, and the dates take the full width under both. */
 @media (max-width:860px){
-  main h1{margin-bottom:20px}
+  main h1{margin-bottom:8px}
   .hm-lede{font-size:16px}
   .hm-sec{margin-top:44px}
   .hm-big{margin-bottom:20px}
-  .hm-map{margin-top:20px}
+  .hm-map{margin-top:24px}
   .hm-map svg{aspect-ratio:var(--tall)}
   .hm-box{display:none}
   .hm-new .nm{display:inline}
