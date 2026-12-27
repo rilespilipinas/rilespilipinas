@@ -25,4 +25,4 @@ The code is covered by the MIT License in `LICENSE`.
 
 ## How to give credit
 
-Name the Philippine Railway Progress Tracker, link to this repository and say if you changed anything.
+Name Riles Pilipinas, link to this repository and say if you changed anything.

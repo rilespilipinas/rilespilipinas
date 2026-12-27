@@ -1,6 +1,6 @@
-# Philippine Railway Progress Tracker
+# Riles Pilipinas
 
-This repository holds the source code and data for the Philippine Railway Progress Tracker, a public site that shows how far along the country's big railway projects are. It covers 4 lines and 76 stations, and every page lists where its figures came from.
+This repository holds the source code and data for Riles Pilipinas, a public site that shows how far along the country's big railway projects are. It covers 4 lines and 76 stations, and every page lists where its figures came from.
 
 ## About this project
 
@@ -192,6 +192,6 @@ For code or data changes:
 - **Code**: [MIT License](LICENSE)
 - **Data and text**: [Creative Commons Attribution 4.0 (CC BY 4.0)](LICENSE-DATA.md)
 
-You are free to reuse both. Please credit the Philippine Railway Progress Tracker and link back to this repository.
+You are free to reuse both. Please credit Riles Pilipinas and link back to this repository.
 
 Article headlines and the linked articles belong to their publishers. Map tiles belong to CARTO and map data to OpenStreetMap contributors.
