@@ -19,8 +19,15 @@ export const lines = D.lines.map(L => {
   const built = figures.map(H => ({ txt: H.txt, part: H.seg ? H.seg.name : '', when: asOfTxt(H.o), note: figureNote(H.o), id: claimId.headline(L, H) }));
   // Everything the page shows for this line, so its group at the bottom lists all the sources behind it.
   const shown = [L.targetPartial, L.targetFull, ...figures.map(H => H.o), ...L.stations.map(figureOf)];
+  // One row per target date, then how much is built. A built figure's note says which part it is for and when it was reported.
+  const rows = [
+    ...targets.map(t => ({ label: t.label, figs: [{ value: t.date, note: t.note }] })),
+    { label: 'Built', figs: built.length
+      ? built.map(b => ({ value: b.txt, note: [b.part, b.when].filter(Boolean).join(', ') + (b.note ? '. ' + b.note : '') }))
+      : [{ value: 'No figure reported' }] },
+  ];
   return {
-    L, targets, built,
+    L, rows,
     // The date the map shows: the next target still ahead.
     next: targets.find(t => !t.opened) || targets[0],
     sources: group(L.name, [...targets.map(t => fact(t.label, t.date, t.id)), ...built.map(b => fact(b.part ? 'Built, ' + b.part : 'Built', b.txt, b.id))],

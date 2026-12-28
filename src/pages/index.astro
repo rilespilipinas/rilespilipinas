@@ -1,6 +1,7 @@
 ---
-// Home: a map of the four lines with each one's next date, then for each line a photo, its target dates, how much is
-// built and a strip of its stations. Under those, the newest news links (a whole row opens its article), the questions, a card about the site, and the sources.
+// Home: a map of the four lines with each one's next date, then for each line a photo, a list of its target dates and
+// how much is built (one fact per row), and a strip of its stations. A key beside the heading says what the station dots mean.
+// Under those, the newest news links (a whole row opens its article), the questions, a card about the site, and the sources.
 import Base from '../layouts/Base.astro';
 import '../styles/home.css';
 import FactMark from '../components/FactMark.astro';
@@ -34,20 +35,16 @@ const counts = [['/sources/', rows(sources), 'Sources'], ['/news/', rows(news), 
   <main><div class="wrap"><h1>Construction progress of four Philippine railway lines</h1>
     <p class="hm-lede">Opening dates and how much is built, each with a link to its source.</p>
     <LinesMap />
-    <section class="hm-sec"><h2 class="hm-big">Opening dates and targets</h2>
-    <div class="hm-lines">{lines.map(({ L, targets, built, photo }) => <article>
+    <section class="hm-sec"><div class="hm-bar"><h2 class="hm-big">Opening dates and targets</h2>
+      <p class="hm-key"><span><i class="hm-pg"></i>Percent built</span><span><i class="hm-st"></i>Work started</span><span><i class="hm-na"></i>Nothing reported</span></p></div>
+    <div class="hm-lines">{lines.map(({ L, rows: facts, photo }) => <article>
       <div class="hm-head">
         {photo && <Photo L={L} photo={photo} />}
         <div class="hm-info">
           <h3><a class="hm-link" href={lineHref(L)}>{L.name}<Icon name="right" class="hm-go" /></a></h3>
-          <div class="hm-facts">
-            {targets.map(t => <div class="hm-fact"><span class="hm-label">{t.label}</span>
-              <b class="hm-date num">{t.date}</b>
-              {t.note && <span class="hm-note">{t.note}</span>}</div>)}
-            <div class="hm-fact hm-built"><span class="hm-label">Built</span>
-              {built.map(b => <div class="hm-fig"><b class="num">{b.txt}</b>{b.part && <span class="hm-note">{b.part}</span>}{b.when && <span class="hm-note hm-when">{b.when}</span>}{b.note && <span class="hm-note">{b.note}</span>}</div>)}
-              {!built.length && <b>No figure reported</b>}</div>
-          </div>
+          <dl class="hm-facts">
+            {facts.map(({ label, figs }) => <div><dt>{label}</dt><dd>{figs.map(f => <p class="hm-fig"><b class="num">{f.value}</b>{f.note && <span>{f.note}</span>}</p>)}</dd></div>)}
+          </dl>
         </div>
       </div>
       <Strip L={L} />

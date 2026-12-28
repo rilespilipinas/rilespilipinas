@@ -3,7 +3,18 @@
 main h1{margin-bottom:10px}
 .hm-lede{font-size:18px;line-height:1.5;color:var(--ink-2);max-width:60ch;text-wrap:pretty}
 .hm-sec{margin-top:64px}
-.hm-big{font-size:clamp(24px,2.6vw,30px);margin-bottom:28px}
+/* The gaps around a line's block. Each is one and a half times the one before, starting from one 24px line of text. */
+:root{--gap-1:16px;--gap-2:24px;--gap-3:36px;--gap-4:54px;--gap-5:80px}
+/* The heading and the key to the station dots share one row. The key sits at the right. */
+.hm-bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px var(--gap-2);margin-bottom:var(--gap-3)}
+.hm-big{font-size:clamp(24px,2.6vw,30px)}
+.hm-key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--ink-2)}
+.hm-key span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+/* The three dots match the three looks of a station's dot on the strip. */
+.hm-key i{flex:none;width:12px;height:12px;border-radius:50%}
+.hm-key .hm-pg{background:var(--g)}
+.hm-key .hm-st{border:2.5px solid var(--g)}
+.hm-key .hm-na{width:8px;height:8px;margin:0 2px;border:2px solid var(--g-na)}
 
 /* The map. Its land is a step darker than the page, so the map has an edge where land meets the page.
    Each tracked line has its own colour, the one it already has on maps of the network. They are used here only.
@@ -38,12 +49,13 @@ main h1{margin-bottom:10px}
 .hm-map figcaption{margin-top:10px;text-align:right}
 .hm-map figcaption a{text-decoration:none}
 
-.hm-lines{display:flex;flex-direction:column;gap:56px}
+.hm-lines{display:flex;flex-direction:column;gap:var(--gap-5)}
 /* The photo and the block of dates sit side by side, with the same top and the same bottom.
    The name's link covers the whole block of dates, and the block turns grey under the mouse.
-   The words sit 16px inside the block, so the grey has room around them. The photo is its own button. */
-.hm-head{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:stretch}
-.hm-info{position:relative;padding:14px 16px 16px;border-radius:var(--r)}
+   The words sit 16px inside the block (--in), so the grey has room around them. With the 20px between the two,
+   the words start 36px from the photo. The photo is its own button. */
+.hm-head{--in:16px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:stretch}
+.hm-info{position:relative;padding-top:14px;border-radius:var(--r)}
 .hm-link{color:inherit;text-decoration:none}
 .hm-link::after{content:"";position:absolute;inset:0;z-index:1;border-radius:var(--r)}
 .hm-link:focus-visible{outline:none}
@@ -53,33 +65,37 @@ main h1{margin-bottom:10px}
 .hm-photo{width:100%;margin:0;border-radius:var(--r);overflow:hidden;background:var(--surface-2);aspect-ratio:3/2}
 .hm-photo .ph-hint{width:24px;height:24px;right:6px;bottom:6px}
 .hm-go{margin-left:6px}
-.hm-info h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
-.hm-facts{display:grid;grid-template-columns:minmax(0,290fr) minmax(0,300fr) minmax(0,190fr);gap:24px;margin-top:12px}
-.hm-fact,.hm-fig{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.hm-label{font-size:14px;color:var(--ink-2)}
-.hm-date{font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
-.hm-note{text-wrap:pretty;font-size:14px;line-height:1.4;color:var(--ink-2)}
-.hm-when::first-letter{text-transform:uppercase}
-.hm-fig b{font-size:18px;line-height:30px}
-.hm-fig+.hm-fig{margin-top:8px}
-.hm-fig+.hm-fig b{line-height:24px}
+.hm-info h3{padding:0 var(--in);font-size:22px;font-weight:700;letter-spacing:-.01em}
+/* The dates and the built figures: one fact per row, its label at the left and its value at the right, with a thin rule between rows.
+   A value's note follows it on the same line. A row with two figures lists them one under the other.
+   The rules run the full width of the block, to the edge of the page. The last row has no rule under it:
+   it ends where the block and the photo end. */
+.hm-facts{margin:var(--gap-1) 0 0;border-top:1px solid var(--line)}
+.hm-facts>div{display:grid;grid-template-columns:148px minmax(0,1fr);column-gap:var(--gap-2);padding:10px var(--in);border-bottom:1px solid var(--line)}
+@media (min-width:861px){.hm-facts>div:last-child{border-bottom:0}}
+.hm-facts dt{font-size:14px;line-height:26px;color:var(--ink-2)}
+.hm-facts dd{margin:0}
+.hm-fig b{margin-right:10px;font-size:18px;font-weight:700;line-height:26px;white-space:nowrap}
+.hm-fig span{font-size:14px;line-height:1.4;color:var(--ink-2)}
 @media (hover:hover) and (pointer:fine){
   .hm-info:hover{background:var(--surface-2)}
   .hm-info:hover .hm-link{text-decoration:underline;text-underline-offset:4px}
   .hm-news li:hover .hm-title a,.hm-q a:hover,.hm-counts a:hover span,.hm-map figcaption a:hover{text-decoration:underline;text-underline-offset:3px}
 }
 @media (max-width:1100px){
-  .hm-head{grid-template-columns:220px minmax(0,1fr);gap:12px}
-  .hm-info{padding:10px 12px 12px}
-  .hm-date{font-size:19px}
-  .hm-facts{gap:16px}
+  .hm-head{--in:12px;grid-template-columns:220px minmax(0,1fr);gap:12px}
+  .hm-info{padding-top:10px}
 }
-/* On a phone the photo sits beside the name, and the dates take the full width under both. */
+/* On a phone the key drops under the heading. The photo sits beside the name, and the rows of dates take the full width under both.
+   A value can run onto a second line, and its note sits under it and starts with a capital.
+   A label that runs onto a second line keeps its lines close, and its first line stays level with the value. */
 @media (max-width:860px){
   main h1{margin-bottom:8px}
   .hm-lede{font-size:16px}
   .hm-sec{margin-top:44px}
-  .hm-big{margin-bottom:20px}
+  .hm-bar{margin-bottom:20px}
+  .hm-key{width:100%}
+  .hm-lines{gap:56px}
   .hm-map{margin-top:24px}
   .hm-map svg{aspect-ratio:var(--tall)}
   .hm-box{display:none}
@@ -89,15 +105,16 @@ main h1{margin-bottom:10px}
   .hm-dates span{font-size:12.5px;color:var(--ink-2)}
   .hm-dates i{display:inline-block;width:18px;height:5px;margin-right:7px;border-radius:3px;background:var(--c);vertical-align:middle}
   .hm-map figcaption{margin-top:18px;text-align:left}
-  .hm-date{font-size:20px;text-wrap:balance}
-  .hm-head{position:relative;grid-template-columns:96px minmax(0,1fr);gap:12px 14px;align-items:center}
+  .hm-head{--in:0px;position:relative;grid-template-columns:96px minmax(0,1fr);gap:12px 14px;align-items:center}
   .hm-info{display:contents}
   .hm-info h3{font-size:20px}
-  .hm-facts{grid-column:1/-1;margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
-  .hm-built{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
-  .hm-built .hm-label{grid-column:1/-1}
-  .hm-fig+.hm-fig{margin-top:0}
-  .hm-fig+.hm-fig b{line-height:30px}
+  .hm-facts{grid-column:1/-1;margin:0}
+  .hm-facts>div{grid-template-columns:112px minmax(0,1fr);column-gap:12px}
+  .hm-facts dt{padding-top:4px;line-height:18px}
+  .hm-fig b{display:block;margin-right:0;white-space:normal;text-wrap:balance}
+  .hm-fig span{display:block}
+  .hm-fig span::first-letter{text-transform:uppercase}
+  .hm-fig+.hm-fig{margin-top:6px}
 }
 
 /* Under the lines: the newest news links beside the questions, then a card about the site. */
@@ -147,14 +164,15 @@ main h1{margin-bottom:10px}
 /* The strip: one stop per station, the name and figure under each dot.
    It scrolls sideways when the stations do not fit, and each stop is a snap point so none is left cut at the left edge.
    The dot centre and the track both sit 20px from the top. */
-.strip{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;margin-top:16px}
+.strip{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;margin-top:var(--gap-3)}
+@media (max-width:860px){.strip{margin-top:var(--gap-1)}}
 .strip-scroll{position:relative;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x mandatory}
 .strip-scroll::-webkit-scrollbar{display:none}
 .strip-map{display:flex;min-width:100%}
 /* Each segment is 104px per station (set inline) and grows only when the whole line fits.
    The track runs on from one segment to the next. It breaks only before a branch, inside the branch's first column. */
-.strip-seg{min-width:0;display:flex;background:linear-gradient(var(--ink),var(--ink)) 0 18.5px/100% 3px no-repeat}
-.strip-seg.branch{background-size:calc(100% - 28px) 3px;background-position:28px 18.5px}
+.strip-seg{min-width:0;display:flex;background:linear-gradient(var(--ink),var(--ink)) 0 19px/100% 2px no-repeat}
+.strip-seg.branch{background-size:calc(100% - 28px) 2px;background-position:28px 19px}
 .stop{position:relative;flex:1 0 0;min-width:0;scroll-snap-align:start;padding:12px 4px 6px;display:flex;flex-direction:column;align-items:center;text-align:center;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .stop i{position:relative;flex:none;width:16px;height:16px;margin-bottom:12px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 2px var(--surface);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 /* Three looks only. Solid green: a source gives a percent (the number is in the text under the name).
@@ -169,10 +187,9 @@ main h1{margin-bottom:10px}
 .stop.shared i{box-shadow:none}
 .stop:active i{transform:scale(.9)}
 .stop:focus-visible{outline-offset:-3px}
-.stop-name{overflow-wrap:anywhere;font-size:12.5px;font-weight:500;line-height:1.25;color:var(--ink-2)}
+.stop-name{overflow-wrap:anywhere;text-wrap:balance;font-size:12.5px;font-weight:500;line-height:1.25;color:var(--ink-2)}
 .stop:not(.na) .stop-name{color:var(--ink);font-weight:600}
 .stop-pc{margin-top:2px;font-size:12px;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums}
-.stop.st .stop-pc{font-weight:500}
 .stop.na .stop-pc{color:var(--ink-2)}
 @media (hover:hover) and (pointer:fine){.stop:hover i{transform:scale(1.25)}.stop:hover .stop-name{text-decoration:underline;text-underline-offset:3px}}
 /* A cap at each end of the track says where that direction leads and scrolls the strip that way.
@@ -181,8 +198,8 @@ main h1{margin-bottom:10px}
 .strip-cap,.strip-pager{display:none}
 .strip[data-over]{grid-template-columns:auto minmax(0,1fr) auto}
 .strip[data-over] .strip-cap{display:flex}
-.strip-cap{flex-direction:column;align-items:center;width:84px;border:0;padding:0 0 6px;color:var(--ink);background:linear-gradient(var(--ink),var(--ink)) 100% 18.5px/50% 3px no-repeat}
-.strip-cap:last-of-type{background-position:0 18.5px}
+.strip-cap{flex-direction:column;align-items:center;width:84px;border:0;padding:0 0 6px;color:var(--ink);background:linear-gradient(var(--ink),var(--ink)) 100% 19px/50% 2px no-repeat}
+.strip-cap:last-of-type{background-position:0 19px}
 .strip-arrow{position:relative;display:grid;place-items:center;width:28px;height:28px;margin-top:6px;background:var(--ink);color:var(--surface);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 .strip-cap:first-child .strip-arrow svg{transform:scaleX(-1)}
 .strip-cap:active .strip-arrow{transform:scale(.97)}

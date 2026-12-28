@@ -1,7 +1,7 @@
 ---
 // The station strip: one stop per station, in route order. Each stop opens that station on the line page.
 import Cap from './Cap.astro';
-import { SCOPE, look, panelHref, pct, shared, stationShort, stationTxt } from '../../lib/format.js';
+import { SCOPE, look, panelHref, pct, shared, started, stationShort, stationTxt } from '../../lib/format.js';
 const { L } = Astro.props;
 const first = L.stations[0], last = L.stations.at(-1);
 // Whether the track runs straight from one station to the next. False where a branch leaves from an earlier station.
@@ -10,6 +10,8 @@ const segs = (L.segments || []).map(S => L.stations.filter(s => s.segmentId === 
   .map((sts, i, all) => ({ sts, branch: i > 0 && !joined(all[i - 1].at(-1), sts[0]) }));
 // Whether two neighbours share one figure, so the pale band joins them.
 const same = (a, b) => a && b && shared(a) && shared(b) && JSON.stringify(a.completion) === JSON.stringify(b.completion);
+// The words under a station's name. Work started shows as the green ring alone, so only a percent is written out.
+const under = s => started(s) ? '' : stationShort(s);
 // Shown on hover. A percent for one station needs no explaining.
 const tip = s => pct(s.completion) == null ? stationTxt(s) : shared(s) ? SCOPE[s.completion.basis] + ', not this station alone' : undefined;
 import Icon from '../Icon.astro';
@@ -19,8 +21,8 @@ import Icon from '../Icon.astro';
   <Cap dir={-1} to={first.name} />
   <div class="strip-scroll"><div class="strip-map">
     {segs.map(({ sts, branch }) => <div class:list={['strip-seg', branch && 'branch']} style={'flex:' + sts.length + ' 0 ' + sts.length * 104 + 'px'}>
-      {sts.map((s, i) => { const under = stationShort(s), sh = shared(s); return (
-        <a class:list={['stop', look(s), sh && 'shared', sh && !same(sts[i - 1], s) && 'band-first', sh && !same(s, sts[i + 1]) && 'band-last']} href={panelHref(L, s)} title={tip(s)} aria-label={s.name + ', ' + stationTxt(s)}><i></i><span class="stop-name">{s.name}</span>{under && <span class="stop-pc">{under}</span>}</a>); })}
+      {sts.map((s, i) => { const pc = under(s), sh = shared(s); return (
+        <a class:list={['stop', look(s), sh && 'shared', sh && !same(sts[i - 1], s) && 'band-first', sh && !same(s, sts[i + 1]) && 'band-last']} href={panelHref(L, s)} title={tip(s)} aria-label={s.name + ', ' + stationTxt(s)}><i></i><span class="stop-name">{s.name}</span>{pc && <span class="stop-pc">{pc}</span>}</a>); })}
     </div>)}
   </div></div>
   <Cap dir={1} to={last.name} />
