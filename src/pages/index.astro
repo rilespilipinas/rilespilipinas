@@ -1,9 +1,10 @@
 ---
 // Home: a map of the four lines with each one's next date, then for each line a photo, its target dates, how much is
-// built and a strip of its stations. Under those, the newest news links, the questions, a card about the site, and the sources.
+// built and a strip of its stations. Under those, the newest news links (a whole row opens its article), the questions, a card about the site, and the sources.
 import Base from '../layouts/Base.astro';
 import '../styles/home.css';
 import FactMark from '../components/FactMark.astro';
+import Icon from '../components/Icon.astro';
 import Sources from '../components/Sources.astro';
 import LinesMap from '../components/home/Map.astro';
 import Photo from '../components/home/Photo.astro';
@@ -38,7 +39,7 @@ const counts = [['/sources/', rows(sources), 'Sources'], ['/news/', rows(news), 
       <div class="hm-head">
         {photo && <Photo L={L} photo={photo} />}
         <div class="hm-info">
-          <h3><a class="hm-link" href={lineHref(L)}>{L.name}<svg class="hm-go" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></a></h3>
+          <h3><a class="hm-link" href={lineHref(L)}>{L.name}<Icon name="right" class="hm-go" /></a></h3>
           <div class="hm-facts">
             {targets.map(t => <div class="hm-fact"><span class="hm-label">{t.label}</span>
               <b class="hm-date num">{t.date}</b>
@@ -58,16 +59,17 @@ const counts = [['/sources/', rows(sources), 'Sources'], ['/news/', rows(news), 
           <div class="hm-title"><a href={it.href} target="_blank" rel="noopener">{it.title}</a><FactMark label={it.label} /></div>
           <span class="hm-on">{it.lines.map(id => lineById(id).shortName).join(', ')}</span>
           <span class="hm-by">{it.by}</span>
+          <Icon name="out" row class="hm-out" />
         </li>)}</ul></section>
       <section class="hm-sec"><div class="hm-h"><h2>Common questions</h2><a href="/faq/">All questions</a></div>
-        <ul class="hm-q">{D.faq.questions.map(q => <li><a href={'/faq/#' + q.slug}>{q.question}<svg class="hm-go" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></a></li>)}</ul></section>
+        <ul class="hm-q">{D.faq.questions.map(q => <li><a href={'/faq/#' + q.slug}>{q.question}<Icon name="right" row class="hm-go" /></a></li>)}</ul></section>
     </div>
     <section class="hm-about">
       <div><h2>About this tracker</h2>
         <p>{INDEPENDENT}</p>
         <p>A figure that no source gives is left out.</p>
         <p class="hm-more"><a href="/how-we-check/">How we check</a></p></div>
-      <div class="hm-counts">{counts.map(([href, n, label]) => <a href={href}><b class="num">{n}</b><span>{label}<svg class="hm-go" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span></a>)}</div>
+      <div class="hm-counts">{counts.map(([href, n, label]) => <a href={href}><b class="num">{n}</b><span>{label}<Icon name="right" class="hm-go" /></span></a>)}</div>
     </section>
     <Sources groups={lines.map(x => x.sources)} all={{ href: '/sources/', text: 'All ' + rows(sources) + ' sources' }} />
   </div></main>

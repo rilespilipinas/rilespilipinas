@@ -4,10 +4,11 @@
 // The browser must not put old choices back on a reload, because the address holds them.
 import { D } from '../../lib/data.js';
 const { what, topics, topicLabel = 'Topic', topicAll = 'All topics' } = Astro.props;
+import Icon from '../Icon.astro';
 ---
 <form class="lf" id="filters" role="search" autocomplete="off">
   <input type="search" name="q" placeholder={'Search ' + what} aria-label={'Search ' + what}>
-  <button type="button" class="btn lf-open" id="open" aria-expanded="false" aria-controls="choices">Filters<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4"/></svg></button>
+  <button type="button" class="btn lf-open" id="open" aria-expanded="false" aria-controls="choices">Filters<Icon name="down" /></button>
   <div class="lf-on" id="on" hidden><span></span><button type="button" class="lf-clear on">Clear filters</button></div>
   <div class="lf-choices" id="choices">
     <select name="line" aria-label="Line"><option value="">All lines</option>{D.lines.map(L => <option value={L.id}>{L.name}</option>)}</select>

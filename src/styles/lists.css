@@ -37,15 +37,14 @@
 .l-d,.l-b,.l-l,.l-n{font-size:14px;color:var(--ink-3)}
 .l-l>span{display:block}
 .l-n{grid-column:5;text-align:right}
-.l-go{grid-column:-2;grid-row:1;align-self:start;margin-top:5px;color:var(--ink-3)}
-@media (hover:hover) and (pointer:fine){.lrow:hover .l-t>a{text-decoration:underline;text-underline-offset:3px}.lrow:hover .l-go{color:var(--ink)}}
+.l-go{grid-column:-2;grid-row:1;align-self:start;margin-top:5px}
+@media (hover:hover) and (pointer:fine){.lrow:hover .l-t>a{text-decoration:underline;text-underline-offset:3px}}
 
 @media (min-width:861px) and (max-width:1199px){.lf input[type=search]{flex-basis:100%}}
 @media (max-width:860px){
   .lf{gap:10px 12px}
   .lf input[type=search]{flex:1 1 0;font-size:16px}
   .lf-open{display:inline-flex;font-size:16px;font-weight:500}
-  .lf-open svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
   .lf-open[aria-expanded=true] svg{transform:rotate(180deg)}
   .lf-open[aria-expanded=false]~.lf-choices,.lf-open[aria-expanded=true]~.lf-on{display:none}
   .lf-on:not([hidden]){display:flex;flex:1 1 100%;gap:16px;align-items:center;justify-content:space-between;font-size:15px}

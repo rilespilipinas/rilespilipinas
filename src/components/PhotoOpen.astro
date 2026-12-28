@@ -7,5 +7,6 @@ const { file, label, goHref, goLabel } = Astro.props;
 // The large copy is never wider than the file itself, so it is not stretched.
 const w = Math.min(file.width, 1920);
 const big = await getImage({ src: file, width: w });
+import Icon from './Icon.astro';
 ---
-<button type="button" class="ph-open" data-photo={big.src} data-w={w} data-go-href={goHref} data-go-label={goLabel} aria-label={label}><slot /><span class="ph-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></button>
+<button type="button" class="ph-open" data-photo={big.src} data-w={w} data-go-href={goHref} data-go-label={goLabel} aria-label={label}><slot /><span class="ph-hint" aria-hidden="true"><Icon name="enlarge" /></span></button>

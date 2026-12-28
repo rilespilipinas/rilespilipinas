@@ -6,6 +6,7 @@ const { L, x } = Astro.props;
 const { S, built, opens, status } = x;
 const wide = r => r.stations.length > 1 || shared(r.stations[0]);
 const covers = r => r.stations.length > 1 ? ', shared with other stations' : wide(r) ? ', ' + SCOPE[r.stations[0].completion.basis].toLowerCase() : '';
+import Icon from '../Icon.astro';
 ---
 <section class="ln-sec">
   <div class="ln-sh"><h2>{S.name}</h2>
@@ -17,7 +18,7 @@ const covers = r => r.stations.length > 1 ? ', shared with other stations' : wid
   </div>
   <ol class="ln-list">
     {x.runs.map(r => <li class="ln-run" hidden={r.late}><ol>
-      {r.stations.map(s => <li><a class="ln-row" href={stationHref(L, s)} data-slug={s.slug} data-astro-prefetch="false"><i class={'ln-dot ' + look(s)}></i><span>{s.name}</span><span class="vh">, {stationTxt(s)}{covers(r)}</span><svg class="ln-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>)}
+      {r.stations.map(s => <li><a class="ln-row" href={stationHref(L, s)} data-slug={s.slug} data-astro-prefetch="false"><i class={'ln-dot ' + look(s)}></i><span>{s.name}</span><span class="vh">, {stationTxt(s)}{covers(r)}</span><Icon name="right" row class="ln-go" /></a></li>)}
     </ol>{r.txt && <span class:list={['ln-val', 'num', wide(r) && 'many']} aria-hidden="true">{r.txt}</span>}</li>)}
   </ol>
   {x.more > 0 && <button type="button" class="btn ln-more" data-more>Show {x.more} more stations</button>}

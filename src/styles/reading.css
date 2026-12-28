@@ -1,7 +1,7 @@
 /* Reading pages: FAQ, How we check and Credits. Rows with a title and a short text; some open in place. */
 .rd h2,.rd h3{text-wrap:pretty}
 .rd p{color:var(--ink-2);text-wrap:pretty}
-.rd-chev{flex:none;width:20px;height:20px;fill:none;stroke:var(--ink-3);stroke-width:2.5;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rd-chev{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 @media (prefers-reduced-motion:reduce){.rd-chev{transition:none}}
 
 /* Rows */
@@ -21,7 +21,7 @@
 .rd-body>.btn{margin-top:24px}
 /* A closed row that the browser's page search can still look into. The browser skips drawing what is in it. */
 .rd-body[hidden=until-found]{display:block!important;padding:0}
-@media (hover:hover) and (pointer:fine){.rd-row[data-open] .rd-head:hover :is(h2,h3){text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.rd-row[data-open] .rd-head:hover .rd-chev{stroke:var(--ink)}}
+@media (hover:hover) and (pointer:fine){.rd-row[data-open] .rd-head:hover :is(h2,h3){text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}}
 
 /* FAQ: a heading over each group of questions, and links to the groups under the title */
 .faq-jump{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}

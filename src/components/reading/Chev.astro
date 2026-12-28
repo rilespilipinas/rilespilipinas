@@ -1,1 +1,7 @@
-<svg class="rd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+---
+// The arrow that shows a part opens. At the end of a row it is the large size and grey.
+// small: it sits beside words (the Sources line of a FAQ answer), so it follows their size and color.
+import Icon from '../Icon.astro';
+const { small } = Astro.props;
+---
+<Icon name="down" size={small ? undefined : 'lg'} row={!small} class="rd-chev" />

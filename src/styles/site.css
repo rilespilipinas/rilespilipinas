@@ -12,8 +12,9 @@
   --route:#08286e;
   --font:"Hanken Grotesk Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:8px;
-  /* The arrow on a select, drawn in --ink-3. An image cannot read a token, so the color is written out. */
-  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%235a6780' stroke-width='2'%3E%3Cpath d='M1.5 4 6 8.5 10.5 4'/%3E%3C/svg%3E");
+  /* The arrow on a select: the 'down' shape of src/components/Icon.astro, drawn in --ink-3 as it is beside 16px text: 16px with a 2px line.
+     An image cannot read a token or use a component, so the shape and the color are written out. */
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a6780' stroke-width='3'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
 }
 /* ThemeScript.astro sets data-theme from the reader's choice, or from the device. With scripts off the site is light. */
 :root[data-theme=dark]{
@@ -22,7 +23,7 @@
   --surface:#121b2e; --surface-2:#192540; --line:#2a3757; --field:#121b2e;
   --ink:#eaf0fb; --ink-2:#b3bfd6; --ink-3:#8593ad;
   --g:#44c080; --soil:#f0a93a;
-  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%238593ad' stroke-width='2'%3E%3Cpath d='M1.5 4 6 8.5 10.5 4'/%3E%3C/svg%3E");
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238593ad' stroke-width='3'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
   --warn-bg:#3a2c0c; --warn-ink:#ffd78a;
 }
 *{box-sizing:border-box}
@@ -56,7 +57,7 @@ button,.btn{-webkit-tap-highlight-color:transparent}
 .btn:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--ink)}.btn.primary:hover{opacity:.88}}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
-select{font:inherit;min-height:44px;padding:8px 32px 8px 14px;border-radius:var(--r);border:1px solid var(--line);color:var(--ink);-webkit-appearance:none;appearance:none;background:var(--field) var(--arrow) right 14px center/12px no-repeat}
+select{font:inherit;min-height:44px;padding:8px 38px 8px 14px;border-radius:var(--r);border:1px solid var(--line);color:var(--ink);-webkit-appearance:none;appearance:none;background:var(--field) var(--arrow) right 14px center/16px no-repeat}
 
 /* Header: the site's pages, and a second row with the railway lines */
 .top{background:var(--navy);color:#fff}
@@ -71,7 +72,6 @@ select{font:inherit;min-height:44px;padding:8px 32px 8px 14px;border-radius:var(
 @media (hover:hover) and (pointer:fine){.top nav a:hover{border-color:currentColor}}
 /* The light and dark button. The margins line its icon up with the edge of the page and with the links. */
 .theme{display:grid;place-items:center;width:44px;height:44px;margin:0 -12px;padding:0;border:0;border-radius:var(--r);background:none}
-.theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .theme:active{background:rgba(255,255,255,.16)}
 @media (hover:hover) and (pointer:fine){.theme:hover{background:rgba(255,255,255,.12)}}
 :root:not([data-theme=dark]) .theme .sun,:root[data-theme=dark] .theme .moon{display:none}
@@ -104,6 +104,17 @@ body .leaflet-container{font-family:var(--font);background:var(--surface-2)}
 :root[data-theme=dark] .leaflet-bar{border-color:var(--line)}
 :root[data-theme=dark] .leaflet-control-attribution a{color:inherit}
 
+/* Every icon (src/components/Icon.astro), drawn with square ends. An icon follows the text it sits in:
+   it is as tall as the font size, and its line is one eighth of that, so 16px text gets a 16px icon with a 2px line.
+   .ic-lg is a fixed 20px with a 2px line, for a button that is only an icon and for the arrow at the end of a row with a heading.
+   A click on an icon goes to the link or button it belongs to. */
+.ic{flex:none;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:.125em;pointer-events:none}
+.ic *{vector-effect:non-scaling-stroke}
+.ic-lg{width:20px;height:20px;stroke-width:2px}
+/* At the end of a row the icon is grey, and dark while the mouse is on the row. Beside words it takes their color. */
+.ic-row{color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){:is(a,li,.rd-head):hover>.ic-row{color:var(--ink)}}
+
 /* Fact-check ?: after a fact marked Our reading (amber) or Unconfirmed (grey dashed).
    The invisible ::after gives a tap area of about 44px. */
 .fq{position:relative;display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;border-radius:50%;background:none;color:inherit;font:800 11px/1 var(--font);cursor:pointer;vertical-align:middle;flex:none;text-align:center}
@@ -128,9 +139,9 @@ body .leaflet-container{font-family:var(--font);background:var(--surface-2)}
 
 /* The grey behind a row under the mouse, in every list of links. It starts 8px before the text and ends 8px after.
    A video row also turns grey while a finger is on its link, in place of the browser's tap flash. */
-.lrow,.sl li,.vd-list li{isolation:isolate}
+.lrow,.sl li,.vd-list li,.hm-news li,.hm-q li{isolation:isolate}
 .vd-list li:has(a:active)::before{content:"";position:absolute;inset:0 -8px;z-index:-1;border-radius:var(--r);background:var(--surface-2)}
-@media (hover:hover) and (pointer:fine){:is(.lrow,.sl li,.vd-list li):hover::before{content:"";position:absolute;inset:0 -8px;z-index:-1;border-radius:var(--r);background:var(--surface-2)}}
+@media (hover:hover) and (pointer:fine){:is(.lrow,.sl li,.vd-list li,.hm-news li,.hm-q li):hover::before{content:"";position:absolute;inset:0 -8px;z-index:-1;border-radius:var(--r);background:var(--surface-2)}}
 
 /* The sources at the bottom of a page: one row per source with its date beside it, then the facts that carry a ?.
    The link covers its whole row, and the ? sits above it. */
@@ -173,7 +184,6 @@ body .leaflet-container{font-family:var(--font);background:var(--surface-2)}
 .ph-open :is(picture,img){display:block;width:100%;height:100%;object-fit:cover}
 .ph-open:active img{opacity:.85}
 .ph-hint{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:30px;height:30px;border-radius:4px;background:rgba(12,27,51,.82);color:#fff;pointer-events:none}
-.ph-hint svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* The large photo view. It covers the page, shows the photo uncropped, and keeps the caption and credit under it. */
 html:has(dialog.pv[open]){overflow:hidden}
@@ -188,7 +198,6 @@ dialog.pv[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-r
 .pv-x,.pv-arrow{border:0;background:rgba(255,255,255,.1);color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:background 160ms,transform 160ms cubic-bezier(.23,1,.32,1)}
 .pv-x:active,.pv-arrow:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.pv-x:hover,.pv-arrow:hover{background:rgba(255,255,255,.22)}}
-.pv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pv-stage{position:relative;min-height:0}
 /* One slide per photo. The strip scrolls sideways and stops on each photo, so a swipe follows the finger.
    The photo grows a little as the view fades in. */

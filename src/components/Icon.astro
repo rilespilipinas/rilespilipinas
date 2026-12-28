@@ -1,0 +1,21 @@
+---
+// Every icon on the site: one drawing of each shape, all on the same 24 by 24 grid. site.css (.ic) sets the size and the line.
+// An icon follows the size of the text it sits in, so put it inside the element that holds its words.
+// Props: name (a shape below); size: 'lg' for a fixed 20px, in a button that is only an icon or at the end of a row with a heading;
+// row: the icon sits at the end of a row, so it is grey and turns dark under the mouse; class: classes that place it.
+// The arrow on a select is the 'down' shape again, written out in site.css (--arrow).
+const SHAPES = {
+  right: '<path d="M9 5l7 7-7 7"/>',
+  left: '<path d="M15 5l-7 7 7 7"/>',
+  down: '<path d="M5 9l7 7 7-7"/>',
+  // The link opens another site.
+  out: '<path d="M7.5 4.5h12v12M19.5 4.5 5.5 18.5"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  enlarge: '<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/>',
+};
+const { name, size, row, class: place } = Astro.props;
+if (!SHAPES[name]) throw new Error('Icon: no shape named ' + name);
+---
+<svg class:list={['ic', size === 'lg' && 'ic-lg', row && 'ic-row', place]} viewBox="0 0 24 24" aria-hidden="true" set:html={SHAPES[name]} />

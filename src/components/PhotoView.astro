@@ -1,13 +1,14 @@
 ---
 // The large photo view. One per page, opened by any PhotoOpen button.
 // Photos inside the same [data-photo-group] open as a set that can be moved through.
+import Icon from './Icon.astro';
 ---
 <dialog class="pv" id="photoview" aria-label="Photo">
-  <div class="pv-top"><button class="pv-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="pv-top"><button class="pv-x" type="button" aria-label="Close"><Icon name="close" size="lg" /></button></div>
   <div class="pv-stage">
     <div class="pv-strip"></div>
-    <button class="pv-arrow" type="button" data-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="pv-arrow" type="button" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="pv-arrow" type="button" data-step="-1" aria-label="Previous photo"><Icon name="left" size="lg" /></button>
+    <button class="pv-arrow" type="button" data-step="1" aria-label="Next photo"><Icon name="right" size="lg" /></button>
   </div>
   <div class="pv-foot"><div class="pv-cap"></div></div>
 </dialog>

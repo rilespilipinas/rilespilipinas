@@ -40,12 +40,11 @@ body .leaflet-tooltip{font-family:var(--font);font-weight:700;font-size:13px;col
 .ln-list>.ln-run:first-child>ol>li:first-child .ln-row::before{top:50%}
 .ln-list>.ln-run:last-child>ol>li:last-child .ln-row::before{bottom:50%}
 .ln-row:active{background:var(--surface-2)}
-@media (hover:hover) and (pointer:fine){.ln-row:hover{background:var(--surface-2)}.ln-row:hover .ln-go{stroke:var(--ink)}}
+@media (hover:hover) and (pointer:fine){.ln-row:hover{background:var(--surface-2)}}
 .ln-dot{position:relative;flex:none;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 2px var(--surface)}
 .ln-dot.pg{background:var(--g)}
 .ln-dot.st{border:2.5px solid var(--g)}
 .ln-dot.na{width:10px;height:10px;margin:0 3px;border:2px solid var(--g-na)}
-.ln-go,.ln-nav svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--ink-3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* One figure. When several stations share it, one pale block spans them all. */
 .ln-val{position:absolute;right:30px;top:0;bottom:0;min-width:96px;width:max-content;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;white-space:nowrap;font-weight:600;font-size:15px;pointer-events:none}
 .ln-val.many{top:3px;bottom:3px;border-radius:var(--r);background:color-mix(in srgb,var(--g) 9%,transparent)}

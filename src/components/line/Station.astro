@@ -13,8 +13,9 @@ const c = s.completion, p = shownPhoto(s), img = photoFile(p);
 const cap = x => x.replace(/^./, y => y.toUpperCase()), sources = panelSources(L, s);
 const inter = s.interchanges || [], word = p && p.kind === 'render' ? 'image' : 'photo';
 const taken = p && (p.kind === 'render' ? "Artist's impression, published " : p.shows === 'old-station' ? 'Old station on this site, taken ' : 'Taken ') + fmtDate(p.takenOn);
+import Icon from '../Icon.astro';
 ---
-<div class="ln-nav"><button type="button" class="btn" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All stations</button>
+<div class="ln-nav"><button type="button" class="btn" data-back><Icon name="left" />All stations</button>
   {[[prev, 'Previous'], [next, 'Next']].map(([to, word]) => <button type="button" class="btn" data-to={to && to.slug} disabled={!to} title={to && to.name} aria-label={word + ' station' + (to ? ': ' + to.name : '')}>{word}</button>)}</div>
 <div class="ln-id"><h2 tabindex="-1">{s.name}</h2>{s.city && <p>{s.city}</p>}</div>
 {p && <figure class="ln-photo"><div><PhotoOpen file={img} label={'View the ' + s.name + ' station ' + word + ' larger'}><Image src={img} alt={p.caption} widths={[480, 960]} sizes="(max-width: 860px) 100vw, 480px" loading="lazy" /></PhotoOpen></div>

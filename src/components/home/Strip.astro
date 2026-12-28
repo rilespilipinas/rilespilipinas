@@ -12,6 +12,7 @@ const segs = (L.segments || []).map(S => L.stations.filter(s => s.segmentId === 
 const same = (a, b) => a && b && shared(a) && shared(b) && JSON.stringify(a.completion) === JSON.stringify(b.completion);
 // Shown on hover. A percent for one station needs no explaining.
 const tip = s => pct(s.completion) == null ? stationTxt(s) : shared(s) ? SCOPE[s.completion.basis] + ', not this station alone' : undefined;
+import Icon from '../Icon.astro';
 ---
 <!-- The caps and the row under the strip show only when the stations do not fit (see the script below). -->
 <div class="strip">
@@ -24,8 +25,8 @@ const tip = s => pct(s.completion) == null ? stationTxt(s) : shared(s) ? SCOPE[s
   </div></div>
   <Cap dir={1} to={last.name} />
   <div class="strip-pager">
-    <button type="button" data-dir="-1" aria-disabled="true"><span class="strip-to">&lsaquo; To {first.name}</span><span class="strip-fin">Start of the line</span></button>
-    <button type="button" data-dir="1"><span class="strip-to">To {last.name} &rsaquo;</span><span class="strip-fin">End of the line</span></button>
+    <button type="button" data-dir="-1" aria-disabled="true"><span class="strip-to"><Icon name="left" /> To {first.name}</span><span class="strip-fin">Start of the line</span></button>
+    <button type="button" data-dir="1"><span class="strip-to">To {last.name} <Icon name="right" /></span><span class="strip-fin">End of the line</span></button>
   </div>
 </div>
 <script>
