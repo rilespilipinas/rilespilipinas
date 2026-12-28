@@ -69,6 +69,6 @@ const counts = [['/sources/', rows(sources), 'Sources'], ['/news/', rows(news), 
         <p class="hm-more"><a href="/how-we-check/">How we check</a></p></div>
       <div class="hm-counts">{counts.map(([href, n, label]) => <a href={href}><b class="num">{n}</b><span>{label}<svg class="hm-go" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span></a>)}</div>
     </section>
-    <Sources groups={lines.map(x => x.sources)} />
+    <Sources groups={lines.map(x => x.sources)} all={{ href: '/sources/', text: 'All ' + rows(sources) + ' sources' }} />
   </div></main>
 </Base>
