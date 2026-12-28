@@ -15,7 +15,7 @@ const { title, description, image, nav, line } = Astro.props;
 const NAV = [['news', '/news/', 'News'], ['videos', '/videos/', 'Videos'], ['faq', '/faq/', 'FAQ'], ['sources', '/sources/', 'Sources']];
 // The home page has no title of its own, so its tab and search result also say what the site is.
 const full = title ? title + ' | ' + SITE : SITE + ': Philippine railway progress tracker';
-const desc = description || 'A public tracker of Philippine railway construction: the North-South Commuter Railway, Metro Manila Subway, MRT-7 and the LRT-1 Cavite Extension. Every date and percentage has a link to its source.';
+const desc = description || 'A volunteer site that follows four Philippine railway projects through news and official reports: the North-South Commuter Railway, Metro Manila Subway, MRT-7 and the LRT-1 Cavite Extension.';
 // Link previews need full addresses, so these appear once SITE_URL is set.
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
 const ogImage = image && Astro.site ? new URL(image, Astro.site).href : null;
