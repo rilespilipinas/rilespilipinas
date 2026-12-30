@@ -1,7 +1,7 @@
 ---
 // The station's photo. The date shows under it, and the caption when it adds something. The credit shows in the large view.
-import { Image } from 'astro:assets';
 import PhotoCredit from '../PhotoCredit.astro';
+import PhotoImage from '../PhotoImage.astro';
 import PhotoOpen from '../PhotoOpen.astro';
 import { fmtDate, photoSays } from '../../lib/format.js';
 import { photoFile, photoSizes } from '../../lib/photos.js';
@@ -13,6 +13,6 @@ const sizes = photoSizes(img, 1.45, '100vw - 40px', 740);
 const tag = render ? "Artist's impression" : p.shows === 'old-station' ? 'Old station on this site' : '';
 ---
 <figure class="st-photo">
-  <div><PhotoOpen file={img} label={'View the ' + s.name + ' station ' + (render ? 'image' : 'photo') + ' larger'}><Image src={img} alt={p.caption} widths={[480, 720, 960]} sizes={sizes} /></PhotoOpen>{tag && <span class="st-tag">{tag}</span>}</div>
+  <div><PhotoOpen file={img} label={'View the ' + s.name + ' station ' + (render ? 'image' : 'photo') + ' larger'}><PhotoImage file={img} alt={p.caption} widths={[480, 720, 960]} sizes={sizes} /></PhotoOpen>{tag && <span class="st-tag">{tag}</span>}</div>
   <figcaption><span class={photoSays(p) ? 'st-says' : 'st-more'}>{p.caption}</span><span class="src">{render ? 'Published ' : 'Taken '}{fmtDate(p.takenOn)}<span class="st-more">. <PhotoCredit photo={p} /></span></span></figcaption>
 </figure>

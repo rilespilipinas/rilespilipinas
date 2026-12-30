@@ -3,10 +3,13 @@
 // file: the photo file from photoFile(). label: what the button says to a screen reader.
 // goHref and goLabel: an optional link shown in the large view, such as the way to the station.
 import { getImage } from 'astro:assets';
+import { AVIF } from '../lib/photos.js';
 const { file, label, goHref, goLabel } = Astro.props;
 // The large copy is never wider than the file itself, so it is not stretched.
 const w = Math.min(file.width, 1920);
-const big = await getImage({ src: file, width: w });
+const big = await getImage({ src: file, width: w, ...AVIF });
+// For browsers that cannot show AVIF.
+const webp = await getImage({ src: file, width: w });
 import Icon from './Icon.astro';
 ---
-<button type="button" class="ph-open" data-photo={big.src} data-w={w} data-go-href={goHref} data-go-label={goLabel} aria-label={label}><slot /><span class="ph-hint" aria-hidden="true"><Icon name="enlarge" /></span></button>
+<button type="button" class="ph-open" data-photo={big.src} data-webp={webp.src} data-w={w} data-go-href={goHref} data-go-label={goLabel} aria-label={label}><slot /><span class="ph-hint" aria-hidden="true"><Icon name="enlarge" /></span></button>

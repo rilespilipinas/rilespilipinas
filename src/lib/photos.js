@@ -10,6 +10,10 @@ export function photoFile(p) {
   return f || null;
 }
 
+// How the photos are saved as AVIF. The page and the large view share it, so they share files too.
+// Quality 60 looks like Astro's normal WebP and is about a quarter smaller.
+export const AVIF = { format: 'avif', quality: 60 };
+
 // The sizes text for a photo that fills a box, so the browser can pick the smallest file that is sharp enough.
 // box is the box's width divided by its height. phone (a CSS length) and desk (in px) are its width up to 860px and above.
 // A photo wider than its box is scaled up to fill the height, so it needs a larger file.
