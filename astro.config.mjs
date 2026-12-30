@@ -9,6 +9,8 @@ export default defineConfig({
   outDir: './dist',
   // The list of pages for search engines (sitemap-index.xml). It leaves out pages that are only design trials.
   integrations: [sitemap({ filter: page => !page.includes('/prototypes/') })],
+  // Less work on each AVIF photo, so a build stays short. The files are about the same size.
+  image: { service: { entrypoint: 'astro/assets/services/sharp', config: { avif: { effort: 3 } } } },
   // Fetch a page of this site when the reader points at or touches its link, so it opens at once.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   devToolbar: { enabled: false },

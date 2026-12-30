@@ -1,0 +1,9 @@
+---
+// A photo on a page: AVIF in several sizes, and one WebP for browsers that cannot show AVIF.
+// file: the photo file from photoFile(). widths and sizes: as on Astro's Image.
+import { Image, getImage } from 'astro:assets';
+import { AVIF } from '../lib/photos.js';
+const { file, alt, widths, sizes } = Astro.props;
+const avif = await getImage({ src: file, widths, ...AVIF });
+---
+<picture><source type="image/avif" srcset={avif.srcSet.attribute} sizes={sizes} /><Image src={file} alt={alt} width={720} /></picture>

@@ -20,7 +20,12 @@ import Icon from './Icon.astro';
   let items: HTMLElement[] = [], n = 0, aim = 0;
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
   // Only the photo in view and its neighbours are loaded.
-  const near = () => strip.querySelectorAll('img').forEach((i, k) => { if (!i.getAttribute('src') && Math.abs(k - n) < 2) i.src = items[k].dataset.photo || ''; });
+  const near = () => strip.querySelectorAll('img').forEach((i, k) => {
+    if (i.getAttribute('src') || Math.abs(k - n) > 1) return;
+    // The AVIF is set first, so the WebP loads only in a browser that cannot show AVIF.
+    i.previousElementSibling!.setAttribute('srcset', items[k].dataset.photo || '');
+    i.src = items[k].dataset.webp || '';
+  });
   const el = (tag: string, attrs: Record<string, string> = {}) => { const x = document.createElement(tag); Object.keys(attrs).forEach(k => x.setAttribute(k, attrs[k])); return x; };
 
   // The caption and credit are copied from the page, so they are written in one place only.
@@ -48,9 +53,10 @@ import Icon from './Icon.astro';
     items = g ? [...g.querySelectorAll<HTMLElement>('[data-photo]')] : [b];
     n = aim = items.indexOf(b);
     strip.replaceChildren(...items.map(x => {
-      const f = el('figure'), i = el('img', { alt: x.querySelector('img')?.alt || '' });
+      const f = el('figure'), pic = el('picture'), i = el('img', { alt: x.querySelector('img')?.alt || '' });
       i.style.maxWidth = 'min(100%,' + x.dataset.w + 'px)';
-      f.append(i); return f;
+      pic.append(el('source', { type: 'image/avif' }), i);
+      f.append(pic); return f;
     }));
     pv.classList.toggle('one', items.length < 2);
     paint(); near();

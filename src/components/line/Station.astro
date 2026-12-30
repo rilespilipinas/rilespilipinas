@@ -1,7 +1,7 @@
 ---
 // One station beside the map, in place of the list, with its sources under it. The full record is on the station's own page.
-import { Image } from 'astro:assets';
 import PhotoCredit from '../PhotoCredit.astro';
+import PhotoImage from '../PhotoImage.astro';
 import PhotoOpen from '../PhotoOpen.astro';
 import SourceFacts from '../SourceFacts.astro';
 import { statusOf } from '../../lib/station.js';
@@ -20,7 +20,7 @@ import Icon from '../Icon.astro';
 <div class="ln-nav"><button type="button" class="btn" data-back><Icon name="left" />All stations</button>
   {[[prev, 'Previous'], [next, 'Next']].map(([to, word]) => <button type="button" class="btn" data-to={to && to.slug} disabled={!to} title={to && to.name} aria-label={word + ' station' + (to ? ': ' + to.name : '')}>{word}</button>)}</div>
 <div class="ln-id"><h2 tabindex="-1">{s.name}</h2>{s.city && <p>{s.city}</p>}</div>
-{p && <figure class="ln-photo"><div><PhotoOpen file={img} label={'View the ' + s.name + ' station ' + word + ' larger'}><Image src={img} alt={p.caption} widths={[480, 720, 960]} sizes={photoSizes(img, 16 / 9, '100vw - 40px', 452)} loading="lazy" /></PhotoOpen></div>
+{p && <figure class="ln-photo"><div><PhotoOpen file={img} label={'View the ' + s.name + ' station ' + word + ' larger'}><PhotoImage file={img} alt={p.caption} widths={[480, 720, 960]} sizes={photoSizes(img, 16 / 9, '100vw - 40px', 452)} /></PhotoOpen></div>
   <figcaption hidden><b>{p.caption}</b><span class="src">{taken}. <PhotoCredit photo={p} /></span></figcaption>
   <p>{taken}{photoSays(p) && <span class="ln-says">{p.caption}</span>}</p></figure>}
 <dl class="ln-kv">
