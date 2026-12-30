@@ -3,8 +3,8 @@
 import Base from '../layouts/Base.astro';
 import '../styles/lists.css';
 import List from '../components/lists/List.astro';
-import { news } from '../lib/lists.js';
+import { news, newsWords } from '../lib/lists.js';
 ---
 <Base title="Railway news" description="Links to news reports and official releases about the four railway lines, newest first." nav="news">
-  <List title="News" what="news" list={news} />
+  <List title="News" what="news" list={news} words={`/news-${newsWords.id}.json`} />
 </Base>
