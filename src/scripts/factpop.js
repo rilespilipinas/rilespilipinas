@@ -1,8 +1,8 @@
-// The pop-up behind each fact-check ? (src/components/FactMark.astro). One pop-up serves the
-// whole page, so it works on any ? in the page.
+// The pop-up behind each fact-check ? (src/components/FactMark.astro) and each "i" (src/components/who/Item.astro).
+// One pop-up serves the whole page. For an "i" (data-tip) it holds one or two plain sentences, with no label and no link.
 // Computer: opens on hover after a short pause; once one is open, the next opens at once;
 // clicking pins it. Phone: tap opens, tapping again, tapping away or Escape closes.
-const SEL = 'button[data-fq]';
+const SEL = 'button[data-fq],button[data-tip]';
 let pop = null, cur = null, pinned = false, openT = 0, closeT = 0, lastClose = 0;
 const isOpen = () => !!pop && pop.matches(':popover-open');
 
@@ -29,10 +29,11 @@ function place(b) {
 function open(b, instant) {
   if (!pop) make();
   if (cur && cur !== b) cur.setAttribute('aria-expanded', 'false');
-  const tag = pop.querySelector('b');
+  const tag = pop.querySelector('b'), tip = b.getAttribute('data-tip');
+  tag.hidden = pop.querySelector('a').hidden = tip !== null;
   tag.className = b.getAttribute('data-fq'); tag.textContent = b.getAttribute('data-label');
-  pop.querySelector('p').textContent = b.getAttribute('data-reason');
-  pop.setAttribute('aria-label', b.getAttribute('data-label'));
+  pop.querySelector('p').textContent = tip ?? b.getAttribute('data-reason');
+  pop.setAttribute('aria-label', b.getAttribute(tip === null ? 'data-label' : 'aria-label'));
   cur = b; b.setAttribute('aria-expanded', 'true');
   pop.toggleAttribute('data-instant', !!instant);
   if (!isOpen()) pop.showPopover();

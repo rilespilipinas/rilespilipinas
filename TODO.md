@@ -63,6 +63,50 @@ Tick items off as they ship. Added 2026-12-21.
 - [ ] Redesign the line page and the station page (what to change is still to be decided)
 - [ ] On phones, add a three-line menu icon that opens the links to News, Videos and the other pages (added 2026-12-27)
 
+## 6. How the lines connect (added 2026-12-28)
+
+People want to know how these trains connect to each other and how they connect Manila.
+
+- [ ] Add transfer info: the stations where lines cross, and which lines you can change to at each one
+- [ ] Show how the lines link up across Manila as a whole
+
+## 7. Trip planner (added 2026-12-28)
+
+- [ ] Add an app where you pick a "from" and a "to" and it works out the trip
+- [ ] Show directions step by step, e.g. "2 km to Cubao LRT 2, then transfer to MRT 3"
+- [ ] Work out the shortest distance, but show the top 3 routes
+
+## 8. What a new railway means for people (added 2026-12-28)
+
+People want to know how a new line will affect them.
+
+- [ ] Explain the direct and indirect effects of a new railway
+- [ ] Cover both the good and the bad effects
+- [ ] Split the effects into short term and long term
+- [ ] Look at the history of other railway lines: what happened around them after they opened
+  - Kurt's guess, not checked yet: more people and businesses, and higher rent and land prices. Needs sources before it goes on the site
+- [ ] Add a history of trains, so readers see how important the infrastructure is
+
+## 9. Who is involved and accountable (added 2026-12-29)
+
+People want to know who answers for each line: who owns it, who pays, who builds it, and who checks the work.
+
+- [x] Brainstorm the section with Kurt before any mockup: where it lives (per line, its own page, or both), what to call it, and how much to show
+  - **Decided 2026-12-29:**
+    - How far it goes: who does what, plus the dates each group publicly promised, with sources, and whether they held. No blame for single delays
+    - Who is named: organisations, plus the top posts that sign off (such as the Transportation Secretary) with the current holder's name
+    - Where it lives: a short block on each line page, linking to one full page for all four lines
+  - Decided later on 2026-12-29: logos, the name "Who is accountable", the Fact sheet layout, and no target dates
+  - Built 2026-12-29 on the four line pages and at `/who/`, from `mockups/who-is-accountable.html`
+  - Mocked up 2026-12-29 in `mockups/who-is-involved.html`: four layouts (one line, columns, chain, closed row), with and without logos, four names, on the Subway and MRT-7 pages, plus the full page. Open it through the `mockups` preview server, since it loads the built site's files. Rebuild with `node mockups/who-is-involved/build.mjs`
+  - Found while mocking up: Wikipedia has a logo for the eight main groups and for almost none of the builders. The PNR logo is held there as non-free
+- [x] List who is involved in each line, by role: owner (DOTr, PNR, LRTA), lender (JICA, ADB), private company running the line (San Miguel, LRMC), contractors per package, consultants, approvals and money (NEDA now DEPDev, DOF, DBM, Congress), audit (COA), land and relocation (LGUs, courts)
+  - Contractor names per package are already in `src/data`. The other roles are from memory, not checked. Each one needs a source before it goes on the site
+- [ ] Say who answers for which kind of delay (land not cleared, slow building, late money), with sources
+- [x] If logos are used: check that each logo may be used, and where the files will live
+  - Checked 2026-12-29: Wikimedia Commons lists all 11 as public domain. Kurt decided they keep loading from there
+- [ ] In January 2027, check again: the NSCR operator bids (due January 14) and whether the Commission on Appointments confirmed Vince Dizon
+
 ## Where the content lives
 
 | Thing | Where | Why |

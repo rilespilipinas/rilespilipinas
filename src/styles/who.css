@@ -1,0 +1,78 @@
+/* Who is accountable: the block on a line page, and the page for all four lines (/who/).
+   Space does the grouping, so there are no lines between the rows. */
+.who{margin-top:64px;line-height:1.5}
+.who :is(dl,dd,p,ul,h3){margin:0}
+.who b{font-weight:600}
+.who a{text-decoration-thickness:1px;text-underline-offset:4px}
+.who-h{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+/* The link is 44px tall without moving the heading. */
+.who-h a{padding:10px 0;margin:-10px 0}
+.who-r{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 24px;padding:14px 0}
+.who dt{font-size:16px}
+.who dt,.who p{color:var(--ink-2)}
+.who p span{color:var(--ink)}
+/* The logo has a place of its own, so every name starts at the same point, with or without a logo. */
+.who-e{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px}
+.who-e+.who-e{margin-top:16px}
+.who-e>i{height:24px;font-style:normal}
+.who-e img{display:block;width:44px;height:32px;margin-top:-4px;padding:3px;border-radius:6px;background:#fff;object-fit:contain}
+
+/* An empty value: grey and not bold. */
+.who .none{color:inherit}
+.who .none b{font-weight:400;color:var(--ink-3)}
+
+/* The contractors row opens. All of it can be clicked. */
+.who-open{position:relative;border-radius:var(--r)}
+.who-open button{display:inline-flex;gap:8px;align-items:center;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.who-open button span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.who-open button .ic{width:16px;height:16px}
+.who-open button[aria-expanded=true] .ic{transform:rotate(180deg)}
+.who-open button::after{content:"";position:absolute;inset:0 0 auto;height:52px;border-radius:var(--r)}
+@media (hover:hover) and (pointer:fine){.who-open:has(button:hover){background:linear-gradient(var(--surface-2),var(--surface-2)) no-repeat 0 0/100% 52px}}
+.who-open ul{padding:8px 0 0 58px;list-style:none}
+/* With scripts off nothing can open the list, so it shows. */
+@media (scripting:none){.who-open button{display:none}.who-open ul[hidden]{display:block!important}}
+.who-open li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 24px;padding:6px 0}
+
+/* The i opens the same pop-up as the fact-check ?. The ::after gives it a tap area of about 44px. */
+.who-k{white-space:nowrap}
+.who-i{position:relative;display:inline-grid;place-items:center;width:18px;height:18px;margin-left:8px;padding:0;border:1px solid var(--ink-3);border-radius:50%;background:none;color:var(--ink-2);font:700 11px/1 var(--font);cursor:pointer;vertical-align:2px}
+.who-i::after{content:"";position:absolute;inset:-13px}
+.who-i:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* All four lines. */
+.who-all{margin-top:32px}
+/* The line above a name runs across every line it holds for. */
+.who-all .who-r{grid-template-columns:150px repeat(4,minmax(0,1fr));gap:20px 24px;padding:0 0 28px}
+.who-all .who-r>div{grid-column:var(--at)/span var(--n);padding-top:12px;border-top:1px solid var(--line)}
+.who-all section.who-r>h2{padding-top:13px}
+.who-all h2{font-size:16px;font-weight:400;line-height:1.5;letter-spacing:0;color:var(--ink-2);margin:0}
+.who-all h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.who-top a{font-size:19px;font-weight:700;color:var(--ink);text-decoration:none}
+.who-all .who-e{grid-template-columns:36px minmax(0,1fr);gap:0 10px}
+.who-all .who-e img{width:36px;height:28px;margin-top:-2px}
+.who-all .who-r>div>a{display:block;padding:10px 0;margin:-10px 0;min-height:44px}
+.who-all .bare i{display:none}
+.who-all .bare .who-e>div{grid-column:1/-1}
+.who-all .who-top{align-items:end;padding-bottom:12px}
+
+@media (max-width:860px){
+  .who{margin-top:48px}
+  .who-all{margin-top:20px}
+  .who-all .who-r{grid-template-columns:150px minmax(0,1fr);gap:20px 24px;padding-bottom:40px}
+  .who-all .who-r>div{grid-column:2;padding:0;border:0}
+  .who-all section.who-r>h2{padding:0}
+  .who-all .who-top{display:none}
+  .who-all h3{position:static;width:auto;height:auto;clip-path:none;margin-bottom:8px;font-size:16px;font-weight:400;letter-spacing:0;line-height:1.5;color:var(--ink-2)}
+  .who-all h3.every{display:none}
+}
+@media (max-width:640px){
+  .who-r{grid-template-columns:minmax(0,1fr);gap:8px}
+  .who-all .who-r{grid-template-columns:minmax(0,1fr);gap:28px}
+  .who-all section.who-r>h2{margin-bottom:-12px}
+  .who-all .who-r>div{grid-column:1}
+  .who-all h2{font-size:19px;font-weight:700;color:var(--ink)}
+  .who-open button::after{height:84px}
+  .who-open:has(button:hover){background-size:100% 84px}
+  .who-open li{grid-template-columns:minmax(0,1fr);padding:8px 0}
+}

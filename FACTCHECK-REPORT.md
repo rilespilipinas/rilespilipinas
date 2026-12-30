@@ -1,14 +1,14 @@
-# Fact-check report, 2026-12-26
+# Fact-check report, 2026-12-29
 
-All 1525 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
+All 1595 claims. Every verdict was recorded by `node factcheck-tools.js record`, which re-opened each source and matched each quote word for word.
 
 | Label | Claims | Meaning |
 |---|---|---|
-| Confirmed | 936 | An approved source states every fact |
-| Our reading | 60 | The tracker's own conclusion; no source says it in those words |
-| Unconfirmed | 529 | The check could not be done. Not a sign the claim is wrong |
+| Confirmed | 1001 | An approved source states every fact |
+| Our reading | 61 | The tracker's own conclusion; no source says it in those words |
+| Unconfirmed | 533 | The check could not be done. Not a sign the claim is wrong |
 
-## Our reading (60)
+## Our reading (61)
 
 - **North-South Commuter Railway > segment Malolos to Clark** (`line:nscr/segment/nscr-p2`): This segment claim cites no source, so 'PNR Clark Phase 2', '53 km' and the status rest on nothing. Note that the Manila Times page (nscr-14) calls Malolos-Clark a '56-kilometer' route, which differs from 53 km.
 - **North-South Commuter Railway > segment Manila to Calamba** (`line:nscr/segment/nscr-south`): The note is backed by Daily Tribune (Mar 7, 2026): four of 19 station sites cleared, as of March 2026, and construction under way. The segment name Manila to Calamba and the label South Commuter are the tracker's own names; the article calls it the southern section.
@@ -28,6 +28,7 @@ All 1525 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **Metro Manila Subway > station Camp Aguinaldo > contractor** (`line:mmsp/station/mmsp-camp-aguinaldo/contractor`): Philippine Star (2022): SMCC won CP 103, Anonas and Katipunan (inside Camp Aguinaldo); BusinessWorld: Arsocia formerly SMCC. Matching Camp Aguinaldo station to Katipunan is a reading of the names.
 - **Metro Manila Subway > station Bicutan > packageId** (`line:mmsp/station/mmsp-bicutan/packageId`): The ADB report puts the NSCR Bicutan station in S-03c, built by the Adhi Karya and PP joint venture. No source says the subway part of Bicutan is in the same package.
 - **Metro Manila Subway > station Bicutan > contractor** (`line:mmsp/station/mmsp-bicutan/contractor`): The ADB report puts the NSCR Bicutan station in S-03c, built by the Adhi Karya and PP joint venture. No source says the subway part of Bicutan is in the same package.
+- **MRT Line 7 > who > coa** (`line:mrt7/who/coa`): The source says COA audits the DOTr ("In its annual audit report on the DOTr for 2021"). It never mentions MRT-7, and its list of 14 foreign-assisted projects does not include it. That COA is the auditor for MRT-7 is our conclusion from the DOTr being the agency in charge. Two web searches found no approved source on COA auditing MRT-7.
 - **LRT-1 Cavite Extension > rollingStock** (`line:lrt1-cavite/rollingStock`): The detail text (30 four-car trains, 120 cars; rolling stock at 100%) is in the LRTA report, but the status 'Delivered' is our reading of a 100% accomplishment figure. The report never says the trains were delivered.
 - **LRT-1 Cavite Extension > segment Phase 1: Redemptorist-Aseana to Dr. Santos > targetOpening** (`line:lrt1-cavite/segment/lrt1-p1/targetOpening`): The claim dates Phase 1's opening to Nov 16, 2024. The LRTA gives that date for 'Package 1 Operation'; GMA says Phase 1 is operating but gives no date. That Package 1 is Phase 1 is our own link; neither cited approved source states it.
 - **LRT-1 Cavite Extension > segment Phase 2: Las Piñas and Zapote** (`line:lrt1-cavite/segment/lrt1-p2`): The Manila Times (Feb 26, 2026) backs the right-of-way figure and the stations, but for 'package 2': 'For package 2, the agency has secured less than 70 percent of the required ROW' and 'package 2 involves the construction of the Las Piñas and Zapote stations'. The LRTA report as of Aug 31, 2026 says the concessionaire has yet to acquire a construction contractor for Packages 2 & 3 and gives Phase 2 at 0%. No source says Phase 2 is exactly Las Piñas and Zapote, and 'Pre-construction' is the tracker's own word.
@@ -71,17 +72,18 @@ All 1525 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **Video > #UlatOnTheSpot | DOTr Sec. Vince Dizon, ininspeksyon ang West Valenzuela Station ng NSCR project** (`video:yHo1GW6gH2c`): The video says West Valenzuela station. That it is the station we list as Valenzuela (Malanday) is our own match.
 - **Video > Paghuhukay gamit ang tunnel boring machine sa North-Edsa Station ng Metro Manila Subway,... | BT** (`video:wKOmM_k68Rs`): The video says North-Edsa station. That it is North Avenue station is our own match.
 
-## Unconfirmed (529)
+## Unconfirmed (533)
 
 ### The source site blocks automatic checks (2)
 
 - **ref:nscr-11** (`ref:nscr-11`): businessmirror.com.ph answered HTTP 403, so the page could not be read.
 - **ref:mrt7-17** (`ref:mrt7-17`): business.inquirer.net answered HTTP 403, so the page did not open.
 
-### From a source that is not on the approved list, such as Wikipedia (410)
+### From a source that is not on the approved list, such as Wikipedia (414)
 
 - **ref:nscr-1** (`ref:nscr-1`): Wikipedia is not on the publishers list. The page does include a station list, a contract package table with contractors (for example Taisei Corporation DMCI) and line details, so the text broadly matches the claim.
 - **ref:nscr-2** (`ref:nscr-2`): Wikipedia is not on the publishers list. The Balagtas station page does give coordinates and 'Structure type Elevated', so the text matches the claim.
+- **ref:nscr-37** (`ref:nscr-37`): portcalls.com is not on the publishers list. The page opens and its text matches the claim, including the date (Published on February 1, 2023).
 - **ref:nscr-w1** (`ref:nscr-w1`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
 - **ref:nscr-w2** (`ref:nscr-w2`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
 - **ref:nscr-w3** (`ref:nscr-w3`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
@@ -91,6 +93,7 @@ All 1525 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **ref:mmsp-w2** (`ref:mmsp-w2`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
 - **ref:mrt7-1** (`ref:mrt7-1`): Gulf News (gulfnews.com) is not on the publishers list. The page text does match the claim: 'As of March 2026, construction was 86.5% complete', 12 stations in Q2 2027, final two 'by 2028'; it is dated August 04, 2026.
 - **ref:mrt7-15** (`ref:mrt7-15`): StockAnalysis (stockanalysis.com) is not on the publishers list. The transcript text does match: 'MRT 7 continues to advance steadily with overall completion rate at 84.42%, where civil works and site development activities are ongoing', on the Q2 2026 call dated Aug 17, 2026.
+- **ref:mrt7-25** (`ref:mrt7-25`): sanmiguel.com.ph is not on the publishers list. Pages 164 and 165 match the claim.
 - **ref:mrt7-w1** (`ref:mrt7-w1`): Rests only on Wikipedia, which is not on the publishers list. The page text does say 'As of March 4, 2025, 35 train sets, which consisted of 105 train cars, have been delivered' and lists the stations.
 - **ref:mrt7-w4** (`ref:mrt7-w4`): Rests only on Wikipedia (list of LRT and MRT stations), which is not on the publishers list. Map positions are outside what the page text can confirm.
 - **ref:mrt7-w5** (`ref:mrt7-w5`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
@@ -109,6 +112,7 @@ All 1525 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **ref:lrt1-w13** (`ref:lrt1-w13`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
 - **ref:lrt1-w14** (`ref:lrt1-w14`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
 - **ref:lrt1-w15** (`ref:lrt1-w15`): Rests only on Wikipedia, which is not on the publishers list. Read 2026-12-22: the page does name these places near the station.
+- **North-South Commuter Railway > who > systemsNorth** (`line:nscr/who/systemsNorth`): The only source is portcalls.com, which is not on the publishers list. The page's text matches the claim.
 - **North-South Commuter Railway > segment Tutuban to Malolos** (`line:nscr/segment/nscr-p1`): 'PNR Clark Phase 1' and '38 km' rest on Wikipedia (nscr-1), which is not on the publishers list. Its page text matches: 'PNR Clark 1 involves the 38-kilometer (24-mile) Tutuban–Malolos railway'. The depot and the seven Valenzuela to Malolos stations at 'nearly 90 percent' is stated by Context.ph on Nov 29, 2026 (nscr-6, approved): 'construction on both the depot and the seven stations linking Valenzuela to Malolos, Bulacan, has reached nearly 90 percent completion'. An approved Manila Bulletin report from 2019 (nscr-28, not attached here) gives the length as 37.6 kilometers.
 - **North-South Commuter Railway > station New Clark City > name** (`line:nscr/station/nscr-new-clark-city/name`): Rests only on Wikipedia, which is not on the approved list. The page text matches.
 - **North-South Commuter Railway > station New Clark City > city** (`line:nscr/station/nscr-new-clark-city/city`): Rests only on Wikipedia, which is not on the approved list.
@@ -267,6 +271,7 @@ All 1525 claims. Every verdict was recorded by `node factcheck-tools.js record`,
 - **Metro Manila Subway > station NAIA Terminal 3 > city** (`line:mmsp/station/mmsp-naia-t3/city`): The Philippine Star does not state this. It rests only on Wikipedia, which is not on the approved list. Philstar does not name the city of the NAIA station.
 - **Metro Manila Subway > station NAIA Terminal 3 > structure** (`line:mmsp/station/mmsp-naia-t3/structure`): The Philippine Star does not state this. It rests only on Wikipedia, which is not on the approved list. Philstar says CP 109 covers tunnels and a station in NAIA, but does not say the station is underground.
 - **MRT Line 7 > rollingStock** (`line:mrt7/rollingStock`): '35 of 36 trainsets delivered' as of Mar 4, 2025 rests only on Wikipedia, which is not on the publishers list. Its page says '35 trainsets (105 cars) delivered as of March 2025' (month only, no day 4). The other facts are backed: 36 trainsets (SMC Infrastructure), the Apr 27, 2026 test run on Commonwealth Avenue (Daily Tribune), the sightings of trains on test runs reported on Dec 22, 2026 with footage of trains running on Dec 21 (Interaksyon), and 89.91% rolling stock progress (Philippine Star, Mar 6, 2026).
+- **MRT Line 7 > who > sanMiguel** (`line:mrt7/who/sanMiguel`): The Philippine Star supports San Miguel borrowing to complete construction. The twice-a-year payments are only in San Miguel's financial statements (page 165), on sanmiguel.com.ph, which is not on the publishers list. The text matches.
 - **MRT Line 7 > station North Avenue > city** (`line:mrt7/station/mrt7-north-avenue/city`): Rests only on Wikipedia, which is not on the approved list. The page text matches. Manila Bulletin places the common station along North Avenue in Quezon City but does not say where the MRT-7 station itself is.
 - **MRT Line 7 > station North Avenue > structure** (`line:mrt7/station/mrt7-north-avenue/structure`): Rests only on Wikipedia, which is not on the approved list. The page text matches. Manila Bulletin does not state it.
 - **MRT Line 7 > station North Avenue > status** (`line:mrt7/station/mrt7-north-avenue/status`): Rests only on Wikipedia, which is not on the approved list. Manila Bulletin speaks of the station being operational in future, but does not say it is under construction.

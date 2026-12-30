@@ -7,6 +7,7 @@ import { claimId, factLabel } from './factcheck.js';
 import { collectIds, figureOf, fmtDate, hasSrc, pct, ptxt, started } from './format.js';
 import { lineFacts, sections } from './line.js';
 import { WORKS } from './station.js';
+import { JOBS, longList } from './who.js';
 
 const idsOf = o => (hasSrc(o) ? o.sourceIds : []);
 export const fact = (name, value, id, ids = []) => ({ name, value, ids, mark: factLabel(id) });
@@ -45,7 +46,10 @@ function stationFacts(L, s) {
   ] };
 }
 
-export function panelSources(L, s) { return group(s.name, stationFacts(L, s).facts.filter(Boolean)); }
+export function panelSources(L, s) {
+  const { detail, facts } = stationFacts(L, s);
+  return group(s.name, [...facts, detail('Contractor', 'contractor', s.contractor)].filter(Boolean));
+}
 
 // The station page. The sources behind the figure come first, then every other source in the station's record.
 export function stationSources(L, s) {
@@ -58,11 +62,19 @@ export function stationSources(L, s) {
   return group(s.name, all.filter(Boolean), [], Object.keys(collectIds(s, collectIds(figureOf(s)))));
 }
 
-// The line page: one group for the whole line, then one for each section. A note names the fact it explains.
+// The Who is accountable block. Where it lists the companies at each station, their sources are here too.
+export function whoSources(L, title) {
+  const facts = Object.entries(L.who).map(([k, w]) => fact(JOBS[w.job], w.name ? (w.before || '') + w.name + (w.after || '') : w.sub.join(': '), claimId.who(L, k), w.sourceIds));
+  const stations = longList(L) ? L.stations.filter(s => s.packageId).flatMap(s => s.sourceIds) : [];
+  return group(title, facts, [], [...facts.flatMap(f => f.ids), ...stations]);
+}
+
+// The line page: one group for the whole line, one for who is accountable, then one for each section. A note names the fact it explains.
 export function lineSources(L) {
   const whole = lineFacts(L);
   return [
     group('Whole line', whole.map(f => fact(f.label, f.val, f.id, idsOf(f.o))), whole.flatMap(f => f.notes.filter(Boolean).map(n => f.label + ': ' + n))),
+    whoSources(L, 'Who is accountable'),
     ...sections(L).map(x => group(x.S.name, [
       fact(x.status ? 'Status' : 'About this section', x.status, x.id, x.S.sourceIds || []),
       x.built && fact('Built', x.built.val, x.built.id, idsOf(x.S.completion)),

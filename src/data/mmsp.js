@@ -1,4 +1,5 @@
 // Metro Manila Subway data fragment. Researched 2026-12-15.
+const { dotr, coa, council, NOT_CHOSEN } = require('./shared.js').who;
 const W = ['mmsp-18'];
 const A = 'mmsp-cp101', B = 'mmsp-main', C = 'mmsp-naia';
 const SHIMIZU = 'Shimizu / Fujita / Takenaka / EEI', ND = 'Nishimatsu / DMCI', CP103 = 'Arsocia Construction (formerly Sumitomo Mitsui Construction)';
@@ -38,6 +39,11 @@ module.exports = {
     'mmsp-14': { claim: 'Package CP105 (Kalayaan Avenue and BGC stations) awarded to Nishimatsu-DMCI', source: 'The Philippine Star', date: '2025-11-21', type: 'News article', url: 'https://www.philstar.com/nation/2025/11/21/2488884/taguig-subway-deal-awarded-dmci-partner' },
     'mmsp-15': { claim: 'Diaphragm wall works started for the underground FTI station', source: 'The Philippine Star', date: '2025-10-24', type: 'News article', url: 'https://www.philstar.com/business/2025/10/24/2482005/first-balfour-leighton-asia-start-crucial-part-philippines-largest-railway-project' },
     'mmsp-18': { claim: 'Subway station list, cities, transfers, map positions, contract packages and contractors', source: 'Wikipedia: Metro Manila Subway', date: '2026-12-09', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Metro_Manila_Subway' },
+    'mmsp-26': { claim: 'JICA is lending P370.77 billion for the subway, 75.9% of its cost', source: 'GMA News', date: '2022-02-10', type: 'News article', url: 'https://www.gmanetwork.com/news/money/economy/821482/philippines-inks-p112-b-loan-agreement-with-japan-for-2nd-tranche-of-metro-manila-subway-project/story/' },
+    'mmsp-27': { claim: 'Sumitomo and J-Trec signed the contract for 240 train cars for the subway', source: 'BusinessWorld', date: '2020-12-22', type: 'News article', url: 'https://www.bworldonline.com/editors-picks/2020/12/22/335515/japan-joint-venture-signs-deal-to-provide-subway-train-cars/' },
+    'mmsp-28': { claim: 'Mitsubishi, the lead contractor, awarded subcontracts for the subway\'s railway and telecoms systems, including trackwork', source: 'Railway Gazette International', date: '2022-03-17', type: 'News article', url: 'https://www.railwaygazette.com/urban/2022/03/17/metro-manila-subway-rail-systems-contract-awarded/' },
+    'mmsp-29': { claim: 'The NEDA Board approved the Metro Manila Subway', source: 'The Manila Times', date: '2017-09-14', type: 'News article', url: 'https://www.manilatimes.net/2017/09/14/business/neda-board-approves-metro-manila-subway/350570/' },
+    'mmsp-30': { claim: 'The Economy and Development Council was formerly known as the NEDA Board', source: 'GMA News', date: '2025-06-18', type: 'News article', url: 'https://www.gmanetwork.com/news/topstories/nation/949809/ed-council-neda-board-maynilad-manila-water-concession-agreement/story' },
     'mmsp-w1': { claim: 'Bonifacio Global City station: nearest landmarks are Serendra and Market! Market!; SM Aura and Bonifacio High Street are a few meters away', source: 'Wikipedia: Bonifacio Global City station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Bonifacio_Global_City_station' },
     'mmsp-w2': { claim: 'Kalayaan Avenue station: nearest landmarks are the Uptown Bonifacio developments, JPMorgan Chase Center and The Palace', source: 'Wikipedia: Kalayaan Avenue station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Kalayaan_Avenue_station' },
   },
@@ -51,6 +57,17 @@ module.exports = {
     targetPartial: { text: 'Demo run by Jan to Mar 2028, East Valenzuela to Quirino station', label: 'Demo run by', date: 'Jan to Mar 2028', note: 'East Valenzuela to Quirino station', sourceIds: ['mmsp-10', 'mmsp-12'] },
     targetFull: { text: 'Jul to Sep 2031, or 2032', date: 'Jul to Sep 2031, or 2032', sourceIds: ['mmsp-3', 'mmsp-10', 'mmsp-12'] },
     rollingStock: { status: 'Ordered', detail: '30 eight-car trainsets.', sourceIds: ['mmsp-3', 'mmsp-18'] },
+    who: {
+      dotr,
+      jica: { job: 'funding', before: 'Loan from ', name: 'Japan (JICA)', sourceIds: ['mmsp-26'] },
+      government: { job: 'funding', name: 'Philippine government', sourceIds: ['nscr-34'] },
+      trains: { job: 'contractors', name: 'Sumitomo and J-Trec', sub: ['Supplies', 'Trains'], sourceIds: ['mmsp-27'] },
+      systems: { job: 'contractors', name: 'Mitsubishi', sub: ['Supplies', 'Tracks and rail systems'], sourceIds: ['mmsp-28'] },
+      // No company is named for the Subway, so the row says which line these companies want.
+      operator: { job: 'operator', name: NOT_CHOSEN, line: 'Bidding is planned to start in 2027.', sub: ['Interested in running the NSCR', 'Tokyo Metro, JR East, RATP and others'], sourceIds: ['nscr-39', 'nscr-44'] },
+      council: council('The council approved the project in September 2017. Its name then was the NEDA Board.', 'mmsp-29', 'mmsp-30'),
+      coa,
+    },
     segments: [
       { id: A, name: 'Valenzuela to North Avenue', note: 'Package CP101, with the Ugong depot', status: 'Under construction', sourceIds: ['mmsp-19'],
         completion: cp101, targetLabel: 'Target', targetOpening: { text: 'Demo run to Quirino station by Jan to Mar 2028', sourceIds: ['mmsp-10', 'mmsp-12'] } },

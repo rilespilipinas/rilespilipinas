@@ -34,7 +34,8 @@ Each station has its own page under its line, for example `/nscr/balagtas/`.
 ## Features
 
 - **Home page**: for each line a photo, its target dates, how much is built and a strip of its stations
-- **Line pages**: a map with the station list beside it, details for each station, and photos and videos below
+- **Line pages**: a map with the station list beside it, details for each station, and who is accountable, photos and videos below
+- **Who is accountable** (`/who/`, and a block on each line page): the government agency, funding, contractors, operator, approval and audit of each line, with the current holder of the top post. Where nobody is chosen yet, it names the companies that showed interest. The logos load from Wikimedia Commons
 - **Station pages**: one page per station with its photo, map, figures, videos and sources, so a station can be linked and shared
 - **Sources page** (`/sources/`): every source the tracker cites, by kind, with a search and filters. The home page, each line page and each station page list their own sources at the bottom, so the figures above them carry no links or marks
 - **How we check page** (`/how-we-check/`): what the ? marks mean, and the publishers and video channels that can confirm a fact. A ? shows only beside our own reading and beside a source the check could not open, in the sources at the bottom of a page
@@ -97,11 +98,11 @@ It is a static site built with [Astro](https://astro.build). Every page is made 
 
 | Path | What it is |
 | --- | --- |
-| `src/pages/` | One file per kind of page: home, line, station, news, videos, sources, FAQ, how we check, credits, page not found |
-| `src/layouts/`, `src/components/` | The shared page frame, and the parts of the pages. Parts that only one group of pages uses are in a folder: `home/`, `line/`, `station/`, `lists/`, `reading/` |
+| `src/pages/` | One file per kind of page: home, line, station, who is accountable, news, videos, sources, FAQ, how we check, credits, page not found |
+| `src/layouts/`, `src/components/` | The shared page frame, and the parts of the pages. Parts that only one group of pages uses are in a folder: `home/`, `line/`, `station/`, `who/`, `lists/`, `reading/` |
 | `src/scripts/`, `src/styles/` | The browser scripts and the styles. `site.css` holds what every page shares, and each group of pages has its own file |
 | `src/lib/` | What each group of pages shows, how figures are worded, the station dots (solid green when some or all of it is built, green outline when work has started, small grey for neither), the fact-check labels, and how photos are found |
-| `src/data/nscr.js`, `mmsp.js`, `mrt7.js`, `lrt1.js` | One data file per line: stations, figures and sources |
+| `src/data/nscr.js`, `mmsp.js`, `mrt7.js`, `lrt1.js` | One data file per line: stations, figures, who is accountable and sources |
 | `src/data/news.json` | The links on the news page |
 | `src/data/news.js` | News categories and the list of approved news sites |
 | `src/data/faq.json` | The FAQ answers about the subway, one claim per sentence, with their sources. The answers about this site are in `src/pages/faq.astro` |

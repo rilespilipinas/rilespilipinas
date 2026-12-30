@@ -1,4 +1,6 @@
 // LRT-1 Cavite Extension data fragment. Researched 2026-12-15.
+const { dotr, coa, council, NOT_CHOSEN } = require('./shared.js').who;
+const LRMC = 'Light Rail Manila Corporation (LRMC)';
 const A = 'lrt1-p1', B = 'lrt1-p2', C = 'lrt1-p3';
 const LRTA = ['lrt1-1'];
 const done = { status: 'Completed', note: 'The LRTA reported Phase 1 100% complete', sourceIds: LRTA };
@@ -29,6 +31,13 @@ module.exports = {
     'lrt1-8': { claim: 'Right-of-way: Package 3 (Niog) 100% acquired; Package 2 (Las Piñas, Zapote) under 70%', source: 'The Manila Times', date: '2026-02-26', type: 'News article', url: 'https://www.manilatimes.net/2026/02/26/business/top-business/lrtline-1-cavite-extension-right-of-way-almost-complete/2285094' },
     'lrt1-10': { claim: 'Right-of-way fully secured for Package 3, Zapote to Niog; probably less than 70 percent for Package 2, held up in the Las Piñas Station area; construction expected to begin in 2027', source: 'Malaya Business Insight', date: '2026-02-26', type: 'News article', url: 'https://malaya.com.ph/business/corporate/work-on-remaining-segments-of-lrt-1-cavite-extension-expected-to-start-in-2027/' },
     'lrt1-9': { claim: 'LRMC reopened the ground-floor gates at LRT-1 PITX Station (Northbound), giving direct access for commuters transferring from the PITX bus terminal', source: 'Light Rail Manila Corporation', date: '2026-11-12', type: 'Official report', url: 'https://lrmc.ph/2026/11/12/lrmc-reopens-ground-floor-access-gates-of-lrt-1-pitx-station-for-added-passenger-convenience/' },
+    'lrt1-11': { claim: 'LRTA administrator Hernando Cabrera on the right-of-way for the LRT-1 Cavite Extension', source: 'The Philippine Star', date: '2026-02-26', type: 'News article', url: 'https://www.philstar.com/nation/2026/02/26/2510526/turnover-lrt-cavite-right-way-seen-year' },
+    'lrt1-12': { claim: 'LRMC signed the contract for the extension with the transport department and the LRTA; LRMC pays P35 billion and the government P30 billion', source: 'The Manila Times', date: '2014-10-02', type: 'News article', url: 'https://www.manilatimes.net/2014/10/02/business/lrmc-signs-32-yr-pact-govt-run-lrt-1-cavite-extension/131308' },
+    'lrt1-13': { claim: 'A JICA loan will pay for new LRT-1 trains, put up for bidding in time for the extension', source: 'GMA News', date: '2015-10-16', type: 'News article', url: 'https://www.gmanetwork.com/news/money/companies/540907/only-japanese-firms-may-bid-for-lrt-1-train-supply-deal-dotc/story/' },
+    'lrt1-14': { claim: 'LRMC told its contractors for the extension, Bouygues and Alstom, to proceed', source: 'BusinessWorld', date: '2018-08-31', type: 'News article', url: 'https://www.bworldonline.com/editors-picks/2018/08/31/184114/lrmc-to-push-through-with-cavite-extension-despite-fare-hike-delay/' },
+    'lrt1-15': { claim: 'LRMC took over the operations, maintenance and extension works of LRT-1 on September 12, 2015', source: 'GMA News', date: '2015-09-14', type: 'News article', url: 'https://www.gmanetwork.com/news/money/companies/536808/private-concessionaire-takes-over-lrt-1-o-amp-m/story/' },
+    'lrt1-16': { claim: 'The NEDA Board approved the bid of the Light Rail Manila Consortium for the LRT-1 Cavite Extension', source: 'Rappler', date: '2014-06-20', type: 'News article', url: 'https://www.rappler.com/business/industries/61073-neda-approves-lone-bid-lrt-1-cavite-extension/' },
+    'lrt1-17': { claim: 'The Commission on Audit could not finish its review of the extension\'s contract because documents were missing', source: 'GMA News', date: '2018-07-11', type: 'News article', url: 'https://www.gmanetwork.com/news/money/companies/660047/coa-unable-to-assess-concession-agreement-covering-p65-b-lrt1-cavite-extension/story/' },
     'lrt1-w5': { claim: 'Extension station order; Talaba station announced Jun 16, 2025; contractors; 2031 listed for Phases 2 and 3', source: 'Wikipedia: LRT Line 1 (Metro Manila)', date: '2026-12-12', type: 'Reference', url: 'https://en.wikipedia.org/wiki/LRT_Line_1_(Metro_Manila)' },
     'lrt1-w7': { claim: 'Phase 1 stations: elevated, opened Nov 16, 2024, map positions', source: 'Wikipedia: station articles', date: '2026-11-10', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Dr._Santos_station' },
     'lrt1-w9': { claim: 'Zapote station: at-grade, in Bacoor, at the satellite depot; map position', source: 'Wikipedia: Zapote station', date: '2026-08-23', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Zapote_station' },
@@ -48,6 +57,19 @@ module.exports = {
     targetPartial: { text: 'Package 1 opened Nov 16, 2024', label: 'First part opened', date: 'Nov 16, 2024', note: 'Package 1', sourceIds: ['lrt1-1', 'lrt1-4'] },
     targetFull: { text: 'LRTA project timeline ends Oct to Dec 2027; LRTA committed to finish before the Marcos term ends in 2028', label: 'Project timeline ends', date: 'Oct to Dec 2027', note: 'LRTA committed to finish before the Marcos term ends in 2028', sourceIds: ['lrt1-1', 'lrt1-4'] },
     rollingStock: { status: 'Delivered', detail: '30 four-car trainsets (120 cars); the LRTA reported rolling stock at 100%', sourceIds: LRTA },
+    who: {
+      lrta: { job: 'agency', name: 'Light Rail Transit Authority (LRTA)', sub: ['Current Administrator', 'Hernando Cabrera'], tip: 'LRMC builds the extension and runs the line under a contract with the LRTA and the DOTr.', sourceIds: ['lrt1-11', 'lrt1-12', 'lrt1-15', 'lrt1-17'] },
+      dotr: { ...dotr, sourceIds: [...dotr.sourceIds, 'lrt1-12', 'lrt1-17'] },
+      lrmc: { job: 'funding', name: LRMC, sourceIds: ['lrt1-12'] },
+      government: { job: 'funding', name: 'Philippine government', sourceIds: ['lrt1-12'] },
+      jica: { job: 'funding', before: 'Loan from ', name: 'Japan (JICA)', after: ' for the trains', sourceIds: ['lrt1-13'] },
+      bouygues: { job: 'contractors', name: 'Bouygues', sourceIds: ['lrt1-14'] },
+      alstom: { job: 'contractors', name: 'Alstom', sourceIds: ['lrt1-14'] },
+      stationsLeft: { job: 'contractors', name: NOT_CHOSEN, sub: ['Stations', 'Las Piñas to Niog'], sourceIds: [...LRTA, 'lrt1-8'] },
+      operator: { job: 'operator', name: LRMC, sourceIds: ['lrt1-15'] },
+      council: council('The council approved the only bid for the project in June 2014. Its name then was the NEDA Board.', 'lrt1-16', 'mmsp-30'),
+      coa: { ...coa, tip: 'In its 2017 audit report, COA said it could not finish its review of the contract. Some papers were missing.', sourceIds: ['lrt1-17'] },
+    },
     segments: [
       { id: A, name: 'Phase 1: Redemptorist-Aseana to Dr. Santos', note: '5 stations', status: 'Operational', sourceIds: ['lrt1-4'],
         completion: p1, targetLabel: 'Opened', targetOpening: { text: 'Nov 16, 2024', sourceIds: ['lrt1-1', 'lrt1-4'] } },

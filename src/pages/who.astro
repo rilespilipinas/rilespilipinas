@@ -1,0 +1,22 @@
+---
+// Who is accountable for all four lines, side by side: one row for each job.
+import Base from '../layouts/Base.astro';
+import '../styles/who.css';
+import Item from '../components/who/Item.astro';
+import Sources from '../components/Sources.astro';
+import { D } from '../lib/data.js';
+import { whoAll, whoLines } from '../lib/who.js';
+import { whoSources } from '../lib/page-sources.js';
+---
+<Base title="Who is accountable" description="The government agency, the funders, the contractors, the operator and the auditor of the NSCR, Metro Manila Subway, MRT-7 and LRT-1 Cavite Extension.">
+  <main><div class="wrap"><h1>Who is accountable</h1>
+    <div class="who who-all">
+      <div class="who-r who-top"><span></span>{whoLines.map(l => <a href={l.href}>{l.name}</a>)}</div>
+      {whoAll.map(r => <section class="who-r"><h2>{r.label}</h2>{r.cells.map(c => <div class:list={[c.items && !c.items.some(w => w.logo) && 'bare']} style={'--at:' + (c.at + 2) + ';--n:' + c.span}>
+        <h3 class:list={[c.every && 'every']}>{c.lines}</h3>
+        {c.href ? <a href={c.href}>See all contractors</a> : c.items.map(w => <Item w={w} />)}
+      </div>)}</section>)}
+    </div>
+    <Sources groups={D.lines.map((L, i) => whoSources(L, whoLines[i].name))} />
+  </div></main>
+</Base>

@@ -1,0 +1,9 @@
+---
+// One name in Who is accountable: its logo, the name, a line under it and an "i" that opens a pop-up (src/scripts/factpop.js).
+// The logo has a place of its own, so every name starts at the same point, with or without one.
+const { w } = Astro.props;
+const at = w.name.lastIndexOf(' ') + 1;
+---
+<div class:list={['who-e', w.none && 'none']}><i>{w.logo && <img src={w.logo} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">}</i><div>{w.before}{w.tip
+  ? <><b>{w.name.slice(0, at)}</b><span class="who-k"><b>{w.name.slice(at)}</b><button type="button" class="who-i" data-tip={w.tip} aria-label={'About ' + w.name} aria-haspopup="dialog" aria-expanded="false">i</button></span></>
+  : <b>{w.name}</b>}{w.after}{w.line && <p>{w.line}</p>}{w.sub && <p>{w.sub[0]}: <span>{w.sub[1]}</span></p>}</div></div>

@@ -132,6 +132,7 @@ body .leaflet-container{font-family:var(--font);background:var(--surface-2)}
 @media (prefers-reduced-motion:reduce){.fqpop:not(:popover-open){transform:none}@starting-style{.fqpop:popover-open{transform:none}}}
 .fqpop b{display:inline-block;font-size:12px;font-weight:700;padding:4px 8px;border-radius:4px}
 .fqpop p{margin:10px 0 8px;font-size:14px;line-height:1.5}
+.fqpop b[hidden]+p{margin:0}
 .fqpop a{font-size:13px;color:var(--ink-3)}
 /* .demo is the same icon as a plain picture, on the How we check page. */
 .fq.demo{cursor:default}

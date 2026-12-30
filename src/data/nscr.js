@@ -1,4 +1,5 @@
 // NSCR data fragment. Researched 2026-12-15. Every figure carries sourceIds.
+const { dotr, coa, council, NOT_CHOSEN } = require('./shared.js').who;
 const WIKI = ['nscr-1', 'nscr-2'];
 const P1 = 'nscr-p1', P2 = 'nscr-p2', SC = 'nscr-south';
 const TM = 'Taisei / DMCI', CP02 = 'Arsocia Construction (formerly Sumitomo Mitsui Construction)', HD = 'Hyundai E&C / Dong-ah Geological';
@@ -51,6 +52,20 @@ module.exports = {
     'nscr-30': { claim: 'DOTr pushed the bid submission deadline for the contract to operate and maintain the NSCR to January 2027, from May 2026, at the request of two Japanese bidders', source: 'The Philippine Star', date: '2026-11-23', type: 'News article', url: 'https://www.philstar.com/business/2026/11/23/2571918/japanese-bidders-line-philippines-longest-railway' },
     'nscr-26': { claim: 'DOTr awarded Contract Package S-03b of the South Commuter Railway to the joint venture of Leighton Contractors (Asia) Ltd. and First Balfour, Inc.', source: 'BusinessWorld', date: '2023-02-21', type: 'News article', url: 'https://bworldonline.com/economy/2023/02/21/506161/segment-of-south-commuter-railway-line-awarded-to-leighton-joint-venture/' },
     'nscr-23': { claim: 'South Commuter: 54.6 km Blumentritt to Calamba, 18 stations', source: 'Asian Development Bank', date: '', type: 'Official report', url: 'https://www.adb.org/where-we-work/philippines/south-commuter-railway-project' },
+    'nscr-31': { claim: 'Transportation Secretary Vince Dizon on the Malolos to Valenzuela section of the NSCR', source: 'The Philippine Star', date: '2026-11-19', type: 'News article', url: 'https://www.philstar.com/nation/2026/11/19/2571175/nscr-valenzuela-malolos-segment-operational-2028' },
+    'nscr-32': { claim: 'JICA signed loan agreements for the NSCR from Malolos to Tutuban and for the NSCR extension', source: 'JICA', date: '2023-02-10', type: 'Official report', url: 'https://www.jica.go.jp/english/news/press/2022/20230210_10e.html' },
+    'nscr-33': { claim: 'ADB approved $4.3 billion in loans for the South Commuter Railway in June 2022', source: 'Asian Development Bank', date: '2022-10-06', type: 'Official report', url: 'https://www.adb.org/news/1-87-billion-civil-works-contracts-signed-adb-financed-south-commuter-railway-project' },
+    'nscr-34': { claim: 'The 2027 budget approved by the bicameral committee gives P67.44 billion to the Metro Manila Subway and P123.84 billion to the NSCR as the national government\'s counterpart funding', source: 'The Manila Times', date: '2026-12-20', type: 'News article', url: 'https://www.manilatimes.net/2026/12/20/news/national/senate-secures-p19128b-for-2-major-rail-projects/2494800' },
+    'nscr-35': { claim: 'J-Trec and Sumitomo signed the contract for 13 eight-car trainsets, Tutuban to Malolos', source: 'GMA News', date: '2019-07-16', type: 'News article', url: 'https://www.gmanetwork.com/news/money/companies/701173/dotr-j-trec-sumitomo-sign-pnr-tutuban-malolos-trains-contract/story/' },
+    'nscr-36': { claim: 'J-Trec and Sumitomo won the contract for 38 eight-car trainsets for the Malolos to Clark and South Line sections', source: 'BusinessWorld', date: '2022-03-09', type: 'News article', url: 'https://www.bworldonline.com/economy/2022/03/09/435006/japans-j-trec-sumitomo-jv-bags-new-trainset-contract-for-govt-railways/' },
+    'nscr-37': { claim: 'Hitachi Rail signed the contract for electro-mechanical systems and track works, Malolos to Solis', source: 'PortCalls', date: '2023-02-01', type: 'News article', url: 'https://portcalls.com/hitachi-rail-takes-malolos-solis-stretch-of-nscr-line/' },
+    'nscr-38': { claim: 'Mitsubishi won contract package NS-01: track works, signaling, telecommunications and power supply', source: 'Context.ph', date: '2023-03-03', type: 'News article', url: 'https://context.ph/2023/03/03/manila-awards-the-p110-b-track-and-signals-contract-to-mitsubishi-corp/' },
+    'nscr-39': { claim: 'Companies interested in operating the NSCR; bids moved to January 14 at the request of two Japanese bidders', source: 'BusinessWorld', date: '2026-11-22', type: 'News article', url: 'https://bworldonline.com/economy/2026/11/22/795763/bid-submission-for-nscr-om-delayed-at-bidders-request/' },
+    'nscr-40': { claim: 'Nine companies expressed interest in bidding for package CP06', source: 'The Manila Times', date: '2026-12-15', type: 'News article', url: 'https://www.manilatimes.net/2026/12/15/business/corporate-news/aboitiz-8-other-firms-eyeing-north-south-railway-package-dotr/2489862' },
+    'nscr-41': { claim: 'The Economy and Development Council, chaired by President Ferdinand R. Marcos Jr., approved a new timeline for the NSCR', source: 'Presidential Communications Office', date: '2026-09-17', type: 'Official report', url: 'https://bettergov.ph/news/6393' },
+    'nscr-42': { claim: 'The Commission on Audit reported delays in 14 DOTr projects, including the NSCR and the Metro Manila Subway', source: 'GMA News', date: '2022-07-18', type: 'News article', url: 'https://www.gmanetwork.com/news/money/economy/838571/coa-14-dotr-projects-worth-p1-6-trillion-marred-by-delays/story/' },
+    'nscr-43': { claim: 'Package NS-01 covers the electromechanical systems and track works of the NSCR Extension: the Malolos to Clark and South Line sections', source: 'Manila Bulletin', date: '2023-03-03', type: 'News article', url: 'https://mb.com.ph/2023/03/03/marcos-lauds-new-ph-japan-railway-package-vows-better-transport-system/' },
+    'nscr-44': { claim: 'Companies from Japan, France and the Philippines that are interested in operating the NSCR', source: 'The Philippine Star', date: '2025-12-26', type: 'News article', url: 'https://www.philstar.com/business/2025/12/26/2496732/global-rail-giants-smc-vie-nscr-deal' },
     'nscr-w1': { claim: 'Clark station: SM City Clark is adjacent to the station', source: 'Wikipedia: Clark station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Clark_station' },
     'nscr-w2': { claim: 'Marilao station: the new station is near SM City Marilao', source: 'Wikipedia: Marilao station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Marilao_station' },
     'nscr-w3': { claim: 'Santa Rosa station: the NSCR station will be built in Barangay Tagapo, near Manila South Road and SM City Santa Rosa', source: 'Wikipedia: Santa Rosa station (PNR)', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Santa_Rosa_station_(PNR)' },
@@ -64,6 +79,19 @@ module.exports = {
     targetPartial: { text: 'Dec 2027 to Apr 2028, Valenzuela to Malolos (sources differ)', date: 'Dec 2027 to Apr 2028', note: 'Valenzuela to Malolos (sources differ)', sourceIds: ['nscr-8', 'nscr-9', 'nscr-5', 'nscr-3'] },
     targetFull: { text: 'Jul to Sep 2033', date: 'Jul to Sep 2033', sourceIds: ['nscr-8', 'nscr-9'] },
     rollingStock: { status: '3 of 13 trainsets delivered', detail: 'A 4th has arrived in the country.', asOf: '2026-09-25', sourceIds: ['nscr-9'] },
+    who: {
+      dotr,
+      jica: { job: 'funding', before: 'Loan from ', name: 'Japan (JICA)', sourceIds: ['nscr-32'] },
+      adb: { job: 'funding', before: 'Loan from the ', name: 'Asian Development Bank (ADB)', sourceIds: ['nscr-33'] },
+      government: { job: 'funding', name: 'Philippine government', sourceIds: ['nscr-34'] },
+      stationsCP06: { job: 'contractors', packageId: 'CP06', sub: ['Interested', 'Aboitiz Construction, Arsocia, DMCI, First Balfour, JFE Engineering, Megawide, Mitsubishi, Nishimatsu, Taisei'], sourceIds: ['nscr-40'] },
+      trains: { job: 'contractors', name: 'Sumitomo and J-Trec', sub: ['Supplies', 'Trains'], sourceIds: ['nscr-35', 'nscr-36'] },
+      systemsNorth: { job: 'contractors', name: 'Hitachi Rail', sub: ['Supplies', 'Tracks and rail systems, Malolos to Solis'], sourceIds: ['nscr-37'] },
+      systemsRest: { job: 'contractors', name: 'Mitsubishi', sub: ['Supplies', 'Tracks and rail systems, Malolos to Clark and Solis to Calamba'], sourceIds: ['nscr-38', 'nscr-43', 'nscr-32'] },
+      operator: { job: 'operator', name: NOT_CHOSEN, line: 'Bids are due on January 14, 2027.', sub: ['Interested', 'Tokyo Metro, JR East, RATP, Keolis, Transdev, Alstom, Mitsubishi, Sumitomo, San Miguel, First Balfour'], sourceIds: ['nscr-39', 'nscr-30', 'nscr-44'] },
+      council: council('The council approved new opening dates in September 2026.', 'nscr-41'),
+      coa,
+    },
     segments: [
       { id: P2, name: 'Malolos to Clark', note: 'PNR Clark Phase 2. 53 km', status: 'Under construction',
         completion: { value: 70.06, asOf: '2026-05-27', asOfBasis: 'reported', sourceIds: ['nscr-14'] },

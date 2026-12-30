@@ -23,6 +23,8 @@ const claimId = {
   started: (L, s) => claimId.detail(L, s, 'started'),
   component: (L, s, key) => claimId.sub(claimId.station(L, s), 'components', key),
   rollingStock: L => claimId.sub(claimId.line(L), 'rollingStock'),
+  // One entry of who{}, the groups that answer for a line.
+  who: (L, key) => claimId.sub(claimId.line(L), 'who', key),
   // A line's own nested fact, such as targetPartial, targetFull or completion.
   lineField: (L, key) => claimId.sub(claimId.line(L), key),
   // A segment's nested facts, such as completion or targetOpening.

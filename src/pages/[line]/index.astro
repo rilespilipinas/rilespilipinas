@@ -1,10 +1,11 @@
 ---
-// Line page: the map with the station list beside it, then the photos, the videos and the sources. A chosen station takes the list's place.
+// Line page: the map with the station list beside it, then who is accountable, the photos, the videos and the sources. A chosen station takes the list's place.
 import Base from '../../layouts/Base.astro';
 import '../../styles/line.css';
 import Head from '../../components/line/Head.astro';
 import Section from '../../components/line/Section.astro';
 import Station from '../../components/line/Station.astro';
+import Who from '../../components/who/Block.astro';
 import Photos from '../../components/line/Photos.astro';
 import Sources from '../../components/Sources.astro';
 import Videos from '../../components/Videos.astro';
@@ -34,6 +35,7 @@ const desc = L.name + ': ' + (Hs.length ? Hs.map(H => H.txt + ' complete (' + H.
         <div id="station" hidden></div>
       </div>
     </div>
+    <Who L={L} />
     <Photos L={L} />
     {videos.length > 0 && <Videos rows={videos}><a class="ln-vd-all" href={'/videos/?line=' + L.id}>All videos about this line</a></Videos>}
     <Sources groups={lineSources(L)} bySection />

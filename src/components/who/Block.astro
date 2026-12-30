@@ -1,0 +1,27 @@
+---
+// Who is accountable, on a line page: one row for each job, with the names that fill it.
+import '../../styles/who.css';
+import Icon from '../Icon.astro';
+import Item from './Item.astro';
+import { whoRows } from '../../lib/who.js';
+const { L } = Astro.props;
+---
+<section class="who"><div class="who-h"><h2>Who is accountable</h2><a href="/who/">See all four lines</a></div>
+  <dl>{whoRows(L).map(r => r.contractors
+    ? <div class="who-r who-open" id="contractors"><dt>{r.label}</dt><dd>
+        <div class="who-e"><i></i><button type="button" aria-expanded="false" aria-controls="who-list"><span>See all contractors</span><Icon name="down" /></button></div>
+        <ul id="who-list" hidden>{r.contractors.map(c => <li class:list={[c.none && 'none']}><b>{c.name}</b><div>{c.subs.map(s => <p>{s[0]}: <span>{s[1]}</span></p>)}</div></li>)}</ul>
+      </dd></div>
+    : <div class="who-r"><dt>{r.label}</dt><dd>{r.items.map(w => <Item w={w} />)}</dd></div>)}</dl>
+</section>
+<script>
+  const row = document.querySelector<HTMLElement>('.who-open'), button = row?.querySelector('button'), list = row?.querySelector('ul');
+  if (row && button && list) {
+    const open = (on: boolean) => { button.setAttribute('aria-expanded', String(on)); list.hidden = !on; };
+    button.addEventListener('click', () => open(list.hidden));
+    // The page for all four lines links to the open list.
+    const linked = () => { if (location.hash === '#' + row.id) open(true); };
+    addEventListener('hashchange', linked);
+    linked();
+  }
+</script>

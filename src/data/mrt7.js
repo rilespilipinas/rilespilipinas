@@ -1,4 +1,6 @@
 // MRT-7 data fragment. Researched 2026-12-15.
+const { dotr, coa, council } = require('./shared.js').who;
+const SMC = 'San Miguel Corporation';
 const W = ['mrt7-w1', 'mrt7-w4'];
 const A = 'mrt7-first12', B = 'mrt7-last2';
 // The only figure that covers stations is one the DOTr chief gave for the first 12 as a group.
@@ -34,6 +36,13 @@ module.exports = {
     'mrt7-20': { claim: 'DOTr: civil works for Tala and San Jose del Monte stations to start in 2026 and finish by Q4 2028', source: 'Daily Tribune', date: '2025-08-26', type: 'News article', url: 'https://tribune.net.ph/2025/08/25/final-mrt-7-stops-set' },
     'mrt7-21': { claim: 'San Miguel has completed 82.1% of MRT-7; rolling stock 89.91%, civil works 80.84%', source: 'The Philippine Star', date: '2026-03-06', type: 'News article', url: 'https://www.philstar.com/business/2026/03/06/2512268/mrt-7-pins-location-bus-terminal-link' },
     'mrt7-22': { claim: 'Sightings of MRT-7 trains on test runs; footage shared of trains running on Dec 21, 2026', source: 'Interaksyon', date: '2026-12-22', type: 'News article', url: 'https://interaksyon.philstar.com/politics-issues/2026/12/22/323858/mrt7-trains-test-run-long-delayed-opening/' },
+    'mrt7-23': { claim: 'SMC Mass Rail Transit 7 is the concessionaire of the DOTr', source: 'GMA News', date: '2019-11-27', type: 'News article', url: 'https://www.gmanetwork.com/news/money/companies/716925/mrt7-depot-works-commence-as-qc-court-grants-dotr-smmrt7-writ-of-possession/story/' },
+    'mrt7-24': { claim: 'San Miguel borrowed P100 billion from Philippine banks to finish MRT-7', source: 'The Philippine Star', date: '2023-06-28', type: 'News article', url: 'https://www.philstar.com/business/2023/06/28/2277002/smc-secures-p100-billion-loan-mrt-7-project' },
+    'mrt7-25': { claim: 'San Miguel finances, builds and operates MRT-7; once it is substantially complete, the government pays San Miguel twice a year (pages 164 and 165)', source: 'San Miguel Corporation: 2024 financial statements', date: '2025-04-15', type: 'Official report', url: 'https://www.sanmiguel.com.ph/storage/files/reports/Appendix%20B%20-%20SMC-%202024%20-%20Consolidated%20FS.pdf' },
+    'mrt7-26': { claim: 'EEI builds MRT-7; Hyundai Rotem supplies the trains, signalling, communications and power supplies', source: 'Railway Gazette International', date: '2016-04-21', type: 'News article', url: 'https://www.railwaygazette.com/manila-metro-line-7-breaks-ground/42391.article' },
+    'mrt7-27': { claim: 'San Miguel is the operator of MRT-7', source: 'GMA News', date: '2025-04-22', type: 'News article', url: 'https://www.gmanetwork.com/news/money/companies/943569/mrt7-trains-running-by-2025-full-ops-by-2026-smc/story/' },
+    'mrt7-28': { claim: 'The Economy and Development Council, chaired by President Ferdinand R. Marcos Jr., approved changes to the MRT-7 project', source: 'Manila Bulletin', date: '2026-05-05', type: 'News article', url: 'https://mb.com.ph/2026/05/05/marcos-approves-mrt-7-refinements-patrol-craft-project-adjustment' },
+    'mrt7-29': { claim: 'SMC MRT-7 Corp. holds the concession to build, operate and maintain MRT-7', source: 'Manila Bulletin', date: '2025-04-22', type: 'News article', url: 'https://mb.com.ph/2025/4/22/mrt-7-on-track-for-full-operations-in-2026' },
     'mrt7-w1': { claim: 'MRT-7 station list, structure types, cities; 35 trainsets delivered as of Mar 4, 2025', source: 'Wikipedia: MRT Line 7 (Metro Manila)', date: '2026-12-11', type: 'Reference', url: 'https://en.wikipedia.org/wiki/MRT_Line_7_(Metro_Manila)' },
     'mrt7-w4': { claim: 'MRT-7 station map positions (individual station articles)', source: 'Wikipedia: station articles', date: '2026-12-15', type: 'Reference', url: 'https://en.wikipedia.org/wiki/List_of_Manila_LRT_and_MRT_stations' },
     'mrt7-w5': { claim: 'Batasan station: near the Sandiganbayan Centennial Building, the Commission on Audit Complex and the Batasan Pambansa Complex', source: 'Wikipedia: Batasan station', date: '2026-12-22', type: 'Reference', url: 'https://en.wikipedia.org/wiki/Batasan_station' },
@@ -53,6 +62,15 @@ module.exports = {
     targetPartial: { text: 'Apr to Jun 2027, North Avenue to Sacred Heart (12 stations)', date: 'Apr to Jun 2027', note: 'North Avenue to Sacred Heart (12 stations)', sourceIds: ['mrt7-6', 'mrt7-8'] },
     targetFull: { text: '2028', date: '2028', sourceIds: ['mrt7-6', 'mrt7-8', 'mrt7-5'] },
     rollingStock: { status: '35 of 36 trainsets delivered', detail: 'As of Mar 4, 2025. A test run took place on Commonwealth Avenue on Apr 27, 2026. Interaksyon reported sightings of trains on test runs on Dec 22, 2026, with footage of trains running on Dec 21. The Philippine Star reported rolling stock progress at 89.91% in March 2026.', sourceIds: ['mrt7-w1', 'mrt7-13', 'mrt7-12', 'mrt7-22', 'mrt7-21'] },
+    who: {
+      dotr: { ...dotr, tip: 'San Miguel builds the line and will run it under a contract with the DOTr.', sourceIds: [...dotr.sourceIds, 'mrt7-23', 'mrt7-29'] },
+      sanMiguel: { job: 'funding', name: SMC, tip: 'San Miguel pays to build the line. After that, the government will pay San Miguel twice a year.', sourceIds: ['mrt7-24', 'mrt7-25'] },
+      eei: { job: 'contractors', name: 'EEI', sub: ['Builds', 'The line'], sourceIds: ['mrt7-26'] },
+      hyundaiRotem: { job: 'contractors', name: 'Hyundai Rotem', sub: ['Supplies', 'Trains and rail systems'], sourceIds: ['mrt7-26'] },
+      operator: { job: 'operator', name: SMC, sourceIds: ['mrt7-27'] },
+      council: council('The council approved changes to the project in May 2026.'),
+      coa,
+    },
     segments: [
       { id: A, name: 'North Avenue to Sacred Heart', note: '12 stations', status: 'Under construction', sourceIds: ['mrt7-5'],
         completion: { value: 87, approx: true, asOf: '2026-05-31', asOfBasis: 'reported', sourceIds: ['mrt7-5'] },

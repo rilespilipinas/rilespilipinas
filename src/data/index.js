@@ -22,6 +22,12 @@
 //                      from text: date (the date alone), note (optional, shown under it),
 //                      label (optional, replaces "First part opens" or "Whole line opens") }
 // rollingStock       { status, detail, sourceIds[] }   (line-level)
+// who{}              who answers for the line, in page order: a key -> { job "agency" |
+//                      "funding" | "contractors" | "operator" | "approval" | "audit",
+//                      name, before, after (words around the name), line (a sentence under it),
+//                      sub [label, value], tip (a sentence in the "i" pop-up), sourceIds[] }.
+//                      An entry with packageId and no name adds its sub to that package's
+//                      stations. The companies that build stations come from stations[]
 // segments[]         { id, name, note, status, completion, targetLabel,
 //                      targetOpening { text, sourceIds[] } }
 // stations[]         in route order: { id, name, city, segmentId,
@@ -101,6 +107,17 @@ function load() {
     if (!g || !g.text || !(g.sourceIds || []).length || !['station', 'section'].includes(g.basis) || 'value' in g || 'range' in g)
       throw new Error('Started on ' + s.id + ' needs text, sourceIds and basis "station" or "section", and no number');
   }));
+
+  // Who answers for the line: every entry has a job, a name and a source.
+  const JOBS = ['agency', 'funding', 'contractors', 'operator', 'approval', 'audit'];
+  data.lines.forEach(l => {
+    Object.entries(l.who).forEach(([k, w]) => {
+      if (!JOBS.includes(w.job) || !(w.name || w.packageId) || !(w.sourceIds || []).length || (w.sub && w.sub.length !== 2))
+        throw new Error('who.' + k + ' on ' + l.id + ' needs a job, a name (or packageId) and sourceIds, and sub needs a label and a value');
+    });
+    const none = JOBS.filter(j => !Object.values(l.who).some(w => w.job === j));
+    if (none.length) throw new Error('who on ' + l.id + ' has nothing for: ' + none.join(', '));
+  });
 
   // Page addresses: a station's slug is its id without the line prefix. Two stations on
   // one line must not share a slug.
