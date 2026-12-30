@@ -1,3 +1,9 @@
+# A browser can keep a page for 5 minutes, so following a link downloads it once and opening it again downloads nothing.
+/*
+  Cache-Control: public, max-age=300
+
 # Files under /_astro/ get a new name whenever their content changes, so a browser can keep them for a year.
+# The line with ! drops the 5 minutes set above. Without it, Cloudflare sends both values.
 /_astro/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
