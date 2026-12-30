@@ -32,13 +32,11 @@
 .who-open ul{padding:8px 0 0 58px;list-style:none}
 /* With scripts off nothing can open the list, so it shows. */
 @media (scripting:none){.who-open button{display:none}.who-open ul[hidden]{display:block!important}}
-.who-open li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 24px;padding:6px 0}
+.who-open li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;padding:6px 0}
 
-/* The i opens the same pop-up as the fact-check ?. The ::after gives it a tap area of about 44px. */
+/* The i opens the same pop-up as the fact-check ?, and has the same shape (.fq in site.css). */
 .who-k{white-space:nowrap}
-.who-i{position:relative;display:inline-grid;place-items:center;width:18px;height:18px;margin-left:8px;padding:0;border:1px solid var(--ink-3);border-radius:50%;background:none;color:var(--ink-2);font:700 11px/1 var(--font);cursor:pointer;vertical-align:2px}
-.who-i::after{content:"";position:absolute;inset:-13px}
-.who-i:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.who-i{margin-left:8px;border:1px solid var(--ink-3);color:var(--ink-2);font-weight:700;vertical-align:2px}
 
 /* All four lines. */
 .who-all{margin-top:32px}
@@ -48,12 +46,10 @@
 .who-all section.who-r>h2{padding-top:13px}
 .who-all h2{font-size:16px;font-weight:400;line-height:1.5;letter-spacing:0;color:var(--ink-2);margin:0}
 .who-all h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.who-top a{font-size:19px;font-weight:700;color:var(--ink);text-decoration:none}
+.who-top a{font-size:19px;font-weight:700;color:var(--ink)}
 .who-all .who-e{grid-template-columns:36px minmax(0,1fr);gap:0 10px}
 .who-all .who-e img{width:36px;height:28px;margin-top:-2px}
-.who-all .who-r>div>a{display:block;padding:10px 0;margin:-10px 0;min-height:44px}
-.who-all .bare i{display:none}
-.who-all .bare .who-e>div{grid-column:1/-1}
+.who-all .who-r>div>a{display:block;padding:10px 0;margin:-10px 0 -10px 46px;min-height:44px}
 .who-all .who-top{align-items:end;padding-bottom:12px}
 
 @media (max-width:860px){

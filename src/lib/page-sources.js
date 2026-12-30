@@ -1,16 +1,20 @@
-// The Sources block at the bottom of the home, line and station pages: the sources behind what
-// the page shows, and the facts on it that carry a ?. The page body has no ? and no source links.
-// A group is { title, notes: [text], sources: [{ href, text, tip, date, on (the date as the data has it), mark }], marked: [{ text, mark }] }.
-// A fact is { name, value, ids: its source ids, mark: its ? or null }.
+// The Sources block at the bottom of the home, line and station pages and Who is accountable: each fact the page shows, with the sources behind it.
+// The page body has no ? and no source links, so a fact that carries a ? has it here.
+// A group is { title, rows }. A row is one or more facts that share the same sources:
+// { label, name, note, mark, sources: [{ href, text, tip, date, mark }] }.
+//   label  what the page calls the fact, such as Built. The page shows the value, so it is not said again.
+//          Works, Stations and Station details each stand for several facts.
+//   name   tells apart facts with the same label, such as the lenders under Funding
+//   note   something the page does not say, such as who gave which date
 import { D } from './data.js';
 import { claimId, factLabel } from './factcheck.js';
-import { collectIds, figureOf, fmtDate, hasSrc, pct, ptxt, started } from './format.js';
+import { fmtDate, hasSrc, pct, started, words } from './format.js';
 import { lineFacts, sections } from './line.js';
-import { WORKS } from './station.js';
+import { WORKS, shownWorks, statusOf } from './station.js';
 import { JOBS, longList } from './who.js';
 
 const idsOf = o => (hasSrc(o) ? o.sourceIds : []);
-export const fact = (name, value, id, ids = []) => ({ name, value, ids, mark: factLabel(id) });
+export const fact = (label, id, ids = [], more = {}) => ({ label, ids: [...new Set(ids)], mark: factLabel(id), ...more });
 
 function source(id) {
   const r = D.references[id], date = fmtDate(r.date);
@@ -18,67 +22,83 @@ function source(id) {
   return { href: r.url, text: r.source, tip: r.claim, date: r.source.includes(date) ? '' : date, on: r.date || '', mark: factLabel(claimId.ref(id), r) };
 }
 
-// Facts that share one value and one reason, such as five works all "Completed", read as one line.
-function marked(facts) {
-  const lines = new Map();
-  for (const f of facts.filter(x => x.mark)) {
-    const key = JSON.stringify([f.value, f.mark]);
-    if (lines.has(key)) lines.get(key).names.push(f.name.toLowerCase());
-    else lines.set(key, { names: [f.name], value: f.value, mark: f.mark });
-  }
-  return [...lines.values()].map(x => ({ text: x.names.join(', ') + (x.value ? ': ' + x.value : ''), mark: x.mark }));
-}
+const plain = f => !f.mark && !f.note && !f.name;
+// Two plain facts with one label, such as Built for two parts of a line, count as one fact.
+const joined = facts => facts.reduce((out, f) => {
+  const same = plain(f) && out.find(o => plain(o) && o.label === f.label);
+  if (same) same.ids = [...new Set([...same.ids, ...f.ids])]; else out.push({ ...f });
+  return out;
+}, []);
+const add = (list, x) => { if (x && !list.includes(x)) list.push(x); };
 
-// ids: the sources to list. They default to the sources of the facts.
-export function group(title, facts, notes = [], ids = facts.flatMap(f => f.ids)) {
-  return { title, notes: notes.filter(Boolean), sources: [...new Set(ids)].filter(id => D.references[id]).map(source), marked: marked(facts) };
+// Facts with the same sources and the same ? share a row. A note keeps a fact in a row of its own.
+// Each row's sources come newest first.
+export function group(title, facts) {
+  const byKey = new Map();
+  for (const f of joined(facts.filter(Boolean))) {
+    if (!f.ids.length && !f.mark) continue;
+    const key = JSON.stringify([[...f.ids].sort(), f.mark, f.note, f.name && f.label]);
+    if (!byKey.has(key)) byKey.set(key, { labels: [], names: [], parts: [], note: f.note, mark: f.mark, ids: f.ids });
+    const row = byKey.get(key);
+    add(row.labels, f.label); add(row.names, f.name); add(row.parts, f.part);
+  }
+  const rows = [...byKey.values()].map(({ labels, names, parts, ids, ...r }) => ({ ...r, parts,
+    label: labels.includes('Name') ? 'Station details' : words(labels.map((l, i) => i ? l[0].toLowerCase() + l.slice(1) : l)),
+    name: words(names),
+    sources: ids.filter(id => D.references[id]).map(source).sort((a, b) => b.on.localeCompare(a.on)) }));
+  // Rows with one label share it, so when one of them has a ?, each says which part it is for.
+  return { title, rows: rows.map(({ parts, ...r }) => ({ ...r, name: r.name || (rows.some(o => o.label === r.label && o.mark) && rows.filter(o => o.label === r.label).length > 1 ? words(parts) : '') })) };
 }
 
 // What both the station page and the line page's station panel show.
 function stationFacts(L, s) {
   const c = s.completion;
-  const detail = (name, key, value, ids = s.sourceIds || []) => value && fact(name, value, claimId.detail(L, s, key), ids);
+  const detail = (label, key, value, ids = s.sourceIds || []) => value && fact(label, claimId.detail(L, s, key), ids);
   return { detail, facts: [
-    pct(c) != null ? fact('Built', ptxt(c), claimId.completion(L, s), idsOf(c)) : started(s) && fact('Built', 'Work started', claimId.started(L, s), idsOf(s.started)),
-    detail('Name', 'name', s.name), detail('City', 'city', s.city), detail('Status', 'status', s.status), detail('Structure', 'structure', s.structure),
-    detail('Transfer to', 'interchanges', (s.interchanges || []).join(', ')),
-    detail('Near', 'landmarks', s.landmarks && s.landmarks.places.join(', '), idsOf(s.landmarks)),
+    pct(c) != null ? fact('Built', claimId.completion(L, s), idsOf(c)) : started(s) && fact('Built', claimId.started(L, s), idsOf(s.started)),
+    detail('Name', 'name', s.name), detail('City', 'city', s.city), detail('Status', 'status', statusOf(s)), detail('Structure', 'structure', s.structure),
+    detail('Contractor', 'contractor', s.contractor, s.contractorIds),
+    detail('Transfers', 'interchanges', (s.interchanges || []).length),
+    detail('Near', 'landmarks', s.landmarks, idsOf(s.landmarks)),
   ] };
 }
 
-export function panelSources(L, s) {
-  const { detail, facts } = stationFacts(L, s);
-  return group(s.name, [...facts, detail('Contractor', 'contractor', s.contractor)].filter(Boolean));
-}
+export const panelSources = (L, s) => group(s.name, stationFacts(L, s).facts);
 
-// The station page. The sources behind the figure come first, then every other source in the station's record.
+// The station page also shows the works, the contract package and the note.
 export function stationSources(L, s) {
   const { detail, facts } = stationFacts(L, s);
-  const works = Object.keys(WORKS).map(k => {
-    const o = (s.components || {})[k], status = hasSrc(o) && (pct(o) != null ? ptxt(o) : o.status || '');
-    return (status || (hasSrc(o) && o.note)) && fact(WORKS[k], status, claimId.component(L, s, k), o.sourceIds);
-  });
-  const all = [...facts, ...works, detail('Contractor', 'contractor', s.contractor), detail('Contract package', 'packageId', s.packageId), detail('Note', 'note', s.note)];
-  return group(s.name, all.filter(Boolean), [], Object.keys(collectIds(s, collectIds(figureOf(s)))));
+  const shown = shownWorks(s);
+  const works = shown.map(k => fact(shown.length > 1 ? 'Works' : WORKS[k], claimId.component(L, s, k), s.components[k].sourceIds, { part: WORKS[k] }));
+  return group(s.name, [...facts, ...works, detail('Contract package', 'packageId', s.packageId, s.contractorIds), detail('Note', 'note', s.note)]);
 }
 
-// The Who is accountable block. Where it lists the companies at each station, their sources are here too.
+// The Who is accountable block. A job with one entry needs no name.
 export function whoSources(L, title) {
-  const facts = Object.entries(L.who).map(([k, w]) => fact(JOBS[w.job], w.name ? (w.before || '') + w.name + (w.after || '') : w.sub.join(': '), claimId.who(L, k), w.sourceIds));
-  const stations = longList(L) ? L.stations.filter(s => s.packageId).flatMap(s => s.sourceIds) : [];
-  return group(title, facts, [], [...facts.flatMap(f => f.ids), ...stations]);
+  const own = Object.entries(L.who), at = pk => L.stations.filter(s => s.packageId === pk).map(s => s.name);
+  const list = longList(L) && fact(JOBS.contractors, '', L.stations.filter(s => s.packageId).flatMap(s => s.contractorIds || s.sourceIds), { name: 'Companies at each station' });
+  return group(title, Object.keys(JOBS).flatMap(job => {
+    const rows = own.filter(([, w]) => w.job === job);
+    return [job === 'contractors' && list, ...rows.map(([k, w]) => fact(JOBS[job], claimId.who(L, k), w.sourceIds, rows.length < 2 ? {}
+      : { name: w.packageId ? 'Companies interested in ' + words(at(w.packageId)) : w.job === 'contractors' && w.sub && w.sub[0] === 'Stations' ? w.sub[1] : (w.before || '') + w.name }))];
+  }));
 }
 
-// The line page: one group for the whole line, one for who is accountable, then one for each section. A note names the fact it explains.
+// The line page: one group for the whole line, one for who is accountable, then one for each section.
 export function lineSources(L) {
-  const whole = lineFacts(L);
   return [
-    group('Whole line', whole.map(f => fact(f.label, f.val, f.id, [...idsOf(f.o), ...idsOf(f.o.counts)])), whole.flatMap(f => f.notes.filter(Boolean).map(n => f.label + ': ' + n))),
+    group('Whole line', lineFacts(L).filter(f => !f.none).map(f => fact(f.label, f.id, [...idsOf(f.o), ...idsOf(f.o.counts)], { note: f.more || undefined }))),
     whoSources(L, 'Who is accountable'),
-    ...sections(L).map(x => group(x.S.name, [
-      fact(x.status ? 'Status' : 'About this section', x.status, x.id, x.S.sourceIds || []),
-      x.built && fact('Built', x.built.val, x.built.id, idsOf(x.S.completion)),
-      x.opens && fact(x.opens.label, x.opens.val, x.opens.id, idsOf(x.S.targetOpening)),
-    ].filter(Boolean), [x.S.note])),
-  ].filter(g => g.notes.length || g.sources.length || g.marked.length);
+    ...sections(L).map(({ S, status, built, opens, id }) => {
+      // The section's note goes under the fact it is about, with its sources and its own ?. With no such fact it has a row of its own.
+      const noteIds = S.noteIds || S.sourceIds || [];
+      const row = (label, factId, ids) => fact(label, factId, ids, S.noteFor === label && { note: S.note, ids: [...new Set([...ids, ...noteIds])], mark: factLabel(factId) || factLabel(id) });
+      const facts = [
+        status && row('Status', id, S.sourceIds || []),
+        built ? row('Built', built.id, idsOf(S.completion)) : S.noteFor === 'Built' && row('Built', id, []),
+        opens && row(opens.label, opens.id, idsOf(S.targetOpening)),
+      ].filter(Boolean);
+      return group(S.name, facts.some(f => f.note) ? facts : [...facts, S.note && row(S.noteFor, id, noteIds)]);
+    }),
+  ].filter(g => g.rows.length);
 }

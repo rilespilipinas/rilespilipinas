@@ -1,6 +1,7 @@
 // Who is accountable: the rows of the block on each line page, and of the page for all four lines (/who/).
 // The facts are in who{} in each line's data file. The companies that build stations come from the stations.
 import { D } from './data.js';
+import { words } from './format.js';
 
 export const JOBS = { agency: 'Government agency', funding: 'Funding', contractors: 'Contractors', operator: 'Operator', approval: 'Approval', audit: 'Audit' };
 const NOT_CHOSEN = 'Not chosen yet';
@@ -22,31 +23,28 @@ const LOGOS = {
   Alstom: '1/1c/Alstom_logo.svg',
 };
 
-const and = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
 // A name with a hyphen stays on one line.
 const whole = t => t.replace(/(J|Dong)-(?=Trec|ah)/g, '$1-\u2060');
 const item = w => ({ ...w, name: whole(w.name), logo: LOGOS[w.name] && COMMONS + LOGOS[w.name], none: w.name === NOT_CHOSEN });
 
 // The companies that build one station: { name, none }, or null when no source names them.
-// A station where two contracts meet names the companies of both.
-const open = s => /^(Not yet|None)/.test(s.contractor || '');
-const names = s => and(s.contractor.replace(/ \(formerly [^)]*\)/g, '').split(' / '));
-export function builderOf(L, s) {
+export const notChosen = s => /^(Not yet|None)/.test(s.contractor || '');
+const ROLE = / \((?:formerly [^)]*|civil works|signalling)\)/g;
+const names = s => words(s.contractor.replace(ROLE, '').split(' / '));
+export function builderOf(s) {
   if (!s.packageId || !s.contractor) return null;
-  if (open(s)) return { name: NOT_CHOSEN, none: true };
-  const codes = s.packageId.split(' (')[0].split(' or ');
-  return { none: false, name: whole(codes.length < 2 ? names(s) : codes.map(c => {
-    const own = L.stations.find(x => x.packageId === c);
-    if (!own) throw new Error('No station has contract package ' + c + ' alone, so ' + s.name + ' cannot name its companies');
-    return names(own);
-  }).join(', or ')) };
+  return notChosen(s) ? { name: NOT_CHOSEN, none: true } : { name: whole(names(s)), none: false };
 }
+
+// The same companies on the station's own page, one per row. That page is the full record, so it keeps the dates and the former names.
+export const builderRows = s => notChosen(s) ? [s.contractor.replace(/^(Not yet awarded|None appointed)/, NOT_CHOSEN)]
+  : s.contractor.replace(/ \((civil works|signalling)\)/g, '').split(' / ').map(whole);
 
 // All of them, each one once, in the order of the line, with its stations. A package with no company yet is a row of its own.
 function builders(L) {
   const rows = new Map();
   L.stations.forEach((s, i) => {
-    const by = builderOf(L, s);
+    const by = builderOf(s);
     if (!by) return;
     const key = by.none ? s.packageId : by.name;
     if (!rows.has(key)) rows.set(key, { ...by, runs: [], extra: by.none && Object.values(L.who).find(w => w.packageId === s.packageId) });
@@ -73,19 +71,20 @@ export function whoRows(L) {
 
 // The page for all four lines. A name that holds for lines side by side shows once and runs across them.
 // It leaves out what each line's own page explains: the pop-ups, the dates and the interested companies.
-// Where two agencies are in charge it shows the first one, with its pop-up, which names the other.
-function brief({ job, items }) {
-  const two = job === 'agency' && items.length > 1;
-  return (two ? items.slice(0, 1) : items).map(({ name, logo, none, before, after, sub, tip }) => ({ name, logo, none, before, after, sub: job === 'operator' ? undefined : sub, tip: two ? tip : undefined }));
-}
+const brief = ({ job, items }) => items.map(({ name, logo, none, before, after, sub }) => ({ name, logo, none, before, after, sub: job === 'operator' ? undefined : sub }));
 // The menu calls the subway MMSP. Its page title says more.
 export const whoLines = D.lines.map(L => ({ href: '/' + L.id + '/', name: L.id === 'mmsp' ? L.name : L.shortName }));
 export const whoAll = Object.values(JOBS).map((label, r) => {
-  const cells = [];
-  D.lines.forEach((L, i) => {
-    const row = whoRows(L)[r], cell = row.contractors ? { href: '/' + L.id + '/#contractors' } : { items: brief(row) };
+  const all = D.lines.length, rows = D.lines.map(L => { const row = whoRows(L)[r]; return row.contractors ? { href: '/' + L.id + '/#contractors' } : { items: brief(row) }; });
+  const same = a => b => JSON.stringify(a) === JSON.stringify(b);
+  const shared = rows[0].items ? rows[0].items.filter(w => rows.every(c => c.items && c.items.some(same(w)))) : [];
+  const cells = shared.length ? [{ items: shared, at: 0, span: all }] : [];
+  rows.forEach((row, i) => {
+    const cell = row.items ? { items: row.items.filter(w => !shared.some(same(w))) } : row;
+    if (cell.items && !cell.items.length) return;
     const key = JSON.stringify(cell), last = cells.at(-1);
-    if (last && last.key === key) last.span++; else cells.push({ ...cell, key, at: i, span: 1 });
+    if (last && last.key === key && last.at + last.span === i) last.span++; else cells.push({ ...cell, key, at: i, span: 1 });
   });
-  return { label, cells: cells.map(c => ({ ...c, every: c.span === D.lines.length, lines: c.span === D.lines.length ? 'All four lines' : and(whoLines.slice(c.at, c.at + c.span).map(l => l.name)) })) };
+  // On a phone each cell has the names of its lines above it. A row that is the same for all four does not need them.
+  return { label, cells: cells.map(c => ({ ...c, every: cells.length === 1 && c.span === all, lines: c.span === all ? 'All four lines' : words(whoLines.slice(c.at, c.at + c.span).map(l => l.name)) })) };
 });

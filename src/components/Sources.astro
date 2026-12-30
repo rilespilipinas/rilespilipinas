@@ -1,36 +1,12 @@
 ---
-// The Sources block at the bottom of the home page and a line page: one titled group per line or section, newest source first.
+// The Sources block at the bottom of the home page, a line page and Who is accountable: one titled group per line or section.
 // groups: from src/lib/page-sources.js.
-// bySection: on a line page, the first group is the whole line. It takes the full width, and on a phone a button opens the others.
+// Each group opens and closes. open: the first one starts open, on a line page.
 // all: { href, text }, a link beside the heading to the full list, for a page that lists only some of the sources.
-import SourceList from './SourceList.astro';
-const { bySection, all } = Astro.props;
-const groups = Astro.props.groups.map(g => ({ ...g, sources: [...g.sources].sort((a, b) => b.on.localeCompare(a.on)) }));
+import Icon from './Icon.astro';
+import SourceFacts from './SourceFacts.astro';
+const { groups, open, all } = Astro.props;
 ---
 {groups.length > 0 && <section class="sl-page">{all ? <div class="sl-head"><h2>Sources</h2><a href={all.href}>{all.text}</a></div> : <h2>Sources</h2>}
-  <div class:list={['sl-groups', bySection && 'by-section shut']}>{groups.map((g, i) => <Fragment>
-    <div class={bySection && i === 0 ? 'whole' : undefined}><h3>{g.title}</h3><SourceList group={g} cap={3} /></div>
-    {bySection && i === 0 && groups.length > 1 && <button type="button" class="btn sl-sections">Show sources for each section</button>}
-  </Fragment>)}</div>
+  <div class="sl-fold">{groups.map((g, i) => <details open={open && i === 0}><summary><h3>{g.title}</h3><Icon name="down" size="lg" row /></summary><SourceFacts rows={g.rows} /></details>)}</div>
 </section>}
-<script>
-  import { holdClicks } from '../scripts/hold-clicks.js';
-  // Each button goes away once pressed, so focus moves to the first thing it showed.
-  document.querySelector('.sl-page')?.addEventListener('click', e => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('.sl-all, .sl-sections');
-    if (!b) return;
-    let to: HTMLElement;
-    if (b.matches('.sl-all')) {
-      const rest = [...b.previousElementSibling!.querySelectorAll<HTMLElement>('li[hidden]')];
-      rest.forEach(li => { li.hidden = false; });
-      to = rest[0].querySelector('a')!;
-    } else {
-      b.parentElement!.classList.remove('shut');
-      to = b.nextElementSibling!.querySelector('h3')!;
-      to.tabIndex = -1;
-    }
-    to.focus({ preventScroll: true });
-    b.remove();
-    holdClicks();
-  });
-</script>

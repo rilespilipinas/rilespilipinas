@@ -15,9 +15,9 @@ const { L } = Astro.props;
     : <div class="who-r"><dt>{r.label}</dt><dd>{r.items.map(w => <Item w={w} />)}</dd></div>)}</dl>
 </section>
 <script>
-  const row = document.querySelector<HTMLElement>('.who-open'), button = row?.querySelector('button'), list = row?.querySelector('ul');
+  const row = document.querySelector<HTMLElement>('.who-open'), button = row?.querySelector<HTMLElement>('button[aria-controls]'), list = row?.querySelector('ul');
   if (row && button && list) {
-    const open = (on: boolean) => { button.setAttribute('aria-expanded', String(on)); list.hidden = !on; };
+    const open = (on: boolean) => { button.setAttribute('aria-expanded', String(on)); list.hidden = !on; button.firstElementChild!.textContent = on ? 'Hide contractors' : 'See all contractors'; };
     button.addEventListener('click', () => open(list.hidden));
     // The page for all four lines links to the open list.
     const linked = () => { if (location.hash === '#' + row.id) open(true); };

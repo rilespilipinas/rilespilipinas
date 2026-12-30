@@ -10,7 +10,7 @@
 //                      type "Official report" | "News article" |
 //                           "Contractor or drone update" | "Reference", url }
 // lines[]            id (also the page address, e.g. /nscr/), name, shortName,
-//                    status, summary, note,
+//                    status, summary, note and noteFor (as in segments[], for the whole line),
 //                    completion, construction, targetPartial, targetFull, rollingStock,
 //                    segments[], stations[], alignments[] (optional)
 // completion         { value: number | null, range: [low, high] (optional),
@@ -22,7 +22,7 @@
 //                      figure counts, a sentence in the "i" pop-up) }
 // construction       (optional, line-level) the same fields as completion, for the
 //                      building work alone, when a source gives it apart from the
-//                      overall figure. The line page then shows both, each with its name
+//                      overall figure. The home page and the line page then show both, each with its name
 // targetPartial/Full { text, sourceIds[], and for the home page, each taken word for word
 //                      from text: date (the date alone), note (optional, shown under it),
 //                      label (optional, replaces "First part opens" or "Whole line opens") }
@@ -33,13 +33,19 @@
 //                      sub [label, value], tip (a sentence in the "i" pop-up), sourceIds[] }.
 //                      An entry with packageId and no name adds its sub to that package's
 //                      stations. The companies that build stations come from stations[]
-// segments[]         { id, name, note, status, completion, targetLabel,
-//                      targetOpening { text, sourceIds[] } }
+// segments[]         { id, name, status, sourceIds[], completion, targetLabel,
+//                      targetOpening { text, sourceIds[] },
+//                      note (optional, one or two short sentences in the Sources block),
+//                      noteFor (needed with a note: the name of the fact it is about,
+//                      such as "Built" or "Land"), noteIds[] (optional, the sources of
+//                      the note when they are not the ones in sourceIds) }
 // stations[]         in route order: { id, name, city, segmentId,
 //                      structure "Elevated" | "Underground" | "At grade" | null,
 //                      packageId, contractor, interchanges[], amenities[],
 //                      lat, lng (null = not on the map), coordApprox,
 //                      status, note, completion, started, components{}, sourceIds[],
+//                      contractorIds[] (optional, the sources of packageId and contractor
+//                      when they are not the ones in sourceIds),
 //                      landmarks { places[], sourceIds[] } (optional: places the
 //                      station's own Wikipedia article names as near it),
 //                      photos[] (optional, from photos.js),
@@ -93,17 +99,22 @@ function load() {
     references: Object.assign({}, ...parts.map(p => p.refs)),
   };
 
-  // Check: every sourceId must exist in references.
+  // Check: every id in sourceIds, noteIds and contractorIds must exist in references.
   const missing = new Set();
   (function walk(o) {
     if (!o || typeof o !== 'object') return;
     if (Array.isArray(o)) return o.forEach(walk);
     for (const k of Object.keys(o)) {
-      if (k === 'sourceIds') o[k].forEach(id => { if (!data.references[id]) missing.add(id); });
+      if (/Ids$/.test(k)) o[k].forEach(id => { if (!data.references[id]) missing.add(id); });
       else walk(o[k]);
     }
   })(data.lines);
   if (missing.size) throw new Error('Unknown sourceIds: ' + [...missing].join(', '));
+
+  // The note of a line or a section goes in the Sources block, under the name of the fact it is about.
+  data.lines.forEach(l => [l, ...l.segments].forEach(o => {
+    if (o.note && !o.noteFor) throw new Error('The note on ' + o.id + ' needs noteFor: the name of the fact it is about');
+  }));
 
   // "Started" is a sourced status, not a figure.
   data.lines.forEach(l => l.stations.forEach(s => {
@@ -170,7 +181,7 @@ function load() {
     if (!o || typeof o !== 'object') return;
     if (Array.isArray(o)) return o.forEach(x => walk(x, ctx));
     for (const k of Object.keys(o)) {
-      if (k === 'sourceIds') o[k].forEach(id => {
+      if (/Ids$/.test(k)) o[k].forEach(id => {
         const u = use[id] || (use[id] = { cat: 'news', lines: new Set() });
         if (RANK[ctx] > RANK[u.cat]) u.cat = ctx;
         u.lines.add(L.id);

@@ -30,14 +30,15 @@
 .st-facts dt{color:var(--ink-3)}
 .st-facts dd{margin:0}
 .st-facts dd>span{display:block}
+.st-facts .none{color:var(--ink-3)}
 
 /* With no photo and no map, the facts take the right side. With few facts too, the name and the figure share one row. */
 .no-photo.no-map:not(.few-facts) .st-facts{grid-column:2;grid-row:1/4;align-self:start;padding-top:8px}
 .no-photo.no-map.few-facts :is(.st-head,.st-fig){align-self:baseline}
 
-/* The videos, then the sources, each across the page. The sources fill columns when there is room. */
+/* The videos, then the sources, each across the page. */
 .st-lists{grid-column:1/-1;display:grid;gap:40px;margin-top:28px}
-.st-src .sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 48px}
+.st-src .sf{margin-top:12px}
 @media (min-width:861px){.no-photo.no-map.few-facts .st-head p{margin-top:9px}}
 
 /* On a phone everything is one column: the photo, name, figure, facts, map, then the lists. */

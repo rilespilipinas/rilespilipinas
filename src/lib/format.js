@@ -38,11 +38,14 @@ export const SCOPE = { package: 'For the whole contract package', group: 'For a 
 export function shared(s) { const c = s && s.completion; return pct(c) != null && (c.basis === 'group' || c.basis === 'package'); }
 export function text(o) { return (o && o.text && hasSrc(o)) ? o.text : null; }
 export function segName(line, id) { const s = (line.segments || []).find(x => x.id === id); return s ? s.name : ''; }
+// A list in words: a, b and c.
+export const words = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+// Every source an object cites, in sourceIds, noteIds and contractorIds.
 export function collectIds(o, out = {}) {
   if (!o || typeof o !== 'object') return out;
   if (Array.isArray(o)) { o.forEach(x => collectIds(x, out)); return out; }
   Object.keys(o).forEach(k => {
-    if (k === 'sourceIds' && Array.isArray(o[k])) o[k].forEach(id => { out[id] = 1; });
+    if (/Ids$/.test(k) && Array.isArray(o[k])) o[k].forEach(id => { out[id] = 1; });
     else collectIds(o[k], out);
   });
   return out;
@@ -56,6 +59,9 @@ export function headlines(L) {
   return (L.segments || []).filter(S => pct(S.completion) != null)
     .map(S => ({ txt: ptxt(S.completion), sub: S.name + ' only' + (S.completion.asOf ? ', ' + asOfTxt(S.completion) : ''), o: S.completion, seg: S }));
 }
+// A line that reports the building work apart from its overall figure shows both, each with its name.
+export const twoFigures = L => pct(L.completion) != null && pct(L.construction) != null;
+export const OVERALL = 'Overall progress', CONSTRUCTION = 'Construction';
 // A video's length, as minutes and seconds.
 export function videoLength(n) { return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); }
 // A station's first photo. A photo with no author, licence, date or source is never shown.
@@ -79,5 +85,3 @@ export const figureOf = s => pct(s.completion) != null ? s.completion : started(
 // A photo of an old station has its own label.
 const PLAIN = /^(the )?(elevated |southbound )?(station|platform)|station under construction$/i;
 export const photoSays = p => p.shows === 'old-station' || PLAIN.test(p.caption) ? '' : p.caption;
-// The note a line's figure needs beside it, such as what the percent counts. Left out when it only repeats the figure.
-export const figureNote = o => o.note && !o.note.includes(ptxt(o).replace('~', '')) ? o.note : '';

@@ -38,7 +38,7 @@ const desc = L.name + ': ' + (Hs.length ? Hs.map(H => H.txt + ' complete (' + H.
     <Who L={L} />
     <Photos L={L} />
     {videos.length > 0 && <Videos rows={videos}><a class="ln-vd-all" href={'/videos/?line=' + L.id}>All videos about this line</a></Videos>}
-    <Sources groups={lineSources(L)} bySection />
+    <Sources groups={lineSources(L)} open />
     {L.id === 'mmsp' && <p class="ln-end"><a href="/faq/#subway">How a subway gets built</a></p>}
   </div></main>
   {L.stations.map((s, i) => <template data-station={s.slug}><Station L={L} s={s} prev={L.stations[i - 1]} next={L.stations[i + 1]} /></template>)}

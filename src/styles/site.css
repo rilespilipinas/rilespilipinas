@@ -144,41 +144,36 @@ body .leaflet-container{font-family:var(--font);background:var(--surface-2)}
 .vd-list li:has(a:active)::before{content:"";position:absolute;inset:0 -8px;z-index:-1;border-radius:var(--r);background:var(--surface-2)}
 @media (hover:hover) and (pointer:fine){:is(.lrow,.sl li,.vd-list li,.hm-news li,.hm-q li):hover::before{content:"";position:absolute;inset:0 -8px;z-index:-1;border-radius:var(--r);background:var(--surface-2)}}
 
-/* The sources at the bottom of a page: one row per source with its date beside it, then the facts that carry a ?.
-   The link covers its whole row, and the ? sits above it. */
-.sl{list-style:none;margin:8px 0 0;padding:0;align-items:start}
-.sl li{position:relative;display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;padding:6px 0}
+/* The sources at the bottom of a page: each fact, then the sources behind it (src/components/SourceFacts.astro).
+   A source is a link with its date beside it. On a phone the link covers its whole row, and the ? sits above it. */
+.sf{margin:0;line-height:1.5}
+.sf>div{padding:10px 0}
+.sf>div>dt{font-size:16px;color:var(--ink-2)}
+.sf dd{margin:0}
+.sf dd+dd{margin-top:16px}
+.sf p{margin:0}
+.sf-note{color:var(--ink-2)}
+.sl{display:flex;flex-wrap:wrap;gap:0 28px;list-style:none;margin:0;padding:0}
+.sl li{position:relative;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;padding:4px 0}
 .sl a{font-weight:500;text-underline-offset:3px;text-decoration-thickness:1px}
 .sl a::after{content:"";position:absolute;inset:0}
-.sl .fq{z-index:1;align-self:center;margin-left:-6px}
-.sl p{font-size:14px;color:var(--ink-3)}
-.sl-note{margin-top:4px;font-size:14px;line-height:1.45;color:var(--ink-2)}
-.sl-marked{margin-top:20px}
-.sl-marked>p{font-size:13px;font-weight:600;color:var(--ink-3)}
-.sl-marked ul{list-style:none;margin:6px 0 0;padding:0;font-size:15px}
-.sl-marked li{padding:5px 0}
-/* On the home page and a line page: one group per line or section, side by side when there is room. */
+.sl .fq{z-index:1;align-self:center;margin-left:-2px}
+.sl li>p{font-size:14px;color:var(--ink-3)}
+.sl-all{margin:6px 0 8px}
 .sl-page{margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
 .sl-page h3{font-size:16px;font-weight:600}
 .sl-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .sl-head a{font-size:15px;font-weight:600;white-space:nowrap;text-underline-offset:3px}
-.sl-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px 32px;margin-top:20px}
-.sl-all{margin-top:10px}
-/* On a line page the whole line comes first, across the page, and its sections share the row under it. */
-.sl-groups.by-section,.whole .sl{grid-template-columns:repeat(3,minmax(0,1fr))}
-.whole{grid-column:1/-1}
-.whole .sl{display:grid;gap:0 32px}
-.sl-groups h3:focus{outline:none}
-.sl-sections{display:none}
-@media (max-width:860px){
-  .sl li{padding:9px 0}
-  .sl-groups,.sl-groups.by-section,.whole .sl{grid-template-columns:minmax(0,1fr)}
-}
-/* On a phone the sections wait behind a button. With scripts off they all show. */
-@media (max-width:860px) and (scripting:enabled){
-  .shut>:not(.whole,.sl-sections){display:none}
-  .shut .sl-sections{display:inline-flex;justify-self:start}
-}
+/* The groups open and close. */
+.sl-fold{margin-top:8px}
+.sl-fold h3{padding:8px 0;text-wrap:wrap}
+.sl-fold summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;cursor:pointer;list-style:none}
+.sl-fold summary::-webkit-details-marker{display:none}
+.sl-fold details[open] .ic{transform:rotate(180deg)}
+.sl-fold .sf{padding-bottom:20px}
+@media (hover:hover) and (pointer:fine){.sl-fold summary:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.sl-fold summary:hover .ic{color:var(--ink)}}
+@media (min-width:641px){:is(.sl-fold,.st-src) .sf>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 24px}:is(.sl-fold,.st-src) .sf dd{grid-column:2}.st-src .sf>div{grid-template-columns:150px minmax(0,1fr);gap:0 16px}:is(.sl-fold,.st-src) .sf dt{padding-top:4px;grid-row:1/99}:is(.sl-fold,.st-src) .sf dd>p:first-child{padding-top:4px}}
+@media (max-width:640px){.sf>div{padding:14px 0}.sf dd+dd{margin-top:24px}.sl{display:block}.sl li{padding:10px 0}}
 
 /* A photo that opens in the large view. The icon in the corner shows that it opens. */
 .ph-open{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;color:inherit;cursor:zoom-in}

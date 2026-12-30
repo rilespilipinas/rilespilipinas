@@ -12,7 +12,7 @@ import { whoSources } from '../lib/page-sources.js';
   <main><div class="wrap"><h1>Who is accountable</h1>
     <div class="who who-all">
       <div class="who-r who-top"><span></span>{whoLines.map(l => <a href={l.href}>{l.name}</a>)}</div>
-      {whoAll.map(r => <section class="who-r"><h2>{r.label}</h2>{r.cells.map(c => <div class:list={[c.items && !c.items.some(w => w.logo) && 'bare']} style={'--at:' + (c.at + 2) + ';--n:' + c.span}>
+      {whoAll.map(r => <section class="who-r"><h2>{r.label}</h2>{r.cells.map(c => <div style={'--at:' + (c.at + 2) + ';--n:' + c.span}>
         <h3 class:list={[c.every && 'every']}>{c.lines}</h3>
         {c.href ? <a href={c.href}>See all contractors</a> : c.items.map(w => <Item w={w} />)}
       </div>)}</section>)}

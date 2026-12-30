@@ -3,7 +3,8 @@
 import { Image } from 'astro:assets';
 import PhotoCredit from '../PhotoCredit.astro';
 import PhotoOpen from '../PhotoOpen.astro';
-import SourceList from '../SourceList.astro';
+import SourceFacts from '../SourceFacts.astro';
+import { statusOf } from '../../lib/station.js';
 import { panelSources } from '../../lib/page-sources.js';
 import { photoFile } from '../../lib/photos.js';
 import { SCOPE, asOfTxt, fmtDate, look, pct, photoSays, ptxt, shownPhoto, started, stationHref } from '../../lib/format.js';
@@ -11,7 +12,7 @@ import { located } from '../../lib/route.js';
 import { builderOf } from '../../lib/who.js';
 const { L, s, prev, next } = Astro.props;
 const c = s.completion, p = shownPhoto(s), img = photoFile(p);
-const cap = x => x.replace(/^./, y => y.toUpperCase()), sources = panelSources(L, s), by = builderOf(L, s);
+const cap = x => x.replace(/^./, y => y.toUpperCase()), sources = panelSources(L, s), by = builderOf(s);
 const inter = s.interchanges || [], word = p && p.kind === 'render' ? 'image' : 'photo';
 const taken = p && (p.kind === 'render' ? "Artist's impression, published " : p.shows === 'old-station' ? 'Old station on this site, taken ' : 'Taken ') + fmtDate(p.takenOn);
 import Icon from '../Icon.astro';
@@ -27,7 +28,7 @@ import Icon from '../Icon.astro';
     ? <Fragment><b class:list={['num', look(s) === 'na' && 'none']}>{ptxt(c)}</b><span class="ln-sub">{SCOPE[c.basis] ? SCOPE[c.basis] + ', ' + asOfTxt(c) : cap(asOfTxt(c))}</span>{c.note && <span class="ln-sub">{c.note}</span>}</Fragment>
     : started(s) ? <Fragment><b>Work started</b><span class="ln-sub">{s.started.text + (s.started.asOf ? ' ' + cap(asOfTxt(s.started)) + '.' : '')}</span></Fragment>
     : <span class="none">No figure reported</span>}</dd></div>
-  {s.status && <div><dt>Status</dt><dd>{s.status}</dd></div>}
+  {statusOf(s) && <div><dt>Status</dt><dd>{s.status}</dd></div>}
   {s.structure && <div><dt>Structure</dt><dd>{s.structure}</dd></div>}
   {by && <div><dt>Contractor</dt><dd class:list={[by.none && 'none']}>{by.name}</dd></div>}
   {inter.length > 0 && <div><dt>Transfers</dt><dd>{inter.join(', ')}</dd></div>}
@@ -35,4 +36,4 @@ import Icon from '../Icon.astro';
   {!located(s) && <div><dt>Map</dt><dd><span class="none">No position published</span></dd></div>}
 </dl>
 <a class="btn ln-open" href={stationHref(L, s)}>Open station page</a>
-{(sources.sources.length > 0 || sources.marked.length > 0) && <div class="ln-srcs"><h3>Sources</h3><SourceList group={sources} /></div>}
+{sources.rows.length > 0 && <div class="ln-srcs"><h3>Sources</h3><SourceFacts rows={sources.rows} /></div>}

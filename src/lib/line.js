@@ -1,7 +1,7 @@
 // What a line page needs, worked out once per build. No facts are written here.
 import { D } from './data.js';
 import { claimId } from './factcheck.js';
-import { asOfTxt, figureNote, hasSrc, idle, look, pct, photoSays, ptxt, shared, shownPhoto, started, stationTxt, text } from './format.js';
+import { CONSTRUCTION, OVERALL, asOfTxt, hasSrc, idle, look, pct, photoSays, ptxt, shared, shownPhoto, started, stationTxt, text, twoFigures } from './format.js';
 import { located, point, routes } from './route.js';
 
 // The section a line's first date is about: the note gives its name, or the package all its stations are in.
@@ -13,24 +13,24 @@ function firstPart(L) {
   });
 }
 
-// The line's note explains one figure, so the Sources block gives it under that figure's name.
-const NOTE_AT = { nscr: 'targetPartial', mmsp: 'completion', mrt7: 'completion', 'lrt1-cavite': 'targetFull' };
-
 // The facts at the top of the page, about the whole line.
 export function lineFacts(L) {
-  const out = [], note = k => NOTE_AT[L.id] === k ? L.note : '';
-  // A line with a figure for the building work alone shows two facts, each with its name. The note that told them apart is then not needed here.
-  const c = L.completion, b = L.construction, two = pct(b) != null;
-  if (pct(c) != null) out.push({ label: two ? 'Overall progress' : 'Built', val: ptxt(c), sub: asOfTxt(c), note: two ? '' : figureNote(c), tip: text(c.counts), id: claimId.lineField(L, 'completion'), o: c, notes: [!figureNote(c) && c.note, note('completion')] });
-  if (two) out.push({ label: 'Construction', val: ptxt(b), sub: asOfTxt(b), id: claimId.lineField(L, 'construction'), o: b, notes: [] });
+  const out = [];
+  const c = L.completion, b = L.construction, two = twoFigures(L);
+  if (pct(c) != null) out.push({ label: two ? OVERALL : 'Built', val: ptxt(c), sub: asOfTxt(c), tip: text(c.counts), id: claimId.lineField(L, 'completion'), o: c });
+  if (two) out.push({ label: CONSTRUCTION, val: ptxt(b), sub: asOfTxt(b), id: claimId.lineField(L, 'construction'), o: b });
   for (const [k, label] of [['targetPartial', 'First part opens'], ['targetFull', 'Whole line opens']]) {
     const t = L[k], ok = text(t);
-    // A package name means nothing to a reader here, so that note goes in the Sources block.
+    // A package name means nothing to a reader here, so that note is left out.
     const pkg = ok && L.stations.some(s => s.packageId === t.note);
-    out.push({ label: (ok && t.label) || label, val: ok ? t.date || t.text : 'No date reported', none: !ok, sub: ok && !pkg ? t.note : '', id: ok && claimId.lineField(L, k), o: t, notes: [pkg && t.text, note(k)] });
+    out.push({ label: (ok && t.label) || label, val: ok ? t.date || t.text : 'No date reported', none: !ok, sub: ok && !pkg ? t.note : '', id: ok && claimId.lineField(L, k), o: t });
   }
   const r = L.rollingStock;
-  if (r && hasSrc(r)) out.push({ label: 'Trains', val: r.status, id: claimId.rollingStock(L), o: r, notes: [r.detail] });
+  if (r && hasSrc(r)) out.push({ label: 'Trains', val: r.status, id: claimId.rollingStock(L), o: r, more: r.detail });
+  // The line's note goes under one of these facts in the Sources block, by name (noteFor).
+  const about = L.note && out.find(f => f.label === L.noteFor);
+  if (L.note && !about) throw new Error('noteFor on ' + L.id + ' names no fact at the top of its page: ' + L.noteFor);
+  if (about) about.more = L.note;
   return out;
 }
 

@@ -51,8 +51,8 @@ const REASONS = {
   'not-approved': 'From a source that is not on the approved list, such as Wikipedia',
 };
 // Not facts from a source: ids and page addresses, map positions (marked approximate on the
-// site), and the parts that are claims of their own.
-const SKIP = new Set(['id', 'slug', 'lat', 'lng', 'coordApprox', 'photos', 'segments', 'stations', 'alignments', 'leadStation']);
+// site), the row a note goes in, and the parts that are claims of their own.
+const SKIP = new Set(['id', 'slug', 'lat', 'lng', 'coordApprox', 'photos', 'segments', 'stations', 'alignments', 'leadStation', 'noteFor']);
 
 // A reason for readers: one or two sentences, short enough for a pop-up.
 const READER_MAX = 320;
@@ -93,14 +93,15 @@ function claims() {
       const t = {};
       Object.keys(o).forEach(k => {
         const v = o[k];
-        if (SKIP.has(k) || k === 'sourceIds' || empty(v)) return;
+        if (SKIP.has(k) || /Ids$/.test(k) || empty(v)) return;
         if (isObj(v)) { if (!('sourceIds' in v)) { const c = own(v); if (Object.keys(c).length) t[k] = c; } }
         else t[k] = v;
       });
       return t;
     };
     const visit = (o, id, about, split) => {
-      const t = own(o), ids = o.sourceIds || [];
+      // A note may have sources of its own (noteIds).
+      const t = own(o), ids = [...new Set([...(o.sourceIds || []), ...(o.noteIds || [])])];
       // A node with no text is not shown and claims nothing.
       if (split) {
         // A station's details (name, city, status, structure, package, contractor, transfers,
@@ -108,7 +109,9 @@ function claims() {
         // segment the station is listed under, like the line's station list.
         Object.keys(t).forEach(k => {
           if (k === 'segmentId') return;
-          out.push({ id: claimId.sub(id, k), type: 'line', about: about + ' > ' + k, text: { [k]: t[k] }, sourceIds: ids, sources: ids.map(src) });
+          // The package and the contractor may have sources of their own (contractorIds).
+          const back = o.contractorIds && (k === 'packageId' || k === 'contractor') ? o.contractorIds : ids;
+          out.push({ id: claimId.sub(id, k), type: 'line', about: about + ' > ' + k, text: { [k]: t[k] }, sourceIds: back, sources: back.map(src) });
         });
       } else if (Object.keys(t).length) {
         // The line's own summary and note cite no ids; any of the line's sources may back them.

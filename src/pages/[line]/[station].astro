@@ -3,7 +3,7 @@
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import '../../styles/station.css';
-import SourceList from '../../components/SourceList.astro';
+import SourceFacts from '../../components/SourceFacts.astro';
 import Videos from '../../components/Videos.astro';
 import Facts from '../../components/station/Facts.astro';
 import Figure from '../../components/station/Figure.astro';
@@ -54,7 +54,7 @@ import Icon from '../../components/Icon.astro';
       {rows.length > 0 && <Facts rows={rows} />}
       <div class="st-lists">
         {videos.length > 0 && <Videos rows={videos} />}
-        {(sources.sources.length > 0 || sources.marked.length > 0) && <section class="st-src"><h2>Sources</h2><SourceList group={sources} /></section>}
+        {sources.rows.length > 0 && <section class="st-src"><h2>Sources</h2><SourceFacts rows={sources.rows} /></section>}
       </div>
     </div>
   </div></main>

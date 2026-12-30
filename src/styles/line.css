@@ -68,7 +68,7 @@ body .leaflet-tooltip{font-family:var(--font);font-weight:700;font-size:13px;col
 .ln-srcs{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
 .ln-srcs h3{font-size:16px;font-weight:600}
 
-/* Photos, videos and who is accountable. An open station has its own photo and contractor, so these step aside for it. */
+/* Photos, videos and who is accountable are about the whole line, so they step aside for an open station. */
 .ln-photos,.ln-cols~.vd{margin-top:64px}
 .ln-cols.on~:is(.who,.ln-photos,.vd){display:none}
 .ln-photos h2{margin-bottom:16px}

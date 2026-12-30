@@ -1,0 +1,28 @@
+---
+// The facts of one group in the Sources block (src/lib/page-sources.js), each with its sources.
+// Facts with the same label, such as the lenders under Funding, share it. A list longer than MAX shows its first CAP sources, then a button.
+import FactMark from './FactMark.astro';
+const { rows } = Astro.props, CAP = 3, MAX = 6;
+const labels = [...new Set(rows.map(r => r.label))].map(label => ({ label, rows: rows.filter(r => r.label === label) }));
+---
+<dl class="sf">{labels.map(g => <div><dt>{g.label}<FactMark label={(g.rows.find(r => r.mark && !r.name) || {}).mark || null} /></dt>
+  {g.rows.map(r => { const capped = r.sources.length > MAX; return <dd>
+    {r.name && <p>{r.name}<FactMark label={r.mark} /></p>}
+    {r.note && <p class="sf-note">{r.note}</p>}
+    <ul class="sl">{r.sources.map((s, i) => <li hidden={capped && i >= CAP}><a href={s.href} target="_blank" rel="noopener" title={s.tip}>{s.text}</a><FactMark label={s.mark} />{s.date && <p>{s.date}</p>}</li>)}</ul>
+    {capped && <button type="button" class="btn sl-all">Show all {r.sources.length} sources</button>}
+  </dd>; })}
+</div>)}</dl>
+<script>
+  import { holdClicks } from '../scripts/hold-clicks.js';
+  // The button goes away once pressed, so focus moves to the first source it showed. An open station has its own list, added later.
+  document.addEventListener('click', e => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('.sl-all');
+    if (!b) return;
+    const rest = [...b.previousElementSibling!.querySelectorAll<HTMLElement>('li[hidden]')];
+    rest.forEach(li => { li.hidden = false; });
+    rest[0].querySelector('a')!.focus({ preventScroll: true });
+    b.remove();
+    holdClicks();
+  });
+</script>

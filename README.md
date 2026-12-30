@@ -37,7 +37,7 @@ Each station has its own page under its line, for example `/nscr/balagtas/`.
 - **Line pages**: a map with the station list beside it, details for each station, and who is accountable, photos and videos below
 - **Who is accountable** (`/who/`, and a block on each line page): the government agency, funding, contractors, operator, approval and audit of each line, with the current holder of the top post. Where nobody is chosen yet, it names the companies that showed interest. The logos load from Wikimedia Commons
 - **Station pages**: one page per station with its photo, map, figures, videos and sources, so a station can be linked and shared
-- **Sources page** (`/sources/`): every source the tracker cites, by kind, with a search and filters. The home page, each line page and each station page list their own sources at the bottom, so the figures above them carry no links or marks
+- **Sources page** (`/sources/`): every source the tracker cites, by kind, with a search and filters. The home page, each line page, each station page and Who is accountable list their own sources at the bottom, beside the name of the fact they are for, so the figures above them carry no links or marks
 - **How we check page** (`/how-we-check/`): what the ? marks mean, and the publishers and video channels that can confirm a fact. A ? shows only beside our own reading and beside a source the check could not open, in the sources at the bottom of a page
 - **Credits page** (`/credits/`): who took each photo and its licence, built from `photos.json`, plus maps, software and how to ask for a correction
 - **FAQ page** (`/faq/`): two groups of questions, how a subway gets built and about this site. Each question has its own address, such as `/faq/#how-a-tunnel-boring-machine-works`. Every sentence about the subway has its own source and verdict
@@ -121,6 +121,8 @@ These rules matter more than anything else in the project.
 - Never guess or estimate a number. A figure needs a value and a source listed in the line's `refs`.
 - Read the exact sentence on the source page before adding a figure.
 - When sources disagree, keep both. Use `range: [low, high]` and say who said what in `note`.
+- A section's `note` shows in the sources at the bottom of the line page. Keep it to what the page above does not say, and name the fact it is about in `noteFor`.
+- When a station's contractor has sources of its own, list them in `contractorIds`.
 - Say what a figure covers with `basis`: `station`, `group`, `package` or `phase`.
 - Write in plain words and sentence case.
 
