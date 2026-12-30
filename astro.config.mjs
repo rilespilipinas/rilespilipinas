@@ -12,4 +12,6 @@ export default defineConfig({
   // Fetch a page of this site when the reader points at or touches its link, so it opens at once.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   devToolbar: { enabled: false },
+  // Keep small fonts and PNGs as their own files, not packed inside the CSS, so a browser fetches only the ones a page uses.
+  vite: { build: { assetsInlineLimit: file => (/\.(woff2|png)$/.test(file) ? false : undefined) } },
 });
