@@ -41,6 +41,8 @@ const googleCode = process.env.GOOGLE_SITE_VERIFICATION, bingCode = process.env.
 {ogImage && <meta property="og:image" content={ogImage}>}
 {googleCode && <meta name="google-site-verification" content={googleCode}>}
 {bingCode && <meta name="msvalidate.01" content={bingCode}>}
+{/* An empty icon, so browsers do not ask for /favicon.ico and get the 404 page. Replace it with the real icon once the logo is chosen. */}
+<link rel="icon" href="data:,">
 <link rel="preload" href={fontFile} as="font" type="font/woff2" crossorigin>
 <slot name="head" />
 </head>
