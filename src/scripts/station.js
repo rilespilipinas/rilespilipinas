@@ -23,17 +23,28 @@ async function draw({ lat, lng, approx, paths }, box) {
 }
 
 // The map's space is held from the start, so nothing moves when it loads. It goes away only if the map cannot load.
-// It is drawn when it comes near the screen. On a phone it sits far down the page, and a reader who never gets there downloads no map.
+// Before the reader scrolls, it is drawn only if it is already on the screen. After the first scroll, it is drawn when it comes near the screen.
+// On a phone it sits far down the page, and a reader who never gets there downloads no map.
 const map = document.querySelector('.st-map');
-if (map) new IntersectionObserver((seen, watch) => {
-  if (!seen.some(e => e.isIntersecting)) return;
-  watch.disconnect();
-  draw(map.dataset, map.querySelector('.st-map-box')).then(ok => {
-    if (ok) return;
-    map.hidden = true;
-    document.querySelector('.st-main').classList.add('no-map');
-  });
-}, { rootMargin: '200px 0px' }).observe(map);
+if (map) {
+  let watch, done = false;
+  const start = margin => {
+    watch?.disconnect();
+    watch = new IntersectionObserver(seen => {
+      if (done || !seen.some(e => e.isIntersecting)) return;
+      done = true;
+      watch.disconnect();
+      draw(map.dataset, map.querySelector('.st-map-box')).then(ok => {
+        if (ok) return;
+        map.hidden = true;
+        document.querySelector('.st-main').classList.add('no-map');
+      });
+    }, { rootMargin: margin });
+    watch.observe(map);
+  };
+  start('0px');
+  addEventListener('scroll', () => { if (!done) start('200px 0px'); }, { once: true, passive: true });
+}
 
 document.querySelectorAll('.vd-all').forEach(b => {
   const extra = [...document.getElementById(b.getAttribute('aria-controls')).children].filter(x => x.hidden);
