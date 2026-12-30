@@ -8,16 +8,16 @@ const NOT_CHOSEN = 'Not chosen yet';
 
 // Logos, all in the public domain on Wikimedia Commons. A name with no free logo there shows none.
 const COMMONS = 'https://upload.wikimedia.org/wikipedia/commons/';
+// Some drawings are heavy (the coat of arms is 890 KB), so for those the address is for a small picture of the logo.
 const LOGOS = {
   'Department of Transportation (DOTr)': 'e/e5/Department_of_Transportation_%28Philippines%29.svg',
   'Light Rail Transit Authority (LRTA)': '3/39/Lrtalogo.svg',
-  'Japan (JICA)': '5/5b/Japan_International_Cooperation_Agency_logo.svg',
+  'Japan (JICA)': 'thumb/5/5b/Japan_International_Cooperation_Agency_logo.svg/120px-Japan_International_Cooperation_Agency_logo.svg.png',
   'Asian Development Bank (ADB)': '4/43/Asian_Development_Bank_logo.svg',
-  // The drawing itself is 890 KB, so this one is a small picture of it.
   'Philippine government': 'thumb/8/84/Coat_of_arms_of_the_Philippines.svg/120px-Coat_of_arms_of_the_Philippines.svg.png',
-  'San Miguel Corporation': 'b/bc/San_Miguel_Corporation_logo.svg',
+  'San Miguel Corporation': 'thumb/b/bc/San_Miguel_Corporation_logo.svg/120px-San_Miguel_Corporation_logo.svg.png',
   'Light Rail Manila Corporation (LRMC)': 'f/ff/LRMC_logo.svg',
-  'Commission on Audit (COA)': '0/0a/Commission_on_Audit.svg',
+  'Commission on Audit (COA)': 'thumb/0/0a/Commission_on_Audit.svg/120px-Commission_on_Audit.svg.png',
   'Hyundai Rotem': 'b/b8/Hyundai_Rotem_logo.svg',
   Bouygues: '6/62/Bouygues_logo.svg',
   Alstom: '1/1c/Alstom_logo.svg',
