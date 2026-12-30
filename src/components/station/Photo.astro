@@ -12,7 +12,8 @@ const img = photoFile(p), render = p.kind === 'render';
 const sizes = photoSizes(img, 1.45, '100vw - 40px', 740);
 const tag = render ? "Artist's impression" : p.shows === 'old-station' ? 'Old station on this site' : '';
 ---
+{/* The photo is on the first screen, so it loads at once. */}
 <figure class="st-photo">
-  <div><PhotoOpen file={img} label={'View the ' + s.name + ' station ' + (render ? 'image' : 'photo') + ' larger'}><PhotoImage file={img} alt={p.caption} widths={[480, 720, 960]} sizes={sizes} /></PhotoOpen>{tag && <span class="st-tag">{tag}</span>}</div>
+  <div><PhotoOpen file={img} label={'View the ' + s.name + ' station ' + (render ? 'image' : 'photo') + ' larger'}><PhotoImage file={img} alt={p.caption} widths={[480, 720, 960]} sizes={sizes} loading="eager" fetchpriority="high" /></PhotoOpen>{tag && <span class="st-tag">{tag}</span>}</div>
   <figcaption><span class={photoSays(p) ? 'st-says' : 'st-more'}>{p.caption}</span><span class="src">{render ? 'Published ' : 'Taken '}{fmtDate(p.takenOn)}<span class="st-more">. <PhotoCredit photo={p} /></span></span></figcaption>
 </figure>
