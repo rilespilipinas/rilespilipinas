@@ -1,7 +1,7 @@
 ---
-// The top of a line page: name, status, and the facts that hold for the whole line.
+// The top of a line page: name, status, and the facts that hold for the whole line. An "i" opens a pop-up (src/scripts/factpop.js).
 import { lineFacts } from '../../lib/line.js';
 const { L } = Astro.props;
 ---
-<div class="ln-top"><h1>{L.name}</h1><span>{L.status}</span><a href={'/news/?line=' + L.id}>News about this line</a>{L.id === 'mmsp' && <a href="/faq/#subway">How a subway gets built</a>}</div>
-<dl class="ln-facts">{lineFacts(L).map(f => <div><dt>{f.label}</dt><dd><b class:list={['num', f.none && 'none']}>{f.val}</b>{f.sub && <span class="ln-sub">{f.sub}</span>}{f.note && <span class="ln-sub">{f.note}</span>}</dd></div>)}</dl>
+<div class="ln-top"><h1>{L.name}</h1><span>{L.status}</span><a href={'/news/?line=' + L.id}>News about this line</a></div>
+<dl class="ln-facts">{lineFacts(L).map(f => <div><dt>{f.label}{f.tip && <button type="button" class="who-i" data-tip={f.tip} aria-label={'About ' + f.label.toLowerCase()} aria-haspopup="dialog" aria-expanded="false">i</button>}</dt><dd><b class:list={['num', f.none && 'none']}>{f.val}</b>{f.sub && <span class="ln-sub">{f.sub}</span>}{f.note && <span class="ln-sub">{f.note}</span>}</dd></div>)}</dl>

@@ -11,13 +11,18 @@
 //                           "Contractor or drone update" | "Reference", url }
 // lines[]            id (also the page address, e.g. /nscr/), name, shortName,
 //                    status, summary, note,
-//                    completion, targetPartial, targetFull, rollingStock,
+//                    completion, construction, targetPartial, targetFull, rollingStock,
 //                    segments[], stations[], alignments[] (optional)
 // completion         { value: number | null, range: [low, high] (optional),
 //                      approx: true (shows "~"), asOf: date,
 //                      asOfBasis: "reported" when the source gives only its
 //                      publication date, basis: "station" | "package" |
-//                      "group" | "phase", note, sourceIds[] }
+//                      "group" | "phase", note, sourceIds[],
+//                      counts { text, sourceIds[] } (optional, line-level: what the
+//                      figure counts, a sentence in the "i" pop-up) }
+// construction       (optional, line-level) the same fields as completion, for the
+//                      building work alone, when a source gives it apart from the
+//                      overall figure. The line page then shows both, each with its name
 // targetPartial/Full { text, sourceIds[], and for the home page, each taken word for word
 //                      from text: date (the date alone), note (optional, shown under it),
 //                      label (optional, replaces "First part opens" or "Whole line opens") }
@@ -159,7 +164,7 @@ function load() {
   // How the tracker uses each cited source decides its category: a source behind a completion
   // figure is "progress", one behind only an opening target is "schedule", the rest "news".
   const RANK = { progress: 3, schedule: 2, news: 1 };
-  const CTX = { completion: 'progress', components: 'progress', rollingStock: 'progress', targetPartial: 'schedule', targetFull: 'schedule', targetOpening: 'schedule' };
+  const CTX = { completion: 'progress', construction: 'progress', components: 'progress', rollingStock: 'progress', targetPartial: 'schedule', targetFull: 'schedule', targetOpening: 'schedule' };
   const use = {};
   data.lines.forEach(L => (function walk(o, ctx) {
     if (!o || typeof o !== 'object') return;

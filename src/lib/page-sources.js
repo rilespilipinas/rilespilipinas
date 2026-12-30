@@ -73,7 +73,7 @@ export function whoSources(L, title) {
 export function lineSources(L) {
   const whole = lineFacts(L);
   return [
-    group('Whole line', whole.map(f => fact(f.label, f.val, f.id, idsOf(f.o))), whole.flatMap(f => f.notes.filter(Boolean).map(n => f.label + ': ' + n))),
+    group('Whole line', whole.map(f => fact(f.label, f.val, f.id, [...idsOf(f.o), ...idsOf(f.o.counts)])), whole.flatMap(f => f.notes.filter(Boolean).map(n => f.label + ': ' + n))),
     whoSources(L, 'Who is accountable'),
     ...sections(L).map(x => group(x.S.name, [
       fact(x.status ? 'Status' : 'About this section', x.status, x.id, x.S.sourceIds || []),

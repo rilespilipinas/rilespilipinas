@@ -19,8 +19,10 @@ const NOTE_AT = { nscr: 'targetPartial', mmsp: 'completion', mrt7: 'completion',
 // The facts at the top of the page, about the whole line.
 export function lineFacts(L) {
   const out = [], note = k => NOTE_AT[L.id] === k ? L.note : '';
-  const c = L.completion;
-  if (pct(c) != null) out.push({ label: 'Built', val: ptxt(c), sub: asOfTxt(c), note: figureNote(c), id: claimId.lineField(L, 'completion'), o: c, notes: [!figureNote(c) && c.note, note('completion')] });
+  // A line with a figure for the building work alone shows two facts, each with its name. The note that told them apart is then not needed here.
+  const c = L.completion, b = L.construction, two = pct(b) != null;
+  if (pct(c) != null) out.push({ label: two ? 'Overall progress' : 'Built', val: ptxt(c), sub: asOfTxt(c), note: two ? '' : figureNote(c), tip: text(c.counts), id: claimId.lineField(L, 'completion'), o: c, notes: [!figureNote(c) && c.note, note('completion')] });
+  if (two) out.push({ label: 'Construction', val: ptxt(b), sub: asOfTxt(b), id: claimId.lineField(L, 'construction'), o: b, notes: [] });
   for (const [k, label] of [['targetPartial', 'First part opens'], ['targetFull', 'Whole line opens']]) {
     const t = L[k], ok = text(t);
     // A package name means nothing to a reader here, so that note goes in the Sources block.
