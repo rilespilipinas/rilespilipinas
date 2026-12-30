@@ -9,3 +9,11 @@ export function photoFile(p) {
   if (p && !f) throw new Error('Photo file not found: photos/' + p.file);
   return f || null;
 }
+
+// The sizes text for a photo that fills a box, so the browser can pick the smallest file that is sharp enough.
+// box is the box's width divided by its height. phone (a CSS length) and desk (in px) are its width up to 860px and above.
+// A photo wider than its box is scaled up to fill the height, so it needs a larger file.
+export function photoSizes(file, box, phone, desk) {
+  const k = Math.max(1, file.width / file.height / box);
+  return `(max-width: 860px) calc((${phone}) * ${+k.toFixed(3)}), ${Math.ceil(desk * k)}px`;
+}

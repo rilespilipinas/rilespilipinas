@@ -6,7 +6,7 @@ import PhotoOpen from '../PhotoOpen.astro';
 import SourceFacts from '../SourceFacts.astro';
 import { statusOf } from '../../lib/station.js';
 import { panelSources } from '../../lib/page-sources.js';
-import { photoFile } from '../../lib/photos.js';
+import { photoFile, photoSizes } from '../../lib/photos.js';
 import { SCOPE, asOfTxt, fmtDate, look, pct, photoSays, ptxt, shownPhoto, started, stationHref } from '../../lib/format.js';
 import { located } from '../../lib/route.js';
 import { builderOf } from '../../lib/who.js';
@@ -20,7 +20,7 @@ import Icon from '../Icon.astro';
 <div class="ln-nav"><button type="button" class="btn" data-back><Icon name="left" />All stations</button>
   {[[prev, 'Previous'], [next, 'Next']].map(([to, word]) => <button type="button" class="btn" data-to={to && to.slug} disabled={!to} title={to && to.name} aria-label={word + ' station' + (to ? ': ' + to.name : '')}>{word}</button>)}</div>
 <div class="ln-id"><h2 tabindex="-1">{s.name}</h2>{s.city && <p>{s.city}</p>}</div>
-{p && <figure class="ln-photo"><div><PhotoOpen file={img} label={'View the ' + s.name + ' station ' + word + ' larger'}><Image src={img} alt={p.caption} widths={[480, 960]} sizes="(max-width: 860px) 100vw, 480px" loading="lazy" /></PhotoOpen></div>
+{p && <figure class="ln-photo"><div><PhotoOpen file={img} label={'View the ' + s.name + ' station ' + word + ' larger'}><Image src={img} alt={p.caption} widths={[480, 720, 960]} sizes={photoSizes(img, 16 / 9, '100vw - 40px', 452)} loading="lazy" /></PhotoOpen></div>
   <figcaption hidden><b>{p.caption}</b><span class="src">{taken}. <PhotoCredit photo={p} /></span></figcaption>
   <p>{taken}{photoSays(p) && <span class="ln-says">{p.caption}</span>}</p></figure>}
 <dl class="ln-kv">
