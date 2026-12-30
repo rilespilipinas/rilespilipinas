@@ -1,14 +1,14 @@
 ---
 // One row of a list page. The title link covers the whole row, and the ? sits above it.
-// Props: it (an item from src/lib/lists.js), later (not among the first rows shown).
+// Props: it (an item from src/lib/lists.js), later (not among the first rows shown), away (its note is in the page's words file).
 import FactMark from '../FactMark.astro';
 import { lineById } from '../../lib/data.js';
-const { it, later } = Astro.props;
+const { it, later, away } = Astro.props;
 const lines = it.lines.map(lineById);
 // The title already names the page, so a Wikipedia row shows only the site.
 const by = it.by.replace(/^Wikipedia: .*/, 'Wikipedia');
-// Words the search finds that the row does not show.
-const find = [by !== it.by && it.by, it.note, ...lines.map(L => L.shortName), ...(it.stations || [])].filter(Boolean).join(' ');
+// Words the search finds that the row does not show. The search also reads the link's tooltip, so a note that is the same is not repeated.
+const find = [by !== it.by && it.by, !away && it.note !== it.tip && it.note, ...lines.map(L => L.shortName), ...(it.stations || [])].filter(Boolean).join(' ');
 import Icon from '../Icon.astro';
 ---
 <li class="lrow" data-lines={it.lines.join(' ')} data-topic={it.topic} data-unconfirmed={it.unconfirmed ? '' : undefined} data-find={find || undefined} data-later={later ? '' : undefined}>

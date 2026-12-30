@@ -3,6 +3,7 @@
 // { href, title, by, date, when (the date as its row shows it), lines[], topic, label (its ? or null),
 //   unconfirmed (the check could not confirm it, with or without a ?), note (searched),
 //   length, tip and stations[] (videos only) }.
+import { createHash } from 'node:crypto';
 import { D, videoUrl } from './data.js';
 import { collectIds, fmtDate, videoLength } from './format.js';
 import { newsLabel, factLabel, unconfirmed, claimId } from './factcheck.js';
@@ -28,6 +29,11 @@ export const news = {
     unconfirmed: i.ref ? unconfirmed(claimId.ref(i.ref)) : !!i.unchecked,
   }))),
 };
+
+// The summaries of the news rows, in row order, for the search. They are a third of the page, so they are a file of their own
+// (src/pages/news-[id].json.js). The id changes with the words, so an open page never puts a newer file on its older rows.
+const notes = news.groups.flatMap(g => g.items.map(it => it.note || ''));
+export const newsWords = { id: createHash('sha256').update(JSON.stringify(notes)).digest('hex').slice(0, 8), notes };
 
 export const videos = {
   topics: Object.entries(D.videos.topics),
