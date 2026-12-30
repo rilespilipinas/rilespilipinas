@@ -22,7 +22,7 @@ export function streets(LF, map) {
 }
 
 // The map library and its styles, fetched from this site when a map is drawn.
-export const leaflet = () => Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]).then(([m]) => m.default || m);
+export const leaflet = () => import('./leaflet.js');
 
 // Fetches one tile to learn whether the street map can be drawn.
 // A dead key still gets a tile: a blank one marked "API key required", 2,049 bytes. CARTO does not promise that size.
