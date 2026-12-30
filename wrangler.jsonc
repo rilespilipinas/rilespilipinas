@@ -3,5 +3,7 @@
 {
   "name": "rilespilipinas",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  // Cloudflare builds other branches with `npx wrangler preview`, which stops if this is missing. Empty means no special settings.
+  "previews": {}
 }
