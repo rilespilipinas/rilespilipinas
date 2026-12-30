@@ -31,8 +31,14 @@ const lng0 = Math.min(...inFrame.map(s => s.lng)) - PAD * 2.2, lng1 = Math.max(.
 const K = H / (lat0 - lat1), squeeze = Math.cos((lat0 + lat1) / 2 * Math.PI / 180);
 const W = Math.round((lng1 - lng0) * squeeze * K);
 const x = lng => +((lng - lng0) * squeeze * K).toFixed(1), y = lat => +((lat0 - lat) * K).toFixed(1);
-const at = ([lng, lat]) => x(lng) + ' ' + y(lat);
-const open = pts => 'M' + pts.map(at).join('L'), ring = pts => open(pts) + 'Z';
+// A shape is written as its first point, then the step to each next point, which is shorter than every full position.
+// The steps come from positions already rounded to whole tenths, so rounding errors do not add up along the shape.
+const tenths = ([lng, lat]) => [Math.round(x(lng) * 10), Math.round(y(lat) * 10)];
+const open = pts => {
+  const p = pts.map(tenths), steps = p.slice(1).map(([a, b], i) => (a - p[i][0]) / 10 + ' ' + (b - p[i][1]) / 10);
+  return 'M' + p[0][0] / 10 + ' ' + p[0][1] / 10 + 'l' + steps.join(' ');
+};
+const ring = pts => open(pts) + 'Z';
 const anchor = side => side > 0 ? 'start' : side < 0 ? 'end' : 'middle';
 
 const running = Object.entries(shapes.lines).map(([name, l]) => {
